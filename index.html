@@ -1,71 +1,213 @@
 <!doctype html>
-<html lang="es-GT" data-motion="off">
+<html lang="es-GT">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>MetamorFlor · Flores, vinos y quesos en Panajachel</title>
-  <meta name="description" content="MetamorFlor, floristería en Panajachel, Lago de Atitlán. Arreglos florales, vinos seleccionados y tablas de quesos. Pide por WhatsApp.">
+  <title data-en="MetamorFlor · Flowers, wines and cheeses in Panajachel">MetamorFlor · Flores, vinos y quesos en Panajachel</title>
+  <meta name="description" content="MetamorFlor, floristería en Panajachel, Lago de Atitlán. Arreglos florales, vinos seleccionados y tablas de quesos. Pide por WhatsApp." data-en-content="MetamorFlor, a flower shop in Panajachel, Lake Atitlán. Floral arrangements, selected wines and cheese boards. Order on WhatsApp.">
   <meta name="theme-color" content="#300115">
-  <meta property="og:title" content="MetamorFlor · Flores, vinos y quesos">
-  <meta property="og:description" content="Arreglos florales, vinos seleccionados y tablas de quesos en Panajachel, Sololá.">
+  <link rel="canonical" href="https://folgmateo.github.io/propuesta-metamorflor-nueva/">
+  <meta property="og:site_name" content="MetamorFlor">
+  <meta property="og:title" content="MetamorFlor · Flores, vinos y quesos" data-en-content="MetamorFlor · Flowers, wines and cheeses">
+  <meta property="og:description" content="Arreglos florales, vinos seleccionados y tablas de quesos en Panajachel, Sololá. Pide por WhatsApp." data-en-content="Floral arrangements, selected wines and cheese boards in Panajachel, Sololá. Order on WhatsApp.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://folgmateo.github.io/propuesta-metamorflor-nueva/">
+  <meta property="og:image" content="https://folgmateo.github.io/propuesta-metamorflor-nueva/assets/metamorflor-logo.jpg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Logo de MetamorFlor: mariposa dorada sobre flores" data-en-content="MetamorFlor logo: a golden butterfly over flowers">
   <meta property="og:locale" content="es_GT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    // Si la visita eligió inglés, se oculta un instante para no mostrar el español antes de traducir.
+    try { if (localStorage.getItem('mf-lang') === 'en') { document.documentElement.classList.add('i18n-wait'); setTimeout(function () { document.documentElement.classList.remove('i18n-wait'); }, 1500); } } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Florist",
+    "name": "MetamorFlor",
+    "description": "Flores, vinos y quesos en Panajachel, Lago de Atitlán.",
+    "url": "https://folgmateo.github.io/propuesta-metamorflor-nueva/",
+    "image": "https://folgmateo.github.io/propuesta-metamorflor-nueva/assets/metamorflor-logo.jpg",
+    "telephone": "+502 4300-3964",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle Rancho Grande",
+      "addressLocality": "Panajachel",
+      "addressRegion": "Sololá",
+      "addressCountry": "GT"
+    },
+    "sameAs": ["https://www.instagram.com/metamor_flor/", "https://www.facebook.com/491223387417353"]
+  }
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Ir al contenido</a>
+  <a class="skip-link" href="#main" data-en="Skip to content">Ir al contenido</a>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.1c-.25.7-1.44 1.34-1.98 1.38-.5.04-1.14.06-1.84-.12-.42-.11-.97-.25-1.67-.56-2.94-1.27-4.86-4.23-5-4.43-.15-.2-1.19-1.58-1.19-3.020 0-1.43.75-2.14 1.02-2.43.27-.3.58-.37.78-.37h.56c.18 0 .42-.07.66.5.25.6.84 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="7" height="9" rx="1"/><rect x="13.5" y="3.5" width="7" height="5" rx="1"/><rect x="13.5" y="11.5" width="7" height="9" rx="1"/><rect x="3.5" y="15.5" width="7" height="5" rx="1"/></g></symbol>
     <symbol id="i-petal" viewBox="0 0 60 100"><path fill="currentColor" d="M30 0C58 30 60 70 30 100 0 70 2 30 30 0Z"/></symbol>
     <symbol id="i-fly" viewBox="0 0 200 160"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M100 80C70 20 10 10 14 60c4 40 56 50 86 20Z"/><path d="M100 80c30-60 90-70 86-20-4 40-56 50-86 20Z"/><path d="M100 80c-20 40-60 70-48 38 8-20 38-22 48-38Z"/><path d="M100 80c20 40 60 70 48 38-8-20-38-22-48-38Z"/><path d="M100 70v40"/></g></symbol>
     <symbol id="i-flor" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><ellipse cx="24" cy="14" rx="5.5" ry="9"/><ellipse cx="24" cy="14" rx="5.5" ry="9" transform="rotate(72 24 24)"/><ellipse cx="24" cy="14" rx="5.5" ry="9" transform="rotate(144 24 24)"/><ellipse cx="24" cy="14" rx="5.5" ry="9" transform="rotate(216 24 24)"/><ellipse cx="24" cy="14" rx="5.5" ry="9" transform="rotate(288 24 24)"/><circle cx="24" cy="24" r="3.2"/><path d="M24 33v10M24 40c-4 0-6 2-7 4M24 40c4 0 6 2 7 4"/></g></symbol>
     <symbol id="i-copa" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8h22c0 10-4.5 16-11 17-6.5-1-11-7-11-17z"/><path d="M24 25v13M16 42h16"/><path d="M16.5 14h15" opacity=".6"/></g></symbol>
-    <symbol id="i-queso" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 37 43 14v23z"/><path d="M5 37h38"/><circle cx="18" cy="31" r="2"/><circle cx="30" cy="27" r="1.5"/><circle cx="34" cy="33" r="1.2"/></g></symbol>
     <symbol id="i-corazon" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M24 40C12 32 6 25 6 17.5 6 12 10 8 15 8c4 0 7 2.4 9 5.6C26 10.4 29 8 33 8c5 0 9 4 9 9.5 0 7.5-6 14.5-18 22.5z"/></symbol>
     <symbol id="i-pastel" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 42h32V28H8z"/><path d="M8 34c3 3 6.5-3 10 0s6.5-3 10 0 6.5-3 10 0"/><path d="M24 28V17"/><path d="M24 12c-1.8 2-1.8 3.5 0 5.2 1.8-1.7 1.8-3.2 0-5.2z"/></g></symbol>
     <symbol id="i-regalo" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="8" y="20" width="32" height="20"/><rect x="6" y="14" width="36" height="6"/><path d="M24 14v26"/><path d="M24 14c-3-5-8-6-9-2.4-.8 3 4.5 3.4 9 2.4zM24 14c3-5 8-6 9-2.4.8 3-4.5 3.4-9 2.4z"/></g></symbol>
     <symbol id="i-lazo" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M24 24c-5-7-15-9-15 0 0 7 9 6 15 0zM24 24c5-7 15-9 15 0 0 7-9 6-15 0z"/><path d="M22 26 16 43M26 26l6 17"/></g></symbol>
     <symbol id="i-destello" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M24 5c1.6 10 5 13.4 15 15-10 1.6-13.4 5-15 15-1.6-10-5-13.4-15-15 10-1.6 13.4-5 15-15z"/><path d="M38 34c.6 3.6 1.8 4.8 5 5.4-3.2.6-4.4 1.8-5 5.4-.6-3.6-1.8-4.8-5-5.4 3.2-.6 4.4-1.8 5-5.4z"/></g></symbol>
+
+    <!-- Piezas ilustradas de la galería. Colores por variables CSS (--bl, --bl2, --lf, --ln, --pp, --wn, --gl, --bx) que pone cada tono. -->
+    <symbol id="r-rose" viewBox="-20 -20 40 40" overflow="visible"><circle r="17" fill="var(--bl)"/><circle r="10.5" cx="1" cy="-1" fill="var(--bl2)" opacity=".5"/><g fill="none" stroke="var(--ln)" stroke-width="1.2" stroke-linecap="round"><path d="M-2-3c2-4 7-3 7 1.5s-5.5 6.5-8.5 3S-4.5-7 2-8"/><path d="M-11-1c0-8 8-12 15-10"/><path d="M-13 5c3 8 15 10 23 2"/><path d="M11-9c5 4 6 10 3 15"/></g></symbol>
+    <symbol id="r-leaf" viewBox="0 0 20 40" overflow="visible"><path d="M10 0C20 12 18 30 10 40 2 30 0 12 10 0Z" fill="var(--lf)"/><path d="M10 5v32" stroke="var(--ln)" stroke-width=".9" opacity=".7"/></symbol>
+    <symbol id="r-tulip" viewBox="-14 -28 28 32" overflow="visible"><path d="M-11-6C-13-18-8-25-5-27l5 8 5-8c3 2 8 9 6 21-3 8-19 8-22 0Z" fill="var(--bl)"/><path d="M-5-27C-2-20-1-12 0-2M5-27C2-20 1-12 0-2" fill="none" stroke="var(--ln)" stroke-width="1.1"/><path d="M-11-6c4 5 18 5 22 0" fill="none" stroke="var(--bl2)" stroke-width="2" opacity=".7"/></symbol>
+    <symbol id="r-peony" viewBox="-50 -50 100 100" overflow="visible">
+      <g fill="var(--bl2)"><ellipse cy="-22" rx="17" ry="25"/><ellipse cy="-22" rx="17" ry="25" transform="rotate(45)"/><ellipse cy="-22" rx="17" ry="25" transform="rotate(90)"/><ellipse cy="-22" rx="17" ry="25" transform="rotate(135)"/><ellipse cy="-22" rx="17" ry="25" transform="rotate(180)"/><ellipse cy="-22" rx="17" ry="25" transform="rotate(225)"/><ellipse cy="-22" rx="17" ry="25" transform="rotate(270)"/><ellipse cy="-22" rx="17" ry="25" transform="rotate(315)"/></g>
+      <g fill="var(--bl)"><ellipse cy="-14" rx="13" ry="18" transform="rotate(22)"/><ellipse cy="-14" rx="13" ry="18" transform="rotate(82)"/><ellipse cy="-14" rx="13" ry="18" transform="rotate(142)"/><ellipse cy="-14" rx="13" ry="18" transform="rotate(202)"/><ellipse cy="-14" rx="13" ry="18" transform="rotate(262)"/><ellipse cy="-14" rx="13" ry="18" transform="rotate(322)"/></g>
+      <circle r="9" fill="var(--bl2)"/>
+      <g fill="none" stroke="var(--ln)" stroke-width="1.2" stroke-linecap="round"><path d="M-6-3c2-6 10-5 10 1s-7 7-9 3"/><path d="M-16-10c4-10 18-12 26-4"/><path d="M-20 6c4 12 26 14 36 0"/><path d="M-36-12c-4-14 6-28 20-30M36-12c4-14-6-28-20-30M-34 18c2 14 16 22 30 22M34 18c-2 14-16 22-30 22"/></g>
+    </symbol>
+    <symbol id="r-glass" viewBox="0 0 40 100" overflow="visible"><path d="M8 20c0 14 4 22 12 24 8-2 12-10 12-24Z" fill="var(--wn)"/><path d="M5 2h30c0 26-6 40-15 42C11 42 5 28 5 2Z" fill="var(--gl)" stroke="var(--ln)" stroke-width="1.3"/><path d="M20 44v44M9 94c2-4 20-4 22 0Z" fill="none" stroke="var(--ln)" stroke-width="1.6" stroke-linecap="round"/><path d="M10 8c0 10 2 18 5 22" stroke="var(--pp)" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round"/></symbol>
+    <symbol id="r-bottle" viewBox="0 0 44 140" overflow="visible"><path d="M16 2h12v34c0 6 14 12 14 30v68c0 3-2 4-4 4H6c-2 0-4-1-4-4V66c0-18 14-24 14-30Z" fill="var(--bx)" stroke="var(--ln)" stroke-width="1.3"/><rect x="15" y="2" width="14" height="12" fill="var(--ln)"/><rect x="7" y="78" width="30" height="34" rx="2" fill="var(--pp)" stroke="var(--ln)" stroke-width="1"/><path d="M13 90h18M15 98h14" stroke="var(--bl)" stroke-width="1.4"/><circle cx="22" cy="84" r="2.4" fill="var(--ln)"/><path d="M8 70c0-8 4-14 8-17" stroke="var(--pp)" stroke-width="1.6" fill="none" opacity=".35" stroke-linecap="round"/></symbol>
+    <symbol id="r-fly" viewBox="0 0 200 160" overflow="visible"><g stroke="var(--ln)" stroke-width="2" stroke-linejoin="round"><path d="M100 80C70 20 10 10 14 60c4 40 56 50 86 20Z" fill="var(--bl)"/><path d="M100 80c30-60 90-70 86-20-4 40-56 50-86 20Z" fill="var(--bl)"/><path d="M100 80c-20 40-60 70-48 38 8-20 38-22 48-38Z" fill="var(--bl2)"/><path d="M100 80c20 40 60 70 48 38-8-20-38-22-48-38Z" fill="var(--bl2)"/></g><g fill="var(--ln)"><circle cx="48" cy="52" r="7"/><circle cx="152" cy="52" r="7"/><rect x="97" y="64" width="6" height="48" rx="3"/></g><path d="M98 66c-6-12-14-18-22-20M102 66c6-12 14-18 22-20" stroke="var(--ln)" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="r-spark" viewBox="0 0 48 48" overflow="visible"><path d="M24 5c1.6 10 5 13.4 15 15-10 1.6-13.4 5-15 15-1.6-10-5-13.4-15-15 10-1.6 13.4-5 15-15z" fill="var(--ln)"/></symbol>
+
+    <symbol id="a-ramo" viewBox="0 0 200 250">
+      <use href="#r-leaf" x="38" y="58" width="22" height="46" transform="rotate(-40 49 81)"/><use href="#r-leaf" x="140" y="56" width="22" height="46" transform="rotate(38 151 79)"/><use href="#r-leaf" x="90" y="22" width="20" height="40" transform="rotate(6 100 42)"/>
+      <use href="#r-rose" x="42" y="72" width="44" height="44"/><use href="#r-rose" x="112" y="70" width="46" height="46"/><use href="#r-rose" x="76" y="44" width="48" height="48"/><use href="#r-rose" x="64" y="94" width="40" height="40"/><use href="#r-rose" x="100" y="96" width="42" height="42"/><use href="#r-rose" x="56" y="40" width="30" height="30"/><use href="#r-rose" x="118" y="40" width="30" height="30"/>
+      <path d="M34 116 100 240l66-124c-30 16-102 16-132 0Z" fill="var(--pp)" stroke="var(--ln)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M100 240 74 124M100 240l28-116" stroke="var(--ln)" stroke-width="1" opacity=".55"/>
+      <g fill="var(--bl)" stroke="var(--ln)" stroke-width="1.3" stroke-linejoin="round"><path d="M100 176c-10-14-32-16-30-4 2 10 20 8 30 4Z"/><path d="M100 176c10-14 32-16 30-4-2 10-20 8-30 4Z"/><path d="M98 178 86 210l8-3 4 7Zm4 0 12 32-8-3-4 7Z"/><circle cx="100" cy="176" r="5"/></g>
+    </symbol>
+    <symbol id="a-peonia" viewBox="0 0 200 250">
+      <path d="M100 160c-2 30 4 60 2 90" stroke="var(--lf)" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <use href="#r-leaf" x="54" y="150" width="34" height="68" transform="rotate(-52 71 184)"/><use href="#r-leaf" x="112" y="160" width="32" height="64" transform="rotate(48 128 192)"/>
+      <use href="#r-peony" x="25" y="35" width="150" height="150"/>
+      <g fill="var(--bl2)"><use href="#i-petal" x="30" y="214" width="12" height="20" transform="rotate(-62 36 224)"/><use href="#i-petal" x="150" y="206" width="10" height="17" transform="rotate(40 155 214)"/><use href="#i-petal" x="160" y="230" width="9" height="15" transform="rotate(110 164 237)"/></g>
+      <use href="#r-spark" x="156" y="28" width="16" height="16"/><use href="#r-spark" x="30" y="40" width="10" height="10"/>
+    </symbol>
+    <symbol id="a-tulipanes" viewBox="0 0 200 250">
+      <g fill="none" stroke="var(--lf)" stroke-width="3.2" stroke-linecap="round"><path d="M92 200C86 150 66 110 56 84"/><path d="M98 200c-2-50 0-100 2-128"/><path d="M104 200c6-48 26-90 40-110"/><path d="M95 200C90 160 82 130 78 112"/><path d="M102 200c4-40 14-70 22-88"/></g>
+      <path d="M90 198C70 160 50 140 40 132c18 6 40 26 54 60ZM108 198c14-40 40-62 56-70-12 12-34 34-46 72Z" fill="var(--lf)"/>
+      <use href="#r-tulip" x="42" y="54" width="28" height="32" transform="rotate(-18 56 70)"/><use href="#r-tulip" x="86" y="40" width="30" height="34"/><use href="#r-tulip" x="130" y="58" width="28" height="32" transform="rotate(20 144 74)"/><use href="#r-tulip" x="64" y="82" width="26" height="30" transform="rotate(-8 77 97)"/><use href="#r-tulip" x="110" y="80" width="26" height="30" transform="rotate(10 123 95)"/>
+      <path d="M68 168h64l-4 70c0 3-2 4-4 4H76c-2 0-4-1-4-4Z" fill="var(--gl)" stroke="var(--ln)" stroke-width="1.4"/>
+      <path d="M71 184h58" stroke="var(--ln)" stroke-width="1" opacity=".6"/><path d="M78 176v56" stroke="var(--pp)" stroke-width="2" opacity=".3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="a-vino" viewBox="0 0 200 250">
+      <path d="M14 238h172" stroke="var(--ln)" stroke-width="1.2" opacity=".6"/>
+      <use href="#r-bottle" x="44" y="62" width="50" height="176"/>
+      <use href="#r-glass" x="108" y="118" width="48" height="120"/>
+      <path d="M60 236c30-6 60-10 110-8" stroke="var(--lf)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <use href="#r-leaf" x="120" y="214" width="12" height="24" transform="rotate(70 126 226)"/>
+      <use href="#r-rose" x="34" y="214" width="30" height="30"/>
+      <use href="#r-spark" x="150" y="96" width="14" height="14"/>
+    </symbol>
+    <symbol id="a-brindis" viewBox="0 0 200 250">
+      <use href="#r-glass" x="46" y="72" width="56" height="140" transform="rotate(-14 74 142)"/>
+      <use href="#r-glass" x="98" y="72" width="56" height="140" transform="rotate(14 126 142)"/>
+      <use href="#r-spark" x="88" y="34" width="26" height="26"/><use href="#r-spark" x="62" y="46" width="12" height="12"/><use href="#r-spark" x="128" y="44" width="14" height="14"/>
+      <g fill="var(--bl2)"><use href="#i-petal" x="28" y="206" width="12" height="20" transform="rotate(-50 34 216)"/><use href="#i-petal" x="158" y="198" width="10" height="17" transform="rotate(60 163 206)"/></g>
+      <g fill="var(--bl)"><use href="#i-petal" x="44" y="224" width="9" height="15" transform="rotate(20 48 231)"/><use href="#i-petal" x="146" y="222" width="11" height="18" transform="rotate(-30 151 231)"/></g>
+    </symbol>
+    <symbol id="a-tabla" viewBox="0 0 200 250">
+      <use href="#r-glass" x="132" y="30" width="40" height="100"/>
+      <rect x="18" y="112" width="160" height="112" rx="16" fill="var(--pp)" stroke="var(--ln)" stroke-width="1.4"/>
+      <path d="M178 160h10a8 8 0 0 1 0 16h-10" fill="none" stroke="var(--ln)" stroke-width="1.4"/>
+      <path d="M32 200 92 140v60Z" fill="#e9c77d" stroke="var(--ln)" stroke-width="1.2" stroke-linejoin="round"/>
+      <g fill="#c99a48"><circle cx="70" cy="186" r="5"/><circle cx="82" cy="168" r="3.5"/><circle cx="56" cy="194" r="2.5"/></g>
+      <circle cx="132" cy="190" r="24" fill="#f3e3b8" stroke="var(--ln)" stroke-width="1.2"/><path d="M132 190V166a24 24 0 0 1 21 13Z" fill="#e2c584"/>
+      <g fill="var(--bl)" stroke="var(--ln)" stroke-width=".8"><circle cx="110" cy="132" r="7"/><circle cx="122" cy="134" r="7"/><circle cx="116" cy="144" r="7"/><circle cx="128" cy="146" r="7"/><circle cx="104" cy="144" r="6"/><circle cx="122" cy="156" r="6"/></g>
+      <path d="M118 126c2-6 6-9 12-10" stroke="var(--lf)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <use href="#r-rose" x="30" y="118" width="34" height="34"/><use href="#r-leaf" x="62" y="124" width="12" height="24" transform="rotate(60 68 136)"/>
+    </symbol>
+    <symbol id="a-caja" viewBox="0 0 200 250">
+      <path d="M36 132v86c0 14 128 14 128 0v-86" fill="var(--bx)" stroke="var(--ln)" stroke-width="1.4"/>
+      <path d="M36 168c0 12 128 12 128 0v18c0 12-128 12-128 0Z" fill="var(--ln)" opacity=".9"/>
+      <use href="#r-leaf" x="28" y="98" width="18" height="36" transform="rotate(-60 37 116)"/><use href="#r-leaf" x="156" y="98" width="18" height="36" transform="rotate(60 165 116)"/>
+      <use href="#r-rose" x="36" y="104" width="38" height="38"/><use href="#r-rose" x="126" y="104" width="38" height="38"/><use href="#r-rose" x="62" y="94" width="40" height="40"/><use href="#r-rose" x="98" y="94" width="40" height="40"/><use href="#r-rose" x="78" y="76" width="44" height="44"/><use href="#r-rose" x="50" y="80" width="30" height="30"/><use href="#r-rose" x="120" y="80" width="30" height="30"/>
+      <path d="M36 132c0 10 128 10 128 0" fill="none" stroke="var(--ln)" stroke-width="1.4"/>
+      <use href="#r-spark" x="150" y="40" width="18" height="18"/>
+    </symbol>
+    <symbol id="a-centro" viewBox="0 0 200 250">
+      <g fill="var(--pp)" stroke="var(--ln)" stroke-width="1.2"><rect x="30" y="92" width="14" height="88" rx="2"/><rect x="156" y="76" width="14" height="104" rx="2"/></g>
+      <g fill="var(--ln)"><path d="M37 70c6 8 6 14 0 18-6-4-6-10 0-18Z"/><path d="M163 54c6 8 6 14 0 18-6-4-6-10 0-18Z"/></g>
+      <path d="M10 214h180" stroke="var(--ln)" stroke-width="1.2" opacity=".6"/>
+      <path d="M44 214l8-24h96l8 24Z" fill="var(--bx)" stroke="var(--ln)" stroke-width="1.3"/>
+      <use href="#r-leaf" x="18" y="150" width="20" height="40" transform="rotate(-78 28 170)"/><use href="#r-leaf" x="162" y="150" width="20" height="40" transform="rotate(78 172 170)"/><use href="#r-leaf" x="70" y="128" width="16" height="32" transform="rotate(-30 78 144)"/><use href="#r-leaf" x="116" y="128" width="16" height="32" transform="rotate(30 124 144)"/>
+      <use href="#r-rose" x="44" y="160" width="32" height="32"/><use href="#r-rose" x="124" y="160" width="32" height="32"/><use href="#r-rose" x="68" y="148" width="36" height="36"/><use href="#r-rose" x="98" y="148" width="36" height="36"/><use href="#r-rose" x="82" y="134" width="36" height="36"/>
+      <use href="#r-tulip" x="56" y="140" width="18" height="22" transform="rotate(-30 65 151)"/><use href="#r-tulip" x="128" y="140" width="18" height="22" transform="rotate(30 137 151)"/>
+    </symbol>
+    <symbol id="a-mariposa" viewBox="0 0 200 250">
+      <path d="M92 246c4-40 10-80 6-118" stroke="var(--lf)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <use href="#r-leaf" x="64" y="166" width="24" height="48" transform="rotate(-48 76 190)"/><use href="#r-leaf" x="100" y="190" width="22" height="44" transform="rotate(44 111 212)"/>
+      <use href="#r-rose" x="58" y="84" width="76" height="76"/>
+      <use href="#r-fly" x="104" y="20" width="84" height="67" transform="rotate(14 146 53)"/>
+      <path d="M140 92c-10 10-22 12-34 10" stroke="var(--ln)" stroke-width="1" stroke-dasharray="2 5" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="a-canasta" viewBox="0 0 200 250">
+      <path d="M44 142c0-70 112-70 112 0" fill="none" stroke="var(--ln)" stroke-width="5" stroke-linecap="round"/>
+      <use href="#r-bottle" x="112" y="68" width="34" height="108" transform="rotate(10 129 122)"/>
+      <use href="#r-leaf" x="40" y="106" width="18" height="36" transform="rotate(-50 49 124)"/>
+      <use href="#r-rose" x="44" y="112" width="38" height="38"/><use href="#r-rose" x="72" y="100" width="42" height="42"/><use href="#r-rose" x="62" y="88" width="28" height="28"/>
+      <path d="M118 150 152 128v24Z" fill="#e9c77d" stroke="var(--ln)" stroke-width="1"/>
+      <path d="M30 144h140l-14 84c-1 5-4 8-9 8H53c-5 0-8-3-9-8Z" fill="var(--pp)" stroke="var(--ln)" stroke-width="1.4" stroke-linejoin="round"/>
+      <g stroke="var(--ln)" stroke-width="1" opacity=".55" fill="none"><path d="M34 166h132M38 190h124M42 214h116"/><path d="M62 144l4 92M86 144l2 92M110 144l-1 92M134 144l-4 92"/></g>
+    </symbol>
   </svg>
 
   <header class="site-header" id="top">
     <div class="wrap header-inner">
-      <a class="brand" href="#inicio" aria-label="MetamorFlor, inicio">
-        <img src="assets/metamorflor-logo-160.webp" width="44" height="44" alt="Logo de MetamorFlor">
+      <a class="brand" href="#inicio" aria-label="MetamorFlor, inicio" data-en-aria-label="MetamorFlor, home">
+        <img src="assets/metamorflor-logo-160.webp" width="44" height="44" alt="">
         <span>MetamorFlor</span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
-        <span class="bars" aria-hidden="true"></span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Principal">
-        <a href="#ofrecemos">Lo que ofrecemos</a>
-        <a href="#ocasiones">Ocasiones</a>
-        <a href="#galeria">Galería</a>
-        <a href="#visitanos">Visítanos</a>
-        <a class="nav-wa" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">WhatsApp</a>
+      <nav class="site-nav" id="site-nav" aria-label="Principal" data-en-aria-label="Main">
+        <a href="#ofrecemos" data-en="What we offer">Lo que ofrecemos</a>
+        <a href="#ocasiones" data-en="Occasions">Ocasiones</a>
+        <a href="#galeria" data-en="Gallery">Galería</a>
+        <a href="#como-pedir" data-en="How to order">Cómo pedir</a>
+        <a href="#instagram">Instagram</a>
+        <a href="#visitanos" data-en="Visit us">Visítanos</a>
       </nav>
+      <div class="header-actions">
+        <div class="lang" role="group" aria-label="Idioma · Language">
+          <button class="lang-btn" type="button" data-lang="es" aria-pressed="true" lang="es"><span aria-hidden="true">ES</span><span class="sr-only">ES, Español</span></button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false" lang="en"><span aria-hidden="true">EN</span><span class="sr-only">EN, English</span></button>
+        </div>
+        <a class="head-wa" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20hacer%20un%20pedido" data-en-href="https://wa.me/50243003964?text=Hello%20MetamorFlor%2C%20I%27d%20like%20to%20place%20an%20order" target="_blank" rel="noopener" aria-label="WhatsApp: hacer un pedido" data-en-aria-label="WhatsApp: place an order">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span class="head-wa-txt">WhatsApp</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+          <span class="bars" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- 1. HERO: medallón protagonista con capas de profundidad -->
+    <!-- 1. HERO -->
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="kicker">Flores · Vinos · Quesos</p>
+          <p class="kicker" data-en="Flowers · Wines · Cheeses">Flores · Vinos · Quesos</p>
           <h1 id="hero-title">MetamorFlor</h1>
-          <p class="hero-lead">Hay emociones que las palabras no siempre logran expresar… pero las flores sí.</p>
+          <p class="hero-lead" data-en="There are emotions words can’t always express… but flowers can.">Hay emociones que las palabras no siempre logran expresar… pero las flores sí.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary btn-xl" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Haz tu pedido por WhatsApp
+            <a class="btn btn-primary btn-xl" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20hacer%20un%20pedido" data-en-href="https://wa.me/50243003964?text=Hello%20MetamorFlor%2C%20I%27d%20like%20to%20place%20an%20order" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Order on WhatsApp">Haz tu pedido por WhatsApp</span>
             </a>
-            <a class="btn btn-ghost" href="#ocasiones">Ver ocasiones</a>
+            <a class="btn btn-ghost" href="#galeria" data-en="See the gallery">Ver la galería</a>
           </div>
         </div>
 
@@ -84,92 +226,84 @@
             <svg class="layer petal p3" data-depth="1.25" viewBox="0 0 60 100"><use href="#i-petal"/></svg>
             <svg class="layer petal p4" data-depth="0.55" viewBox="0 0 60 100"><use href="#i-petal"/></svg>
           </div>
-          <button class="spin-toggle" type="button" aria-pressed="false" data-pause-spin>
-            <span class="pause-icon" aria-hidden="true"></span>
-            <span>Pausar el giro</span>
-          </button>
         </div>
       </div>
     </section>
 
-    <!-- 2. BANDA: marquee con pausa accesible -->
-    <section class="band" aria-label="Lema de MetamorFlor">
-      <div class="band-track" data-marquee>
+    <!-- 2. BANDA -->
+    <section class="band" aria-label="Lema de MetamorFlor" data-en-aria-label="MetamorFlor motto">
+      <div class="band-track">
         <div class="band-run">
-          <span>Flores · Vinos · Quesos</span><span>Flores · Vinos · Quesos</span><span>Flores · Vinos · Quesos</span><span>Flores · Vinos · Quesos</span>
+          <span data-en="Flowers · Wines · Cheeses">Flores · Vinos · Quesos</span><span data-en="Flowers · Wines · Cheeses">Flores · Vinos · Quesos</span><span data-en="Flowers · Wines · Cheeses">Flores · Vinos · Quesos</span><span data-en="Flowers · Wines · Cheeses">Flores · Vinos · Quesos</span>
         </div>
         <div class="band-run" aria-hidden="true">
-          <span>Flores · Vinos · Quesos</span><span>Flores · Vinos · Quesos</span><span>Flores · Vinos · Quesos</span><span>Flores · Vinos · Quesos</span>
+          <span data-en="Flowers · Wines · Cheeses">Flores · Vinos · Quesos</span><span data-en="Flowers · Wines · Cheeses">Flores · Vinos · Quesos</span><span data-en="Flowers · Wines · Cheeses">Flores · Vinos · Quesos</span><span data-en="Flowers · Wines · Cheeses">Flores · Vinos · Quesos</span>
         </div>
       </div>
-      <button class="band-toggle" type="button" aria-pressed="false" data-pause>
-        <span class="pause-icon" aria-hidden="true"></span>
-        <span>Pausar la banda</span>
-      </button>
     </section>
 
     <!-- 3. 360°: anillo pineado con scrub -->
     <section class="orbit" id="coleccion" aria-labelledby="orbit-title">
       <div class="orbit-pin">
         <div class="wrap orbit-head">
-          <h2 id="orbit-title">Flores, vinos y quesos, en una sola vuelta.</h2>
-          <p>Arreglos florales y ramos premium, vinos seleccionados y tablas de quesos. Desliza para girar la colección.</p>
+          <h2 id="orbit-title" data-en="Flowers, wines and cheeses, in a single turn.">Flores, vinos y quesos, en una sola vuelta.</h2>
+          <p data-en="Floral arrangements and premium bouquets, selected wines and cheese boards. Scroll to turn the collection.">Arreglos florales y ramos premium, vinos seleccionados y tablas de quesos. Desliza para girar la colección.</p>
         </div>
         <div class="orbit-stage">
           <div class="orbit-floor" aria-hidden="true"></div>
           <div class="orbit-tilt">
             <ul class="orbit-ring">
-              <li style="--i:0"><div class="ph ph-ring" role="img" aria-label="Foto de ejemplo: Flores"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-flor"/></svg><span class="lbl">Foto de ejemplo</span></div><p>Flores</p></li>
-              <li style="--i:1"><div class="ph ph-ring" role="img" aria-label="Foto de ejemplo: Vinos"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-copa"/></svg><span class="lbl">Foto de ejemplo</span></div><p>Vinos</p></li>
-              <li style="--i:2"><div class="ph ph-ring" role="img" aria-label="Foto de ejemplo: Quesos"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-queso"/></svg><span class="lbl">Foto de ejemplo</span></div><p>Quesos</p></li>
-              <li style="--i:3"><div class="ph ph-ring" role="img" aria-label="Foto de ejemplo: Aniversarios"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-corazon"/></svg><span class="lbl">Foto de ejemplo</span></div><p>Aniversarios</p></li>
-              <li style="--i:4"><div class="ph ph-ring" role="img" aria-label="Foto de ejemplo: Cumpleaños"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pastel"/></svg><span class="lbl">Foto de ejemplo</span></div><p>Cumpleaños</p></li>
-              <li style="--i:5"><div class="ph ph-ring" role="img" aria-label="Foto de ejemplo: Sorpresas"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-regalo"/></svg><span class="lbl">Foto de ejemplo</span></div><p>Sorpresas</p></li>
-              <li style="--i:6"><div class="ph ph-ring" role="img" aria-label="Foto de ejemplo: Día de la Madre"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-lazo"/></svg><span class="lbl">Foto de ejemplo</span></div><p>Día de la Madre</p></li>
-              <li style="--i:7"><div class="ph ph-ring" role="img" aria-label="Foto de ejemplo: A la medida"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-destello"/></svg><span class="lbl">Foto de ejemplo</span></div><p>A la medida</p></li>
+              <li style="--i:0"><div class="ph art-ph tone-wine" role="img" aria-label="Ilustración de ejemplo: flores" data-en-aria-label="Example illustration: flowers"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ramo"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Flowers">Flores</p></li>
+              <li style="--i:1"><div class="ph art-ph tone-gold" role="img" aria-label="Ilustración de ejemplo: vinos" data-en-aria-label="Example illustration: wines"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-vino"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Wines">Vinos</p></li>
+              <li style="--i:2"><div class="ph art-ph tone-plum" role="img" aria-label="Ilustración de ejemplo: quesos" data-en-aria-label="Example illustration: cheeses"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-tabla"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Cheeses">Quesos</p></li>
+              <li style="--i:3"><div class="ph art-ph tone-peony" role="img" aria-label="Ilustración de ejemplo: aniversarios" data-en-aria-label="Example illustration: anniversaries"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-brindis"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Anniversaries">Aniversarios</p></li>
+              <li style="--i:4"><div class="ph art-ph tone-cream" role="img" aria-label="Ilustración de ejemplo: cumpleaños" data-en-aria-label="Example illustration: birthdays"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-tulipanes"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Birthdays">Cumpleaños</p></li>
+              <li style="--i:5"><div class="ph art-ph tone-wine" role="img" aria-label="Ilustración de ejemplo: sorpresas" data-en-aria-label="Example illustration: surprises"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-caja"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Surprises">Sorpresas</p></li>
+              <li style="--i:6"><div class="ph art-ph tone-gold" role="img" aria-label="Ilustración de ejemplo: Día de la Madre" data-en-aria-label="Example illustration: Mother’s Day"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-peonia"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Mother’s Day">Día de la Madre</p></li>
+              <li style="--i:7"><div class="ph art-ph tone-plum" role="img" aria-label="Ilustración de ejemplo: a la medida" data-en-aria-label="Example illustration: made to order"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-mariposa"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Made to order">A la medida</p></li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. MEDALLÓN: el logo gira 360° ligado al scroll -->
+    <!-- 4. MEDALLÓN -->
     <section class="medal" id="medallon" aria-labelledby="medal-title">
       <div class="medal-sticky">
         <div class="medal-spin">
-          <img src="assets/metamorflor-logo-640.webp" width="640" height="640" alt="Logo de MetamorFlor, mariposa dorada sobre flores oscuras">
+          <img src="assets/metamorflor-logo-640.webp" width="640" height="640" alt="Logo de MetamorFlor, mariposa dorada sobre flores oscuras" data-en-alt="MetamorFlor logo, a golden butterfly over dark flowers">
         </div>
         <div class="medal-text">
-          <h2 id="medal-title">Detrás de cada arreglo.</h2>
-          <p>Cuando inicié Metamorflor, soñaba con crear algo más que una floristería…</p>
+          <h2 id="medal-title" data-en="Behind every arrangement.">Detrás de cada arreglo.</h2>
+          <p data-en="When I started Metamorflor, I dreamed of creating something more than a flower shop…">Cuando inicié Metamorflor, soñaba con crear algo más que una floristería…</p>
         </div>
       </div>
     </section>
 
-    <!-- 5. LO QUE OFRECEMOS: tarjetas con marco dorado e inclinación 3D -->
+    <!-- 5. LO QUE OFRECEMOS -->
     <section class="offer" id="ofrecemos" aria-labelledby="offer-title">
       <div class="wrap">
-        <h2 id="offer-title" class="reveal">Flores premium. Vinos seleccionados. Detalles que hablan por ti.</h2>
+        <h2 id="offer-title" class="reveal" data-en="Premium flowers. Selected wines. Details that speak for you.">Flores premium. Vinos seleccionados. Detalles que hablan por ti.</h2>
         <div class="offer-grid">
           <article class="card reveal" style="--d:0ms">
             <div class="tilt-inner" data-tilt>
-              <div class="ph ph-tall" role="img" aria-label="Foto de ejemplo: arreglos florales"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-flor"/></svg><span class="lbl">Foto de ejemplo</span></div>
-              <h3>Flores</h3>
-              <p>Arreglos florales y ramos premium, pensados para cada momento.</p>
+              <div class="ph ph-tall art-ph tone-wine" role="img" aria-label="Ilustración de ejemplo: ramo de rosas" data-en-aria-label="Example illustration: a bouquet of roses"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ramo"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div>
+              <h3 data-en="Flowers">Flores</h3>
+              <p data-en="Floral arrangements and premium bouquets, made for every moment.">Arreglos florales y ramos premium, pensados para cada momento.</p>
             </div>
           </article>
           <article class="card reveal" style="--d:120ms">
             <div class="tilt-inner" data-tilt>
-              <div class="ph ph-tall" role="img" aria-label="Foto de ejemplo: vinos"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-copa"/></svg><span class="lbl">Foto de ejemplo</span></div>
-              <h3>Vinos</h3>
-              <p>Vinos seleccionados con cuidado para acompañar la celebración.</p>
+              <div class="ph ph-tall art-ph tone-gold" role="img" aria-label="Ilustración de ejemplo: botella de vino y copa" data-en-aria-label="Example illustration: a bottle of wine and a glass"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-vino"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div>
+              <h3 data-en="Wines">Vinos</h3>
+              <p data-en="Wines chosen with care to go with the celebration.">Vinos seleccionados con cuidado para acompañar la celebración.</p>
             </div>
           </article>
           <article class="card reveal" style="--d:240ms">
             <div class="tilt-inner" data-tilt>
-              <div class="ph ph-tall" role="img" aria-label="Foto de ejemplo: tablas de quesos"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-queso"/></svg><span class="lbl">Foto de ejemplo</span></div>
-              <h3>Quesos</h3>
-              <p>Tablas de quesos para acompañar tus flores y vinos.</p>
+              <div class="ph ph-tall art-ph tone-plum" role="img" aria-label="Ilustración de ejemplo: tabla de quesos" data-en-aria-label="Example illustration: a cheese board"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-tabla"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div>
+              <h3 data-en="Cheeses">Quesos</h3>
+              <p data-en="Cheese boards to go with your flowers and wines.">Tablas de quesos para acompañar tus flores y vinos.</p>
             </div>
           </article>
         </div>
@@ -179,60 +313,108 @@
     <!-- 6. CTA a mitad de página -->
     <section class="cta-band" aria-labelledby="mid-title">
       <div class="wrap cta-inner reveal">
-        <p class="cta-lead" id="mid-title">Las mejores sorpresas comienzan con un detalle. Un ramo en las manos. Una intención en el corazón.</p>
-        <a class="btn btn-primary btn-xl" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20pedir%20un%20arreglo" target="_blank" rel="noopener">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp
+        <p class="cta-lead" id="mid-title" data-en="The best surprises begin with a detail. A bouquet in your hands. An intention in your heart.">Las mejores sorpresas comienzan con un detalle. Un ramo en las manos. Una intención en el corazón.</p>
+        <a class="btn btn-primary btn-xl" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20pedir%20un%20arreglo" data-en-href="https://wa.me/50243003964?text=Hello%20MetamorFlor%2C%20I%27d%20like%20to%20order%20an%20arrangement" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Message us on WhatsApp">Escribir por WhatsApp</span>
         </a>
       </div>
     </section>
 
-    <!-- 7. OCASIONES: bloque crema como contraste; tarjetas con profundidad interna -->
+    <!-- 7. OCASIONES -->
     <section class="occasions" id="ocasiones" aria-labelledby="occ-title">
       <div class="wrap">
-        <h2 id="occ-title" class="reveal">Porque no se trata solo de regalar flores. Se trata de hacer sentir especial a alguien.</h2>
+        <h2 id="occ-title" class="reveal" data-en="Because it’s not just about giving flowers. It’s about making someone feel special.">Porque no se trata solo de regalar flores. Se trata de hacer sentir especial a alguien.</h2>
         <ul class="occ-grid">
-          <li class="occ reveal" style="--z:0; --d:0ms"><div class="occ-face" data-tilt><svg class="occ-ghost" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-corazon"/></svg><h3>Aniversarios</h3><p>Para celebrar lo que han construido juntos.</p></div></li>
-          <li class="occ reveal" style="--z:1; --d:100ms"><div class="occ-face" data-tilt><svg class="occ-ghost" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pastel"/></svg><h3>Cumpleaños</h3><p>Un detalle pensado para quien cumple años.</p></div></li>
-          <li class="occ reveal" style="--z:2; --d:200ms"><div class="occ-face" data-tilt><svg class="occ-ghost" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-regalo"/></svg><h3>Sorpresas</h3><p>Las mejores sorpresas comienzan con un detalle. Un ramo en las manos. Una intención en el corazón.</p></div></li>
-          <li class="occ reveal" style="--z:1; --d:0ms"><div class="occ-face" data-tilt><svg class="occ-ghost" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-flor"/></svg><h3>Simplemente porque sí</h3><p>No hace falta una fecha especial para decir lo que sientes.</p></div></li>
-          <li class="occ reveal" style="--z:0; --d:100ms"><div class="occ-face" data-tilt><svg class="occ-ghost" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-lazo"/></svg><h3>Día de la Madre</h3><p>Tú eliges las flores… nosotros nos encargamos de convertirlas en un arreglo inolvidable.</p></div></li>
-          <li class="occ reveal" style="--z:2; --d:200ms"><div class="occ-face" data-tilt><svg class="occ-ghost" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-destello"/></svg><h3>A la medida</h3><p>Sorprende con algo hecho a su medida.</p></div></li>
+          <li class="occ reveal" style="--z:0; --d:0ms"><div class="occ-face" data-tilt><svg class="occ-ghost" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-corazon"/></svg><h3 data-en="Anniversaries">Aniversarios</h3><p data-en="To celebrate what you’ve built together.">Para celebrar lo que han construido juntos.</p></div></li>
+          <li class="occ reveal" style="--z:1; --d:100ms"><div class="occ-face" data-tilt><svg class="occ-ghost" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pastel"/></svg><h3 data-en="Birthdays">Cumpleaños</h3><p data-en="A thoughtful detail for the one having a birthday.">Un detalle pensado para quien cumple años.</p></div></li>
+          <li class="occ reveal" style="--z:2; --d:200ms"><div class="occ-face" data-tilt><svg class="occ-ghost" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-regalo"/></svg><h3 data-en="Surprises">Sorpresas</h3><p data-en="The best surprises begin with a detail. A bouquet in your hands. An intention in your heart.">Las mejores sorpresas comienzan con un detalle. Un ramo en las manos. Una intención en el corazón.</p></div></li>
+          <li class="occ reveal" style="--z:1; --d:0ms"><div class="occ-face" data-tilt><svg class="occ-ghost" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-flor"/></svg><h3 data-en="Just because">Simplemente porque sí</h3><p data-en="You don’t need a special date to say how you feel.">No hace falta una fecha especial para decir lo que sientes.</p></div></li>
+          <li class="occ reveal" style="--z:0; --d:100ms"><div class="occ-face" data-tilt><svg class="occ-ghost" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-lazo"/></svg><h3 data-en="Mother’s Day">Día de la Madre</h3><p data-en="You choose the flowers… we turn them into an unforgettable arrangement.">Tú eliges las flores… nosotros nos encargamos de convertirlas en un arreglo inolvidable.</p></div></li>
+          <li class="occ reveal" style="--z:2; --d:200ms"><div class="occ-face" data-tilt><svg class="occ-ghost" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-destello"/></svg><h3 data-en="Made to order">A la medida</h3><p data-en="Surprise them with something made just for them.">Sorprende con algo hecho a su medida.</p></div></li>
         </ul>
       </div>
     </section>
 
-    <!-- 8. GALERÍA: bento asimétrico con marcadores de tono distinto -->
+    <!-- 8. GALERÍA: piezas ilustradas (no son fotos), lightbox y vista completa -->
     <section class="gallery" id="galeria" aria-labelledby="gal-title">
       <div class="wrap">
         <div class="gal-head reveal">
-          <h2 id="gal-title">Galería</h2>
-          <p>Espacios reservados para las fotos de sus arreglos.</p>
+          <h2 id="gal-title" data-en="Gallery">Galería</h2>
+          <div class="gal-intro">
+            <p data-en="Flowers, wines, cheeses and the occasions they belong to, drawn in the house style. Open any piece to see it up close and ask for something like it.">Flores, vinos, quesos y las ocasiones que acompañan, dibujados con el estilo de la casa. Abre cualquier pieza para verla de cerca y pedir algo parecido.</p>
+            <p class="gal-note" data-en="Example illustrations, not photographs of real arrangements.">Ilustraciones de ejemplo, no fotografías de arreglos reales.</p>
+          </div>
         </div>
-        <div class="bento">
-          <div class="ph tile t1 v-wine reveal" style="--d:0ms" role="img" aria-label="Foto de ejemplo: arreglo destacado"><svg class="motif" viewBox="0 0 200 160" aria-hidden="true"><use href="#i-fly"/></svg><span class="lbl">Foto de ejemplo</span></div>
-          <div class="ph tile t2 v-magenta reveal" style="--d:120ms" role="img" aria-label="Foto de ejemplo: ramo"><svg class="motif" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-flor"/></svg><span class="lbl">Foto de ejemplo</span></div>
-          <div class="ph tile t3 v-gold reveal" style="--d:200ms" role="img" aria-label="Foto de ejemplo: mesa de vinos"><svg class="motif" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-copa"/></svg><span class="lbl">Foto de ejemplo</span></div>
-          <div class="ph tile t4 v-plum reveal" style="--d:120ms" role="img" aria-label="Foto de ejemplo: tabla de quesos"><svg class="motif" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-queso"/></svg><span class="lbl">Foto de ejemplo</span></div>
-          <div class="ph tile t5 v-magenta reveal" style="--d:240ms" role="img" aria-label="Foto de ejemplo: detalle floral"><svg class="motif" viewBox="0 0 60 100" aria-hidden="true"><use href="#i-petal"/></svg><span class="lbl">Foto de ejemplo</span></div>
+        <ul class="gal-grid" id="gal-grid" data-gallery="main"></ul>
+        <div class="gal-more reveal">
+          <button class="btn btn-ghost btn-xl" type="button" data-open-archive aria-haspopup="dialog">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg><span data-en="See more · 20 pieces">Ver más · 20 piezas</span>
+          </button>
         </div>
         <blockquote class="pull reveal">
-          <p>El arte de regalar, elevado a su máxima expresión.</p>
+          <p data-en="The art of giving, elevated to its finest expression.">El arte de regalar, elevado a su máxima expresión.</p>
         </blockquote>
       </div>
     </section>
 
-    <!-- 9. VISÍTANOS: mapa embebido sin API key, integrado en la sección -->
+    <!-- 9. CÓMO PEDIR: secuencia real de tres pasos, termina en WhatsApp -->
+    <section class="steps" id="como-pedir" aria-labelledby="steps-title">
+      <div class="wrap">
+        <h2 id="steps-title" class="reveal" data-en="How to order">Cómo pedir</h2>
+        <ol class="steps-list">
+          <li class="step reveal" style="--d:0ms">
+            <span class="step-n" aria-hidden="true">1</span>
+            <h3 data-en="Choose the occasion">Elige la ocasión</h3>
+            <p data-en="Find ideas in the gallery, or tell us what you have in mind: flowers, wine, cheese, or all three.">Inspírate en la galería o cuéntanos qué tienes en mente: flores, vino, quesos o todo junto.</p>
+          </li>
+          <li class="step reveal" style="--d:100ms">
+            <span class="step-n" aria-hidden="true">2</span>
+            <h3 data-en="Write to us on WhatsApp">Escríbenos por WhatsApp</h3>
+            <p data-en="Tell us who it’s for, when you need it and the message you want to send with it.">Dinos para quién es, para cuándo lo necesitas y el mensaje que quieres que lo acompañe.</p>
+          </li>
+          <li class="step reveal" style="--d:200ms">
+            <span class="step-n" aria-hidden="true">3</span>
+            <h3 data-en="We confirm with you">Confirmamos contigo</h3>
+            <p data-en="We reply on WhatsApp to fine-tune the details and confirm your order.">Te respondemos por WhatsApp para afinar los detalles y confirmar tu pedido.</p>
+          </li>
+        </ol>
+        <div class="steps-cta reveal">
+          <a class="btn btn-primary btn-xl" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20empezar%20un%20pedido.%20Es%20para%3A%20" data-en-href="https://wa.me/50243003964?text=Hello%20MetamorFlor%2C%20I%27d%20like%20to%20start%20an%20order.%20It%27s%20for%3A%20" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Start my order on WhatsApp">Empezar mi pedido por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. INSTAGRAM: perfil real, sin feed inventado -->
+    <section class="insta" id="instagram" aria-labelledby="ig-title">
+      <div class="wrap insta-grid">
+        <a class="ig-ring reveal" href="https://www.instagram.com/metamor_flor/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <span class="ig-ring-in"><img src="assets/metamorflor-logo-640.webp" width="640" height="640" alt="" loading="lazy"></span>
+        </a>
+        <div class="insta-copy reveal" style="--d:100ms">
+          <p class="ig-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</p>
+          <h2 id="ig-title"><span class="sr-only" data-en="Follow us on Instagram:">Síguenos en Instagram:</span> @metamor_flor</h2>
+          <p class="ig-lead" data-en="Follow us to see our arrangements and what’s new at MetamorFlor.">Síguenos para ver nuestros arreglos y las novedades de MetamorFlor.</p>
+          <a class="btn btn-primary btn-xl" href="https://www.instagram.com/metamor_flor/" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg><span data-en="Follow on Instagram">Seguir en Instagram</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. VISÍTANOS -->
     <section class="visit" id="visitanos" aria-labelledby="visit-title">
       <div class="wrap visit-grid">
         <div class="visit-card reveal">
-          <h2 id="visit-title">Visítanos en Panajachel</h2>
+          <h2 id="visit-title" data-en="Visit us in Panajachel">Visítanos en Panajachel</h2>
           <p class="addr">Calle Rancho Grande, Panajachel, Sololá</p>
-          <p class="note">Ubicación aproximada: confirma por WhatsApp.</p>
+          <p class="note" data-en="Approximate location: please confirm on WhatsApp.">Ubicación aproximada: confirma por WhatsApp.</p>
           <p class="wa-line">WhatsApp +502 4300-3964</p>
           <div class="visit-actions">
-            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=14.74072,-91.156159" target="_blank" rel="noopener">Cómo llegar</a>
-            <a class="btn btn-ghost" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20arreglos" target="_blank" rel="noopener">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Preguntar por WhatsApp
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=14.74072,-91.156159" target="_blank" rel="noopener" data-en="Get directions">Cómo llegar</a>
+            <a class="btn btn-ghost" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20arreglos" data-en-href="https://wa.me/50243003964?text=Hello%20MetamorFlor%2C%20I%27d%20like%20some%20information%20about%20your%20arrangements" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Ask on WhatsApp">Preguntar por WhatsApp</span>
             </a>
           </div>
         </div>
@@ -240,6 +422,7 @@
           <iframe
             src="https://www.google.com/maps?q=Calle+Rancho+Grande,+Panajachel,+Solol%C3%A1,+Guatemala&amp;output=embed"
             title="Mapa de ubicación aproximada de MetamorFlor en Panajachel, Sololá"
+            data-en-title="Map of MetamorFlor’s approximate location in Panajachel, Sololá"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             width="600" height="440"></iframe>
@@ -247,12 +430,12 @@
       </div>
     </section>
 
-    <!-- 10. CIERRE -->
+    <!-- 12. CIERRE -->
     <section class="closing" aria-labelledby="close-title">
       <div class="wrap closing-inner reveal">
-        <h2 id="close-title">Haz que tu próximo detalle hable por ti.</h2>
-        <a class="btn btn-primary btn-xl" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Realiza tu pedido por WhatsApp
+        <h2 id="close-title" data-en="Let your next detail speak for you.">Haz que tu próximo detalle hable por ti.</h2>
+        <a class="btn btn-primary btn-xl" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20hacer%20un%20pedido" data-en-href="https://wa.me/50243003964?text=Hello%20MetamorFlor%2C%20I%27d%20like%20to%20place%20an%20order" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Place your order on WhatsApp">Realiza tu pedido por WhatsApp</span>
         </a>
       </div>
     </section>
@@ -260,19 +443,83 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p class="foot-brand">MetamorFlor</p>
-      <p class="foot-line">Flores - Vinos - Quesos</p>
-      <nav class="foot-links" aria-label="Redes y contacto">
+      <div class="foot-id">
+        <p class="foot-brand">MetamorFlor</p>
+        <p class="foot-line" data-en="Flowers - Wines - Cheeses">Flores - Vinos - Quesos</p>
+      </div>
+      <nav class="foot-links" aria-label="Redes y contacto" data-en-aria-label="Social and contact">
         <a href="https://www.instagram.com/metamor_flor/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.facebook.com/491223387417353" target="_blank" rel="noopener">Facebook</a>
         <a href="https://wa.me/50243003964" target="_blank" rel="noopener">WhatsApp</a>
       </nav>
+      <p class="visits" hidden>
+        <svg class="visits-ico" viewBox="0 0 60 100" aria-hidden="true"><use href="#i-petal"/></svg>
+        <span class="visits-n" id="visit-count"></span>
+        <span class="visits-l">visitantes</span>
+      </p>
     </div>
   </footer>
 
-  <a class="fab-wa" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" aria-label="Escribir a MetamorFlor por WhatsApp">
+  <a class="fab-wa" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20hacer%20un%20pedido" data-en-href="https://wa.me/50243003964?text=Hello%20MetamorFlor%2C%20I%27d%20like%20to%20place%20an%20order" target="_blank" rel="noopener" aria-label="Escribir a MetamorFlor por WhatsApp" data-en-aria-label="Message MetamorFlor on WhatsApp">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
   </a>
+
+  <!-- Lightbox: una pieza a la vez -->
+  <dialog class="lb" id="lightbox" aria-labelledby="lb-title" data-lenis-prevent>
+    <div class="lb-inner">
+      <div class="lb-art">
+        <svg class="art" viewBox="0 0 200 250" aria-hidden="true"><use href="#a-ramo"/></svg>
+        <span class="lbl" data-en="Example">Ejemplo</span>
+      </div>
+      <div class="lb-text">
+        <p class="lb-cat"></p>
+        <h2 id="lb-title"></h2>
+        <p class="lb-desc"></p>
+        <p class="lb-note" data-en="Example illustration in the MetamorFlor style. Tell us what you like and we’ll prepare something similar.">Ilustración de ejemplo con el estilo de MetamorFlor. Cuéntanos qué te gusta y preparamos algo parecido.</p>
+        <a class="btn btn-primary lb-wa" href="https://wa.me/50243003964" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Ask for something like this">Pedir algo así</span>
+        </a>
+        <div class="lb-nav">
+          <button class="lb-step" type="button" data-step="-1" aria-label="Pieza anterior" data-en-aria-label="Previous piece"><svg class="icon flip" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <span class="lb-count" aria-live="polite"></span>
+          <button class="lb-step" type="button" data-step="1" aria-label="Pieza siguiente" data-en-aria-label="Next piece"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <button class="x-btn" type="button" data-close aria-label="Cerrar" data-en-aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </dialog>
+
+  <!-- Vista completa de la galería ("Ver más") -->
+  <dialog class="archive" id="archive" aria-labelledby="ar-title" data-lenis-prevent>
+    <div class="ar-bar">
+      <button class="ar-back" type="button" data-close>
+        <svg class="icon flip" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg><span data-en="Back to the page">Volver a la página</span>
+      </button>
+      <button class="x-btn" type="button" data-close aria-label="Cerrar la galería" data-en-aria-label="Close the gallery"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="ar-body">
+      <div class="ar-head">
+        <h2 id="ar-title" data-en="The complete gallery">La galería completa</h2>
+        <p data-en="Twenty example pieces in the house style: bouquets, boxes, wines, cheese boards and table settings. When the real photos of the arrangements are ready, they take these places.">Veinte piezas de ejemplo con el estilo de la casa: ramos, cajas, vinos, tablas de quesos y centros de mesa. Cuando estén las fotos reales de los arreglos, ocupan estos mismos lugares.</p>
+      </div>
+      <ul class="gal-grid ar-grid" data-gallery="all"></ul>
+    </div>
+  </dialog>
+
+  <!-- Transición de idioma: pétalos, luz dorada, mariposa y barrido (decorativa) -->
+  <div class="lx" aria-hidden="true">
+    <div class="lx-veil">
+      <div class="lx-center">
+        <img src="assets/metamorflor-logo-160.webp" width="160" height="160" alt="">
+        <span class="lx-word"></span>
+      </div>
+    </div>
+    <div class="lx-edge"></div>
+    <div class="lx-beam"></div>
+    <div class="lx-petals"></div>
+    <svg class="lx-fly tone-wine" viewBox="0 0 200 160"><g class="lx-wings"><use href="#r-fly"/></g></svg>
+  </div>
+  <p class="sr-only" id="lang-status" aria-live="polite"></p>
 
   <script src="assets/js/gsap.min.js" defer></script>
   <script src="assets/js/ScrollTrigger.min.js" defer></script>

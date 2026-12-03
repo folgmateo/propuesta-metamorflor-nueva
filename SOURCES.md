@@ -1,6 +1,6 @@
 # Fuentes de cada dato del sitio
 
-Sitio de muestra no oficial. Los textos salen de las redes públicas de MetamorFlor. El logo es real; las imágenes de galería y tarjetas son marcadores "Foto de ejemplo". No hay precios, reseñas, cifras, años, nombres de personas ni horarios.
+Sitio de muestra no oficial. Los textos salen de las redes públicas de MetamorFlor. El logo es real; las imágenes de galería, anillo y tarjetas son ilustraciones SVG propias marcadas como "Ejemplo" (no son fotos de arreglos reales). No hay precios, reseñas, cifras, años, nombres de personas ni horarios.
 
 ## Fuentes
 
@@ -35,8 +35,10 @@ Sitio de muestra no oficial. Los textos salen de las redes públicas de MetamorF
 | Instagram https://www.instagram.com/metamor_flor/ · Facebook https://www.facebook.com/491223387417353 | Enlaces de la ficha pública y de Facebook |
 | Logo en cabecera y medallón del hero | Logo real: `assets/metamorflor-logo-640.webp` (fallback `assets/metamorflor-logo.jpg`) |
 | Favicon y touch icon | `assets/favicon.png`, `assets/apple-touch-icon.png` (del logo real) |
-| Galería, tarjetas de Lo que ofrecemos | Marcadores "Foto de ejemplo" (degradado vino/rosa, sin fotografías) |
-| "Espacios reservados para las fotos de sus arreglos." (subtítulo de Galería) | Redacción de la muestra. No afirma que la marca no tenga fotos. |
+| Galería (8 piezas + vista "Ver más" con 20), anillo 360° y tarjetas de Lo que ofrecemos | Ilustraciones SVG propias de la muestra (ramos, peonía, tulipanes, vino, brindis, tabla de quesos, caja, centro de mesa, mariposa, canasta), marcadas "Ejemplo". Títulos y descripciones describen el dibujo, no productos reales; sin precios. |
+| Textos de Galería, "Cómo pedir" (3 pasos), Instagram y lightbox | Redacción de la muestra. No afirman horarios, zonas de envío, precios ni plazos. |
+| Traducción al inglés (todos los textos, alt, aria-label, title, meta y mensajes de WhatsApp) | Traducción de la muestra de los textos en español. |
+| Conteo de visitantes del pie | Contador público Abacus (namespace metamorflor-nueva, key visitantes). Ver SKILLS-USED.md. |
 | Ornamentos (mariposa, pétalos), ondas del lago, iconos de redes, "Desliza" | Dibujos SVG y texto de interfaz propios de la muestra. |
 
 ## Versión 2: textos nuevos y origen
