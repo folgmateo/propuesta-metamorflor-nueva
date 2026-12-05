@@ -122,6 +122,27 @@
     }
    ],
    "color": "#7c5822"
+  },
+  "anillo-medida": {
+   "v": "6ec0e01b",
+   "archivo": "anillo-medida.jpg",
+   "ancho": 1001,
+   "alto": 1209,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-pagina/web/anillo-medida-6ec0e01b-480.webp"
+    },
+    {
+     "w": 960,
+     "src": "fotos-pagina/web/anillo-medida-6ec0e01b-960.webp"
+    },
+    {
+     "w": 1001,
+     "src": "fotos-pagina/web/anillo-medida-6ec0e01b-1001.webp"
+    }
+   ],
+   "color": "#786f6e"
   }
  }
 }
