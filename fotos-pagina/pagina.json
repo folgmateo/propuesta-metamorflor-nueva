@@ -21,6 +21,65 @@
     }
    ],
    "color": "#616d3b"
+  },
+  "queso1": {
+   "v": "3ddfec05",
+   "archivo": "queso1.jpg",
+   "ancho": 949,
+   "alto": 1657,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-pagina/web/queso1-3ddfec05-480.webp"
+    },
+    {
+     "w": 949,
+     "src": "fotos-pagina/web/queso1-3ddfec05-949.webp"
+    }
+   ],
+   "color": "#c8aa92"
+  },
+  "anillo-aniversario": {
+   "v": "1def8516",
+   "archivo": "anillo-aniversario.jpg",
+   "ancho": 1044,
+   "alto": 1018,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-pagina/web/anillo-aniversario-1def8516-480.webp"
+    },
+    {
+     "w": 960,
+     "src": "fotos-pagina/web/anillo-aniversario-1def8516-960.webp"
+    },
+    {
+     "w": 1044,
+     "src": "fotos-pagina/web/anillo-aniversario-1def8516-1044.webp"
+    }
+   ],
+   "color": "#9394ac"
+  },
+  "anillo-cumple": {
+   "v": "7267a517",
+   "archivo": "anillo-cumple.jpg",
+   "ancho": 996,
+   "alto": 1262,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-pagina/web/anillo-cumple-7267a517-480.webp"
+    },
+    {
+     "w": 960,
+     "src": "fotos-pagina/web/anillo-cumple-7267a517-960.webp"
+    },
+    {
+     "w": 996,
+     "src": "fotos-pagina/web/anillo-cumple-7267a517-996.webp"
+    }
+   ],
+   "color": "#7a7864"
   }
  }
 }
