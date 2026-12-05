@@ -1,5 +1,52 @@
 {
  "version": 1,
- "total": 0,
- "fotos": []
+ "total": 2,
+ "fotos": [
+  {
+   "id": "2026-12-05-130021-02-26e707bf",
+   "archivo": "2026-12-05-130021-02.jpg",
+   "ancho": 800,
+   "alto": 1200,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-galeria/web/2026-12-05-130021-02-26e707bf-480.webp"
+    },
+    {
+     "w": 800,
+     "src": "fotos-galeria/web/2026-12-05-130021-02-26e707bf-800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAwAwCdASoYACQAPu10s1OppqSipWgBMB2JZwDKeBBF2G4AAP7kiP8O7m69a2rSaRQFn/gyBsQAAA==",
+   "color": "#c8aa64",
+   "agregada": "2026-12-05T13:00:23-06:00",
+   "texto_es": "",
+   "texto_en": ""
+  },
+  {
+   "id": "2026-12-05-130021-01-97d86667",
+   "archivo": "2026-12-05-130021-01.jpg",
+   "ancho": 1600,
+   "alto": 1067,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-galeria/web/2026-12-05-130021-01-97d86667-480.webp"
+    },
+    {
+     "w": 960,
+     "src": "fotos-galeria/web/2026-12-05-130021-01-97d86667-960.webp"
+    },
+    {
+     "w": 1600,
+     "src": "fotos-galeria/web/2026-12-05-130021-01-97d86667-1600.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACwAgCdASoYABAAPu1iqU2ppaOiMAgBMB2JaQAAeyAA/vD5dgAAAA==",
+   "color": "#040304",
+   "agregada": "2026-12-05T12:59:40-06:00",
+   "texto_es": "",
+   "texto_en": ""
+  }
+ ]
 }
