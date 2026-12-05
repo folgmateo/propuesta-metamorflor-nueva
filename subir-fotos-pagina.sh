@@ -59,6 +59,21 @@ borrar_hueco() {
   done
 }
 
+# Respaldo automático del estado actual antes de cambiar fotos (tag respaldo-...). Nunca bloquea la subida.
+respaldo_auto() { # $1 = mensaje del respaldo
+  local base t n=2
+  [ -n "$(git -C "$REPO" tag --points-at HEAD --list 'respaldo-*')" ] && return 0
+  base="respaldo-$(date +%Y-%m-%d-%H%M)"; t="$base"
+  while git -C "$REPO" rev-parse -q --verify "refs/tags/$t" >/dev/null; do t="$base-$n"; n=$((n + 1)); done
+  if ! git -C "$REPO" tag -a "$t" -m "$1" HEAD >/dev/null 2>&1; then
+    echo "Aviso: no se pudo guardar el respaldo automático; se sigue con la subida."
+  elif git -C "$REPO" push -q origin "refs/tags/$t" >/dev/null 2>&1; then
+    echo "Respaldo guardado: $t"
+  else
+    echo "Respaldo guardado solo en esta computadora (no se pudo subir a GitHub): $t"
+  fi
+}
+
 # 1. Git
 command -v git >/dev/null 2>&1 || fin "Falta instalar Git: descárgalo en https://git-scm.com/install/windows (o en Mac: https://git-scm.com/install/mac) y vuelve a intentarlo."
 
@@ -91,6 +106,7 @@ if [ "${1:-}" = "--quitar" ]; then
   h="$(hueco_de "$2")"
   es_hueco "$h" || { lista_huecos; fin "\"$2\" no es un nombre de la lista."; }
   identidad
+  respaldo_auto "Respaldo automático antes de quitar una foto"
   borrar_hueco "$h" || fin "No se pudo quitar la foto."
   git -C "$REPO" add -A -- fotos-pagina
   git -C "$REPO" diff --cached --quiet && fin "No había ninguna foto para \"$h\"." 0
@@ -163,6 +179,7 @@ if [ -z "$puestas" ]; then mover; fin "No hay fotos nuevas para subir." 0; fi
 
 # 6. Guardar y subir
 identidad
+respaldo_auto "Respaldo automático antes de subir fotos"
 git -C "$REPO" add -A -- fotos-pagina && git -C "$REPO" commit -q -m "Fotos de la página: $puestas" || fin "No se pudo guardar el cambio en Git."
 publicar
 

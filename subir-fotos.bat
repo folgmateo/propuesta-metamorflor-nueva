@@ -93,6 +93,8 @@ goto :salir_ok
 rem 6. Guardar y subir
 :guardar
 call :identidad
+set "MSG=Respaldo automatico antes de subir fotos"
+call :respaldo_auto
 git -C "%REPO%" add -- fotos-galeria
 if errorlevel 1 goto :err_git
 git -C "%REPO%" commit -q -m "Fotos: %NUEVAS% nuevas"
@@ -112,6 +114,8 @@ if "%~2"=="" goto :quitar_uso
 set "NOMBRE=%~nx2"
 if not exist "%REPO%\fotos-galeria\%NOMBRE%" goto :quitar_falta
 call :identidad
+set "MSG=Respaldo automatico antes de quitar una foto"
+call :respaldo_auto
 git -C "%REPO%" rm -q -- "fotos-galeria/%NOMBRE%"
 if errorlevel 1 goto :err_git
 git -C "%REPO%" commit -q -m "Fotos: quitar %NOMBRE%"
@@ -169,6 +173,45 @@ echo Se omite "%NOMBRE%": pesa mas de 95 MB y GitHub no la acepta.
 exit /b 0
 :una_error
 echo No se pudo copiar "%NOMBRE%".
+exit /b 0
+
+rem Respaldo automatico del estado actual antes de cambiar fotos (tag respaldo-...) con el mensaje MSG.
+rem Solo si HEAD no tiene ya uno. Nunca bloquea la subida.
+:respaldo_auto
+for /f %%T in ('git -C "%REPO%" tag --points-at HEAD --list "respaldo-*"') do exit /b 0
+call :crear_respaldo
+if errorlevel 1 goto :respaldo_auto_mal
+git -C "%REPO%" push -q origin "refs/tags/%RESPALDO%" >nul 2>&1
+if errorlevel 1 goto :respaldo_auto_local
+echo Respaldo guardado: %RESPALDO%
+exit /b 0
+:respaldo_auto_local
+echo Respaldo guardado solo en esta computadora, no se pudo subir a GitHub: %RESPALDO%
+exit /b 0
+:respaldo_auto_mal
+echo Aviso: no se pudo guardar el respaldo automatico; se sigue con la subida.
+exit /b 0
+
+rem Crea el tag anotado respaldo-AAAA-MM-DD-HHMM (o -2, -3...) en HEAD con el mensaje MSG.
+rem Deja el nombre en RESPALDO. La hora se le pide a Git (date y time de cmd cambian con el idioma
+rem de Windows): se la pedimos a PowerShell, que ya viene con Windows.
+:crear_respaldo
+set "RESPALDO="
+set "RELOJ="
+for /f %%S in ('powershell -NoProfile -Command "Get-Date -Format yyyy-MM-dd-HHmm"') do set "RELOJ=%%S"
+if not defined RELOJ exit /b 1
+set "RBASE=respaldo-%RELOJ%"
+set "RESPALDO=%RBASE%"
+set "RN=2"
+:crear_buscar
+git -C "%REPO%" rev-parse -q --verify "refs/tags/%RESPALDO%" >nul 2>&1
+if errorlevel 1 goto :crear_tag
+set "RESPALDO=%RBASE%-%RN%"
+set /a RN+=1
+goto :crear_buscar
+:crear_tag
+git -C "%REPO%" tag -a "%RESPALDO%" -m "%MSG%" HEAD
+if errorlevel 1 exit /b 1
 exit /b 0
 
 :identidad

@@ -32,6 +32,21 @@ publicar() { # $1 = mensaje del commit
   fin "No se pudo subir a GitHub. Revisa tu conexión a internet y vuelve a intentarlo. Las fotos ya quedaron guardadas en $REPO y se subirán la próxima vez."
 }
 
+# Respaldo automático del estado actual antes de cambiar fotos (tag respaldo-...). Nunca bloquea la subida.
+respaldo_auto() { # $1 = mensaje del respaldo
+  local base t n=2
+  [ -n "$(git -C "$REPO" tag --points-at HEAD --list 'respaldo-*')" ] && return 0
+  base="respaldo-$(date +%Y-%m-%d-%H%M)"; t="$base"
+  while git -C "$REPO" rev-parse -q --verify "refs/tags/$t" >/dev/null; do t="$base-$n"; n=$((n + 1)); done
+  if ! git -C "$REPO" tag -a "$t" -m "$1" HEAD >/dev/null 2>&1; then
+    echo "Aviso: no se pudo guardar el respaldo automático; se sigue con la subida."
+  elif git -C "$REPO" push -q origin "refs/tags/$t" >/dev/null 2>&1; then
+    echo "Respaldo guardado: $t"
+  else
+    echo "Respaldo guardado solo en esta computadora (no se pudo subir a GitHub): $t"
+  fi
+}
+
 # 1. Git
 command -v git >/dev/null 2>&1 || fin "Falta instalar Git: descárgalo en https://git-scm.com/install/windows (o en Mac: https://git-scm.com/install/mac) y vuelve a intentarlo."
 
@@ -64,6 +79,7 @@ if [ "${1:-}" = "--quitar" ]; then
   nombre="$(basename "$2")"
   [ -f "$REPO/fotos-galeria/$nombre" ] || fin "No hay ninguna foto llamada \"$nombre\" en la galería."
   identidad
+  respaldo_auto "Respaldo automático antes de quitar una foto"
   git -C "$REPO" rm -q -- "fotos-galeria/$nombre" && git -C "$REPO" commit -q -m "Fotos: quitar $nombre" || fin "No se pudo quitar la foto."
   publicar
   fin "Listo: \"$nombre\" quitada. En unos 2 minutos desaparece de $SITE (puedes ver el avance en $ACTIONS)." 0
@@ -131,6 +147,7 @@ if [ $nuevas -eq 0 ]; then mover; fin "No hay fotos nuevas para subir." 0; fi
 
 # 6. Guardar y subir
 identidad
+respaldo_auto "Respaldo automático antes de subir fotos"
 git -C "$REPO" add -- fotos-galeria && git -C "$REPO" commit -q -m "Fotos: $nuevas nuevas" || fin "No se pudo guardar el cambio en Git."
 publicar
 

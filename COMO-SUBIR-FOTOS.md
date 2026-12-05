@@ -138,15 +138,46 @@ En la página, pulsa **Borrar el token de este iPad**, crea uno nuevo con el enl
 
 ---
 
-# D. O mándame las fotos
+# D. Copias de seguridad y volver a una versión anterior
+
+**Respaldo automático.** Cada vez que `subir-fotos` o `subir-fotos-pagina` van a subir o quitar fotos, antes guardan un respaldo de cómo estaba la web (en GitHub, con un nombre como `respaldo-2026-12-05-1540`). Solo verás una línea: «Respaldo guardado: …». Si subes varias veces seguidas sin otros cambios, no se repite.
+
+**Programas** (se descargan igual que `subir-fotos`, paso A.2): `respaldo.bat` y `restaurar-version.bat` en Windows, `respaldo.sh` y `restaurar-version.sh` en Mac. Ponlos en el Escritorio; si quieres, crea accesos directos con los nombres **«MetamorFlor - Hacer respaldo»** y **«MetamorFlor - Restaurar version»** (clic derecho en el archivo → *Enviar a* → *Escritorio (crear acceso directo)* y cámbiale el nombre).
+
+## 1. Hacer un respaldo a mano
+
+Doble clic en **MetamorFlor - Hacer respaldo** (`respaldo.bat`; en Mac: `bash respaldo.sh`). Puedes ponerle una nota: `respaldo.bat "antes de cambiar el banner"`.
+
+Además del respaldo en GitHub, deja una copia ZIP de toda la web en la carpeta **`MetamorFlor-respaldos`**, al lado de la carpeta de la web (en la PC de Mateo: `Documentos\MetamorFlor-respaldos`; si usas la copia por defecto, junto a `MetamorFlor-web` en tu carpeta de usuario). Al terminar te muestra la ruta exacta.
+
+## 2. Volver a una versión anterior
+
+1. Doble clic en **MetamorFlor - Restaurar version** (`restaurar-version.bat`; en Mac: `bash restaurar-version.sh`).
+2. Verás una lista numerada: primero los **Respaldos** (los más nuevos arriba) y luego los **Cambios recientes**, con su fecha. «(robot de fotos)» son los cambios que hace GitHub solo al preparar las fotos; «(versión actual)» es como está la web ahora.
+3. Escribe el número de la versión y pulsa Enter (Enter solo, o 0, cancela sin tocar nada).
+4. Escribe **SI** para confirmar (cualquier otra cosa cancela).
+
+En unos 2 minutos la web muestra esa versión. **Solo se cambian las fotos** (galería y fotos de la página); el diseño de la web no se toca. No se borra nada de forma definitiva: antes de restaurar se guarda un respaldo «Antes de restaurar …».
+
+## 3. Deshacer
+
+`restaurar-version.bat --deshacer` (en Mac: `bash restaurar-version.sh --deshacer`) vuelve a como estaba antes de la última restauración. También puedes abrir el programa normal y elegir el primer respaldo que dice «Antes de restaurar …». Un deshacer también se puede deshacer.
+
+## 4. Restaurar todo (solo Mateo)
+
+`restaurar-version.bat --todo` restaura también el diseño y el código, no solo las fotos. Pide una confirmación extra. El programa se copia solo a una carpeta temporal para correr, así que se puede abrir desde cualquier lugar.
+
+---
+
+# E. O mándame las fotos
 
 También puedes mandármelas (diciéndome cuáles son para la galería y cuáles para un lugar de la página) y yo las subo.
 
-# E. Qué pasa por dentro
+# F. Qué pasa por dentro
 
 Cada vez que entra una foto, GitHub la prepara para la web: la convierte a WEBP en varios tamaños (480, 960 y 1600 px de ancho; el banner también 2400), la endereza si salió girada y le quita los datos de ubicación y de la cámara. Los originales no se publican. La galería se acomoda sola a la cantidad: las primeras fotos en la página de inicio (8 en computadora, 6 en celular) y todas en "Ver más". Si no hay ninguna foto, se ven las ilustraciones de ejemplo.
 
-# F. Problemas comunes
+# G. Problemas comunes
 
 - **La foto no aparece:** espera 2 minutos y recarga la página.
 - **La foto de la página no cambió:** revisa que el nombre sea exactamente uno de la tabla (por ejemplo `vino1`, no `vino 1` ni `vinos1`).
