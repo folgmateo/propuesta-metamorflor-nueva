@@ -73,3 +73,11 @@ Sitio de muestra no oficial. Los textos salen de las redes públicas de MetamorF
 - Precios, productos específicos, envíos a domicilio, zonas de entrega, años de experiencia, testimonios y reseñas.
 - Fotografías reales o de stock. Todos los espacios de imagen son marcadores.
 - Coordenadas en el mapa embebido: el iframe usa la dirección escrita, no las coordenadas.
+
+## Versión 3: galería con fotos reales
+
+| Dato en el sitio | Origen |
+|---|---|
+| Fotos de la galería (cuando existan) | Fotos que sube el negocio a `fotos/`. Se publican convertidas a WEBP, sin datos de ubicación ni de cámara (`scripts/procesar_fotos.py`). Sin fotos, la galería sigue mostrando las ilustraciones de ejemplo. |
+| Textos de cada foto | Solo los que escriba el negocio en `fotos/descripciones.txt`. Si no hay, el texto alternativo es "Foto {n} de la galería de MetamorFlor". |
+| "Fotos de MetamorFlor. Abre cualquiera para verla de cerca y pedir algo parecido por WhatsApp.", "Todas las fotos de la galería…", "Cuéntanos qué te gusta y preparamos algo parecido.", "Ver más · {n} fotos" y mensajes de WhatsApp de la foto | Redacción de la muestra (texto de interfaz), con su traducción al inglés. No afirman precios, plazos ni productos. |

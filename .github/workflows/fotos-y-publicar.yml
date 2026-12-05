@@ -1,0 +1,93 @@
+# Procesa las fotos nuevas de fotos/ y publica la web en GitHub Pages.
+# Un solo workflow: un commit hecho con GITHUB_TOKEN no dispara otros workflows.
+name: Fotos y publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  fotos-y-sitio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Instalar dependencias
+        run: pip install -r scripts/requirements.txt
+
+      - name: Procesar fotos
+        run: python scripts/procesar_fotos.py
+
+      - name: Guardar las fotos procesadas en el repositorio
+        run: |
+          git add -A fotos
+          if git diff --cached --quiet; then
+            echo "Sin cambios en la galería."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Fotos: galería actualizada automáticamente"
+          for intento in 1 2 3; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then
+              exit 0
+            fi
+            echo "El push falló (intento $intento). Se vuelve a procesar sobre la versión más reciente."
+            git rebase --abort 2>/dev/null || true
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard "origin/$GITHUB_REF_NAME"
+            python scripts/procesar_fotos.py
+            git add -A fotos
+            git diff --cached --quiet && exit 0
+            git commit -m "Fotos: galería actualizada automáticamente"
+            sleep $((intento * 5))
+          done
+          echo "::error::No se pudieron guardar las fotos procesadas después de 3 intentos."
+          exit 1
+
+      - name: Armar el sitio público
+        run: |
+          mkdir -p _site/fotos
+          cp index.html _site/
+          cp -r assets _site/
+          cp fotos/fotos.json _site/fotos/
+          if [ -d fotos/web ]; then cp -r fotos/web _site/fotos/; fi
+          # Otros archivos públicos de la raíz, si existen (nunca .md, scripts ni fotos originales)
+          for f in *.html *.txt *.xml *.ico *.webmanifest *.png *.svg; do
+            if [ -f "$f" ]; then cp "$f" _site/; fi
+          done
+          du -sh _site
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  publicar:
+    needs: fotos-y-sitio
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

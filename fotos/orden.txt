@@ -1,0 +1,7 @@
+# Orden opcional de las fotos (puedes dejar este archivo así, sin nada más).
+# Escribe un nombre de archivo por línea: esas fotos salen primero, en ese orden.
+# Las demás van después, de la más nueva a la más vieja.
+# Las líneas que empiezan con # no cuentan. Ejemplo (quita el # para usarlo):
+#
+# ramo-rosas.jpg
+# IMG_1234.HEIC

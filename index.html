@@ -23,6 +23,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fotos/fotos.json" as="fetch" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>
     document.documentElement.classList.add('js');
@@ -335,20 +336,21 @@
       </div>
     </section>
 
-    <!-- 8. GALERÍA: piezas ilustradas (no son fotos), lightbox y vista completa -->
+    <!-- 8. GALERÍA: fotos reales de fotos/fotos.json; si no hay, piezas ilustradas de ejemplo. Lightbox y vista completa -->
     <section class="gallery" id="galeria" aria-labelledby="gal-title">
       <div class="wrap">
         <div class="gal-head reveal">
           <h2 id="gal-title" data-en="Gallery">Galería</h2>
           <div class="gal-intro">
-            <p data-en="Flowers, wines, cheeses and the occasions they belong to, drawn in the house style. Open any piece to see it up close and ask for something like it.">Flores, vinos, quesos y las ocasiones que acompañan, dibujados con el estilo de la casa. Abre cualquier pieza para verla de cerca y pedir algo parecido.</p>
-            <p class="gal-note" data-en="Example illustrations, not photographs of real arrangements.">Ilustraciones de ejemplo, no fotografías de arreglos reales.</p>
+            <p class="only-photos" data-en="Photos from MetamorFlor. Open any of them to see it up close and ask for something like it on WhatsApp.">Fotos de MetamorFlor. Abre cualquiera para verla de cerca y pedir algo parecido por WhatsApp.</p>
+            <p class="only-art" data-en="Flowers, wines, cheeses and the occasions they belong to, drawn in the house style. Open any piece to see it up close and ask for something like it.">Flores, vinos, quesos y las ocasiones que acompañan, dibujados con el estilo de la casa. Abre cualquier pieza para verla de cerca y pedir algo parecido.</p>
+            <p class="gal-note only-art" data-en="Example illustrations, not photographs of real arrangements.">Ilustraciones de ejemplo, no fotografías de arreglos reales.</p>
           </div>
         </div>
         <ul class="gal-grid" id="gal-grid" data-gallery="main"></ul>
         <div class="gal-more reveal">
           <button class="btn btn-ghost btn-xl" type="button" data-open-archive aria-haspopup="dialog">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg><span data-en="See more · 20 pieces">Ver más · 20 piezas</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg><span class="gal-more-l" data-en="See more · 20 pieces">Ver más · 20 piezas</span>
           </button>
         </div>
         <blockquote class="pull reveal">
@@ -469,13 +471,15 @@
     <div class="lb-inner">
       <div class="lb-art">
         <svg class="art" viewBox="0 0 200 250" aria-hidden="true"><use href="#a-ramo"/></svg>
-        <span class="lbl" data-en="Example">Ejemplo</span>
+        <span class="lbl only-art" data-en="Example">Ejemplo</span>
+        <img class="lb-photo" alt="" hidden>
       </div>
       <div class="lb-text">
         <p class="lb-cat"></p>
         <h2 id="lb-title"></h2>
         <p class="lb-desc"></p>
-        <p class="lb-note" data-en="Example illustration in the MetamorFlor style. Tell us what you like and we’ll prepare something similar.">Ilustración de ejemplo con el estilo de MetamorFlor. Cuéntanos qué te gusta y preparamos algo parecido.</p>
+        <p class="lb-note only-photos" data-en="Tell us what you like and we’ll prepare something similar.">Cuéntanos qué te gusta y preparamos algo parecido.</p>
+        <p class="lb-note only-art" data-en="Example illustration in the MetamorFlor style. Tell us what you like and we’ll prepare something similar.">Ilustración de ejemplo con el estilo de MetamorFlor. Cuéntanos qué te gusta y preparamos algo parecido.</p>
         <a class="btn btn-primary lb-wa" href="https://wa.me/50243003964" target="_blank" rel="noopener">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Ask for something like this">Pedir algo así</span>
         </a>
@@ -499,8 +503,9 @@
     </div>
     <div class="ar-body">
       <div class="ar-head">
-        <h2 id="ar-title" data-en="The complete gallery">La galería completa</h2>
-        <p data-en="Twenty example pieces in the house style: bouquets, boxes, wines, cheese boards and table settings. When the real photos of the arrangements are ready, they take these places.">Veinte piezas de ejemplo con el estilo de la casa: ramos, cajas, vinos, tablas de quesos y centros de mesa. Cuando estén las fotos reales de los arreglos, ocupan estos mismos lugares.</p>
+        <h2 id="ar-title" class="ar-title" data-en="The complete gallery">La galería completa</h2>
+        <p class="only-photos" data-en="Every photo in the gallery. Open any of them to see it up close.">Todas las fotos de la galería. Abre cualquiera para verla de cerca.</p>
+        <p class="only-art" data-en="Twenty example pieces in the house style: bouquets, boxes, wines, cheese boards and table settings. When the real photos of the arrangements are ready, they take these places.">Veinte piezas de ejemplo con el estilo de la casa: ramos, cajas, vinos, tablas de quesos y centros de mesa. Cuando estén las fotos reales de los arreglos, ocupan estos mismos lugares.</p>
       </div>
       <ul class="gal-grid ar-grid" data-gallery="all"></ul>
     </div>

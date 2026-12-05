@@ -1,0 +1,7 @@
+# Textos opcionales para las fotos (puedes dejar este archivo así, sin nada más).
+# Una línea por foto:  nombre-del-archivo.jpg | Texto en español | English text
+# El inglés es opcional: si falta, se usa el texto en español.
+# Las líneas que empiezan con # no cuentan. Ejemplos (quita el # para usarlos):
+#
+# ramo-rosas.jpg | Ramo de rosas para aniversario | Anniversary rose bouquet
+# IMG_1234.HEIC | Canasta con vino y quesos
