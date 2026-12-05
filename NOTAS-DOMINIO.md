@@ -9,4 +9,4 @@
 4. **Contador de visitas (Abacus):** en `assets/js/main.js` solo suma si el dominio termina en `.github.io`. Cambia esa condición por el dominio nuevo (`/metamorflor\.com\.gt$/`). Si quieres empezar de cero, cambia también la clave `metamorflor-nueva/visitantes`.
 5. **Textos de muestra:** quitar cualquier texto que diga "demo", "propuesta" o "muestra" (revisa `index.html`, el título y las descripciones) y actualizar `SOURCES.md` si deja de ser una muestra.
 6. **Buscadores:** si se agrega `robots.txt` o `sitemap.xml` en la raíz, el workflow ya los publica. El sitemap debe usar `https://metamorflor.com.gt/`. Después, darlo de alta en Google Search Console.
-7. **Scripts de subida:** `subir-fotos.bat` y `subir-fotos.sh` muestran la dirección del sitio en el mensaje final; cambia `SITE` por la nueva.
+7. **Scripts de subida:** `subir-fotos.bat`, `subir-fotos.sh`, `subir-fotos-pagina.bat` y `subir-fotos-pagina.sh` muestran la dirección del sitio en el mensaje final; cambia `SITE` por la nueva en los cuatro. Las fotos viven en `fotos-galeria/` y `fotos-pagina/`; no dependen del dominio.

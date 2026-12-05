@@ -1,4 +1,4 @@
-# Procesa las fotos nuevas de fotos/ y publica la web en GitHub Pages.
+# Procesa las fotos nuevas de fotos-galeria/ y fotos-pagina/ y publica la web en GitHub Pages.
 # Un solo workflow: un commit hecho con GITHUB_TOKEN no dispara otros workflows.
 name: Fotos y publicar
 
@@ -38,9 +38,9 @@ jobs:
 
       - name: Guardar las fotos procesadas en el repositorio
         run: |
-          git add -A fotos
+          git add -A fotos-galeria fotos-pagina
           if git diff --cached --quiet; then
-            echo "Sin cambios en la galería."
+            echo "Sin cambios en las fotos."
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -55,7 +55,7 @@ jobs:
             git fetch origin "$GITHUB_REF_NAME"
             git reset --hard "origin/$GITHUB_REF_NAME"
             python scripts/procesar_fotos.py
-            git add -A fotos
+            git add -A fotos-galeria fotos-pagina
             git diff --cached --quiet && exit 0
             git commit -m "Fotos: galería actualizada automáticamente"
             sleep $((intento * 5))
@@ -65,11 +65,14 @@ jobs:
 
       - name: Armar el sitio público
         run: |
-          mkdir -p _site/fotos
+          mkdir -p _site/fotos-galeria _site/fotos-pagina
           cp index.html _site/
           cp -r assets _site/
-          cp fotos/fotos.json _site/fotos/
-          if [ -d fotos/web ]; then cp -r fotos/web _site/fotos/; fi
+          # Solo los manifiestos y los webp: los originales no se publican
+          cp fotos-galeria/fotos.json _site/fotos-galeria/
+          if [ -d fotos-galeria/web ]; then cp -r fotos-galeria/web _site/fotos-galeria/; fi
+          cp fotos-pagina/pagina.json _site/fotos-pagina/
+          if [ -d fotos-pagina/web ]; then cp -r fotos-pagina/web _site/fotos-pagina/; fi
           # Otros archivos públicos de la raíz, si existen (nunca .md, scripts ni fotos originales)
           for f in *.html *.txt *.xml *.ico *.webmanifest *.png *.svg; do
             if [ -f "$f" ]; then cp "$f" _site/; fi

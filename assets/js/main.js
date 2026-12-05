@@ -1,7 +1,7 @@
 /* MetamorFlor · propuesta nueva. Interacciones.
    - Un solo reloj: el ticker de GSAP. Lenis solo con puntero fino (escritorio).
    - Idioma ES | EN: textos en atributos data-en / data-en-<atributo>; el español se lee del HTML.
-   - Con prefers-reduced-motion: sin giro, sin scrub, sin parallax, sin marquee; cambio de idioma con fundido corto.
+   - Con prefers-reduced-motion: sin scrub, sin entrada al medallón, sin parallax, sin marquee; cambio de idioma con fundido corto.
    - Sin JS o sin GSAP: el contenido sigue visible en su estado final. */
 (function () {
   'use strict';
@@ -92,15 +92,15 @@
   var allGrid = document.querySelector('[data-gallery="all"]');
   var moreBox = document.querySelector('.gal-more');
 
-  /* ---------- Fotos reales: fotos/fotos.json (lo genera scripts/procesar_fotos.py) ----------
+  /* ---------- Fotos reales: fotos-galeria/fotos.json (lo genera scripts/procesar_fotos.py) ----------
      Con total > 0 la galería usa solo esas fotos; si no hay, falla o tarda más de 2,5 s, quedan las ilustraciones. */
   var mode = null;   // null hasta decidir; luego 'art' o 'photo'
   var photos = [];
   var wide = window.matchMedia('(min-width: 900px)');
-  var HEX = /^#[0-9a-f]{6}$/i, LQIP = /^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/, SRC = /^fotos\/web\/[\w.-]+\.webp$/;
-  function okPhoto(f) {
+  var HEX = /^#[0-9a-f]{6}$/i, LQIP = /^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/, SRC = /^fotos-galeria\/web\/[\w.-]+\.webp$/;
+  function okPhoto(f, re) {
     return f && f.ancho > 0 && f.alto > 0 && Array.isArray(f.tamanos) && f.tamanos.length > 0 &&
-      f.tamanos.every(function (t) { return t && t.w > 0 && SRC.test(t.src); });
+      f.tamanos.every(function (t) { return t && t.w > 0 && re.test(t.src); });
   }
   function ptext(f) { return (lang === 'en' ? f.texto_en || f.texto_es : f.texto_es) || ''; }
   function palt(i) { return ptext(photos[i]) || fmt(L().photoAlt, { n: i + 1 }); }
@@ -297,20 +297,51 @@
     else if (e.key === 'ArrowLeft') stepLightbox(-1);
   });
 
-  /* ---------- Menú móvil ---------- */
+  /* ---------- Menú del celular ----------
+     En el celular el panel vive fuera del header (hermano de <header>): el backdrop-filter del header
+     es bloque contenedor de sus hijos position: fixed y recortaba el panel a la altura de la barra.
+     En escritorio (≥1180 px) la misma lista vuelve a la barra. Una sola lista de enlaces. */
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('site-nav');
-  function menuLabel() {
-    toggle.setAttribute('aria-label', toggle.getAttribute('aria-expanded') === 'true' ? L().menuClose : L().menuOpen);
-  }
-  toggle.addEventListener('click', function () {
-    var open = toggle.getAttribute('aria-expanded') !== 'true';
+  var header = document.querySelector('.site-header');
+  var navSpot = nav.nextElementSibling; // .header-actions: su lugar en la barra
+  var navVeil = document.querySelector('.nav-veil');
+  var desk = window.matchMedia('(min-width: 1180px)');
+  function menuIsOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
+  function menuLabel() { toggle.setAttribute('aria-label', menuIsOpen() ? L().menuClose : L().menuOpen); }
+  function setMenu(open, refocus) {
+    if (open === menuIsOpen()) return;
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('open', open);
+    root.classList.toggle('menu-open', open); // bloquea el scroll del fondo (CSS)
+    if (lenis) { if (open) lenis.stop(); else lenis.start(); }
     menuLabel();
+    if (open) nav.querySelector('a').focus({ preventScroll: true });
+    else if (refocus) toggle.focus();
+  }
+  function placeNav() {
+    if (desk.matches) { setMenu(false); navSpot.parentNode.insertBefore(nav, navSpot); }
+    else if (nav.parentNode !== header.parentNode) header.after(nav);
+  }
+  placeNav();
+  desk.addEventListener('change', placeNav);
+  toggle.addEventListener('click', function () { setMenu(!menuIsOpen(), true); });
+  navVeil.addEventListener('click', function () { setMenu(false, true); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); }); // y el ancla navega
+  document.addEventListener('click', function (e) { // clic fuera (barra, logo, idioma)
+    if (menuIsOpen() && !nav.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
   });
-  nav.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A' && toggle.getAttribute('aria-expanded') === 'true') toggle.click();
+  document.addEventListener('keydown', function (e) {
+    if (!menuIsOpen()) return;
+    if (e.key === 'Escape') { setMenu(false, true); return; }
+    if (e.key !== 'Tab') return;
+    // Tab queda dentro: botón del menú y enlaces del panel
+    var items = [toggle].concat(Array.prototype.slice.call(nav.querySelectorAll('a')));
+    var i = items.indexOf(document.activeElement), last = items.length - 1;
+    if (i < 0 || (e.shiftKey && i === 0) || (!e.shiftKey && i === last)) {
+      e.preventDefault();
+      items[e.shiftKey ? last : 0].focus();
+    }
   });
 
   /* ---------- Conteo de visitantes (Abacus, gratis y sin cuenta de pago) ----------
@@ -455,7 +486,7 @@
     tl.add(function () {
       var vis = textEls.filter(function (el) {
         var r = el.getBoundingClientRect();
-        return r.bottom > 0 && r.top < H && r.width > 0 && !el.closest('.site-header, .band, title');
+        return r.bottom > 0 && r.top < H && r.width > 0 && !el.closest('.site-header, .site-nav, .band, title');
       }).slice(0, 24);
       if (vis.length) gsap.from(vis, { autoAlpha: 0, y: 10, duration: 0.5, ease: 'power2.out', stagger: { amount: 0.25 }, clearProps: 'all' });
     }, 1.22);
@@ -468,7 +499,7 @@
   // Decide una sola vez: fotos reales o ilustraciones
   function startGallery(data) {
     if (mode) return;
-    photos = data && data.total > 0 && Array.isArray(data.fotos) ? data.fotos.filter(okPhoto) : [];
+    photos = data && data.total > 0 && Array.isArray(data.fotos) ? data.fotos.filter(function (f) { return okPhoto(f, SRC); }) : [];
     mode = photos.length ? 'photo' : 'art';
     if (mode === 'photo') { root.classList.add('has-photos'); allGrid.classList.add('is-photos'); }
     renderGalleries();
@@ -483,11 +514,42 @@
   }
   var galTimer = setTimeout(startGallery, 2500);
   if (window.fetch) {
-    fetch('fotos/fotos.json', { cache: 'no-cache' })
+    fetch('fotos-galeria/fotos.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { clearTimeout(galTimer); startGallery(d); })
       .catch(function () { clearTimeout(galTimer); startGallery(null); });
   } else startGallery(null);
+
+  /* ---------- Fotos fijas de la página: fotos-pagina/pagina.json (lo genera scripts/procesar_fotos.py) ----------
+     Cada hueco [data-slot] con foto la muestra encima de su ilustración; sin foto, queda el respaldo tal cual. */
+  var PSRC = /^fotos-pagina\/web\/[\w.-]+\.webp$/;
+  function applySlots(d) {
+    var h = d && d.huecos;
+    if (!h || typeof h !== 'object') return;
+    document.querySelectorAll('[data-slot]').forEach(function (el) {
+      var f = h[el.getAttribute('data-slot')], banner = el.classList.contains('hero');
+      if (!okPhoto(f, PSRC) || el.classList.contains('has-photo')) return;
+      var img = document.createElement('img');
+      img.className = 'slot-img';
+      img.alt = '';
+      img.width = f.ancho; img.height = f.alto;
+      img.decoding = 'async';
+      if (banner) img.setAttribute('fetchpriority', 'high'); else img.loading = 'lazy';
+      img.sizes = banner ? '100vw' : el.closest('.orbit') ? '(min-width: 900px) 230px, 170px' : '(min-width: 900px) 380px, 92vw';
+      img.srcset = srcset(f);
+      img.src = pick(f, 960).src;
+      el.insertBefore(img, el.firstChild);
+      el.classList.add('has-photo');
+      // La foto es de ambiente: el nombre del cartel ya está en su título visible
+      if (!banner) { el.removeAttribute('role'); el.setAttribute('aria-hidden', 'true'); }
+    });
+  }
+  if (window.fetch) {
+    fetch('fotos-pagina/pagina.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(applySlots)
+      .catch(function () { /* sin manifiesto: quedan las ilustraciones */ });
+  }
 
   /* ---------- Revelado escalonado, una sola vez ---------- */
   var reveals = document.querySelectorAll('.reveal');
@@ -553,11 +615,44 @@
     }
   });
 
-  // 3. Medallón: el logo gira 360° con el scroll en su sección
-  gsap.to('.medal-spin img', {
-    rotationY: 360, ease: 'none',
-    scrollTrigger: { trigger: '.medal', start: 'top top', end: 'bottom bottom', scrub: 0.6 }
+  // 3. Medallón: la cámara entra en el logo. Cada capa avanza en z real (perspectiva de .medal-scene),
+  //    así los anillos y pétalos pasan a distinta velocidad; el centro del logo se abre como un portal
+  //    (clip-path del texto, del tamaño del campo vino del logo) y revela «Detrás de cada arreglo».
+  //    El sticky de CSS sostiene la escena; solo transform, opacity y clip-path.
+  var medal = document.querySelector('.medal');
+  var mLogo = medal.querySelector('.medal-logo'), mText = medal.querySelector('.medal-text');
+  var P = 1200; // = perspective de .medal-scene en styles.css
+  var zEnd = function () { return window.innerWidth < 700 ? 1050 : 1110; }; // escala final P/(P-z): ~8 celular, ~13 escritorio
+  var mR = 0; // radio del logo en px, se mide al refrescar
+  ScrollTrigger.addEventListener('refreshInit', function () { mR = 0; });
+  var mTl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: medal, start: 'top top', end: 'bottom bottom', scrub: 0.7, invalidateOnRefresh: true,
+      onToggle: function (self) { medal.classList.toggle('is-live', self.isActive); }
+    },
+    onUpdate: function () {
+      mR = mR || mLogo.offsetWidth / 2;
+      var k = gsap.utils.clamp(0, 1, (mTl.progress() - 0.14) / 0.62);
+      var s = P / (P - gsap.getProperty(mLogo, 'z'));
+      // el hueco ocupa hasta el 60% del radio del logo (el campo vino), con arranque y llegada suaves
+      mText.style.clipPath = 'circle(' + (mR * s * 0.6 * k * k * (3 - 2 * k)).toFixed(1) + 'px at 50% 50%)';
+    }
   });
+  mTl.fromTo(mLogo, { z: 0 }, { z: zEnd, ease: 'power2.in', duration: 0.8, force3D: true }, 0)
+    .fromTo('.m-ring-back', { z: -320 }, { z: function () { return zEnd() * 0.78; }, ease: 'power2.in', duration: 0.8 }, 0)
+    .fromTo('.m-ring-dots', { z: -90, rotation: 0 }, { z: function () { return zEnd() * 0.95; }, rotation: 40, ease: 'power2.in', duration: 0.8 }, 0)
+    .fromTo('.m-ring-front', { z: 170, autoAlpha: 1 }, { z: 1170, ease: 'power2.in', duration: 0.62 }, 0)
+    .to('.m-ring-front', { autoAlpha: 0, duration: 0.1 }, 0.52);
+  [[-260, 30, 0], [-120, -50, 0.04], [40, 140, 0.02], [-380, -110, 0.08]].forEach(function (d, i) {
+    mTl.fromTo(medal.querySelectorAll('.m-petal')[i], { z: d[0], rotation: d[1], autoAlpha: 1 },
+      { z: 1160, rotation: d[1] + 120, ease: 'power2.in', duration: 0.62 - d[2] }, d[2])
+      .to(medal.querySelectorAll('.m-petal')[i], { autoAlpha: 0, duration: 0.08 }, 0.56);
+  });
+  mTl.fromTo(mText.children, { autoAlpha: 0, scale: 0.88, y: 26 },
+    { autoAlpha: 1, scale: 1, y: 0, ease: 'power2.out', duration: 0.24, stagger: 0.06 }, 0.56)
+    .to(mLogo, { autoAlpha: 0, duration: 0.04 }, 0.8) // ya tapado por el portal: se apaga para no pintarlo
+    .to({}, { duration: 0.2 }, 0.8); // pausa con el texto ya dentro, antes de soltar la escena
 
   // 4. Inclinación 3D de tarjetas (solo puntero fino)
   if (fine) {

@@ -1,5 +1,6 @@
 @echo off
-rem Sube fotos a la galeria de MetamorFlor. Solo necesita Git.
+rem Sube fotos a la galeria de MetamorFlor (carpeta fotos-galeria). Solo necesita Git.
+rem Para las fotos fijas de la pagina (banner, vino1...) usa subir-fotos-pagina.bat.
 rem Uso: arrastra fotos o carpetas encima de este archivo, o pon las fotos en
 rem      MetamorFlor-fotos-para-subir (en tu carpeta de usuario) y dale doble clic.
 rem      Para quitar una foto:  subir-fotos.bat --quitar "nombre.jpg"
@@ -33,7 +34,7 @@ echo Actualizando la copia de la web ...
 git -C "%REPO%" pull --rebase --autostash
 if errorlevel 1 goto :err_red
 :listo_repo
-if not exist "%REPO%\fotos\" mkdir "%REPO%\fotos"
+if not exist "%REPO%\fotos-galeria\" mkdir "%REPO%\fotos-galeria"
 type nul >"%LISTA%"
 
 rem Si una vez anterior no se pudo subir (sin internet), se sube ahora lo pendiente
@@ -92,7 +93,7 @@ goto :salir_ok
 rem 6. Guardar y subir
 :guardar
 call :identidad
-git -C "%REPO%" add -- fotos
+git -C "%REPO%" add -- fotos-galeria
 if errorlevel 1 goto :err_git
 git -C "%REPO%" commit -q -m "Fotos: %NUEVAS% nuevas"
 if errorlevel 1 goto :err_git
@@ -109,9 +110,9 @@ rem Modo quitar
 :quitar
 if "%~2"=="" goto :quitar_uso
 set "NOMBRE=%~nx2"
-if not exist "%REPO%\fotos\%NOMBRE%" goto :quitar_falta
+if not exist "%REPO%\fotos-galeria\%NOMBRE%" goto :quitar_falta
 call :identidad
-git -C "%REPO%" rm -q -- "fotos/%NOMBRE%"
+git -C "%REPO%" rm -q -- "fotos-galeria/%NOMBRE%"
 if errorlevel 1 goto :err_git
 git -C "%REPO%" commit -q -m "Fotos: quitar %NOMBRE%"
 if errorlevel 1 goto :err_git
@@ -130,7 +131,7 @@ goto :salir_error
 
 rem ---------- Subrutinas ----------
 
-rem 4. Copia una foto a fotos\ (omite repetidas, renombra si el nombre ya existe con otra foto)
+rem 4. Copia una foto a fotos-galeria\ (omite repetidas, renombra si el nombre ya existe con otra foto)
 :una
 set "SRC=%~f1"
 set "NOMBRE=%~nx1"
@@ -140,13 +141,13 @@ set "ES_FOTO="
 for %%E in (.jpg .jpeg .png .heic .heif .webp) do if /i "%~x1"=="%%E" set "ES_FOTO=1"
 if not defined ES_FOTO goto :una_ignorar
 if %~z1 GTR 99614720 goto :una_grande
-set "DEST=%REPO%\fotos\%NOMBRE%"
+set "DEST=%REPO%\fotos-galeria\%NOMBRE%"
 set "N=2"
 :una_buscar
 if not exist "%DEST%" goto :una_copiar
 fc /b "%SRC%" "%DEST%" >nul 2>&1
 if not errorlevel 1 goto :una_ya
-set "DEST=%REPO%\fotos\%BASE% (%N%)%EXT%"
+set "DEST=%REPO%\fotos-galeria\%BASE% (%N%)%EXT%"
 set /a N+=1
 goto :una_buscar
 :una_copiar

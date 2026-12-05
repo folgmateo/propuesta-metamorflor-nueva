@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Sube fotos a la galería de MetamorFlor. Solo necesita Git.
+# Sube fotos a la galería de MetamorFlor (carpeta fotos-galeria). Solo necesita Git.
+# Para las fotos fijas de la página (banner, vino1...) usa subir-fotos-pagina.sh.
 # Uso: arrastra fotos o carpetas sobre este archivo, o pon las fotos en
 #      ~/MetamorFlor-fotos-para-subir y ejecútalo sin nada.
 #      Para quitar una foto:  ./subir-fotos.sh --quitar "nombre.jpg"
@@ -42,7 +43,7 @@ else
   echo "Actualizando la copia de la web ..."
   git -C "$REPO" pull --rebase --autostash || fin "No se pudo actualizar la web. Revisa tu conexión a internet o que hayas iniciado sesión en GitHub, y vuelve a intentarlo."
 fi
-mkdir -p "$REPO/fotos"
+mkdir -p "$REPO/fotos-galeria"
 
 identidad() {
   [ -n "$(git -C "$REPO" config user.name)" ] || git -C "$REPO" config user.name "Mateo Folgar"
@@ -61,9 +62,9 @@ fi
 if [ "${1:-}" = "--quitar" ]; then
   [ -n "${2:-}" ] || fin "Escribe el nombre de la foto a quitar, por ejemplo: ./subir-fotos.sh --quitar \"ramo.jpg\""
   nombre="$(basename "$2")"
-  [ -f "$REPO/fotos/$nombre" ] || fin "No hay ninguna foto llamada \"$nombre\" en la galería."
+  [ -f "$REPO/fotos-galeria/$nombre" ] || fin "No hay ninguna foto llamada \"$nombre\" en la galería."
   identidad
-  git -C "$REPO" rm -q -- "fotos/$nombre" && git -C "$REPO" commit -q -m "Fotos: quitar $nombre" || fin "No se pudo quitar la foto."
+  git -C "$REPO" rm -q -- "fotos-galeria/$nombre" && git -C "$REPO" commit -q -m "Fotos: quitar $nombre" || fin "No se pudo quitar la foto."
   publicar
   fin "Listo: \"$nombre\" quitada. En unos 2 minutos desaparece de $SITE (puedes ver el avance en $ACTIONS)." 0
 fi
@@ -95,18 +96,18 @@ else
   fi
 fi
 
-# 4. Copiar a fotos/
+# 4. Copiar a fotos-galeria/
 nuevas=0
 subidas=()
 for f in "${fuentes[@]+"${fuentes[@]}"}"; do
   nombre="$(basename "$f")"
   if ! es_imagen "$f"; then echo "Se ignora \"$nombre\" (no es una foto JPG, PNG, HEIC o WEBP)."; continue; fi
   if [ "$(wc -c <"$f")" -gt "$MAX" ]; then echo "Se omite \"$nombre\": pesa más de 95 MB (GitHub no la acepta)."; continue; fi
-  dest="$REPO/fotos/$nombre"
+  dest="$REPO/fotos-galeria/$nombre"
   base="${nombre%.*}"; ext="${nombre##*.}"; n=2; ya=0
   while [ -e "$dest" ]; do
     if cmp -s "$f" "$dest"; then ya=1; break; fi
-    dest="$REPO/fotos/$base ($n).$ext"; n=$((n + 1))
+    dest="$REPO/fotos-galeria/$base ($n).$ext"; n=$((n + 1))
   done
   if [ $ya -eq 1 ]; then echo "\"$nombre\" ya estaba subida."; subidas+=("$f"); continue; fi
   cp "$f" "$dest" || { echo "No se pudo copiar \"$nombre\"."; continue; }
@@ -130,7 +131,7 @@ if [ $nuevas -eq 0 ]; then mover; fin "No hay fotos nuevas para subir." 0; fi
 
 # 6. Guardar y subir
 identidad
-git -C "$REPO" add -- fotos && git -C "$REPO" commit -q -m "Fotos: $nuevas nuevas" || fin "No se pudo guardar el cambio en Git."
+git -C "$REPO" add -- fotos-galeria && git -C "$REPO" commit -q -m "Fotos: $nuevas nuevas" || fin "No se pudo guardar el cambio en Git."
 publicar
 
 # 7 y 8

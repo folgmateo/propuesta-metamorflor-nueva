@@ -23,7 +23,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fotos/fotos.json" as="fetch" crossorigin="anonymous">
+  <link rel="preload" href="fotos-galeria/fotos.json" as="fetch" crossorigin="anonymous">
+  <link rel="preload" href="fotos-pagina/pagina.json" as="fetch" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>
     document.documentElement.classList.add('js');
@@ -195,10 +196,11 @@
       </div>
     </div>
   </header>
+  <div class="nav-veil" aria-hidden="true"></div>
 
   <main id="main">
     <!-- 1. HERO -->
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <section class="hero" id="inicio" aria-labelledby="hero-title" data-slot="banner">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="kicker" data-en="Flowers · Wines · Cheeses">Flores · Vinos · Quesos</p>
@@ -254,14 +256,14 @@
           <div class="orbit-floor" aria-hidden="true"></div>
           <div class="orbit-tilt">
             <ul class="orbit-ring">
-              <li style="--i:0"><div class="ph art-ph tone-wine" role="img" aria-label="Ilustración de ejemplo: flores" data-en-aria-label="Example illustration: flowers"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ramo"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Flowers">Flores</p></li>
-              <li style="--i:1"><div class="ph art-ph tone-gold" role="img" aria-label="Ilustración de ejemplo: vinos" data-en-aria-label="Example illustration: wines"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-vino"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Wines">Vinos</p></li>
-              <li style="--i:2"><div class="ph art-ph tone-plum" role="img" aria-label="Ilustración de ejemplo: quesos" data-en-aria-label="Example illustration: cheeses"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-tabla"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Cheeses">Quesos</p></li>
-              <li style="--i:3"><div class="ph art-ph tone-peony" role="img" aria-label="Ilustración de ejemplo: aniversarios" data-en-aria-label="Example illustration: anniversaries"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-brindis"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Anniversaries">Aniversarios</p></li>
-              <li style="--i:4"><div class="ph art-ph tone-cream" role="img" aria-label="Ilustración de ejemplo: cumpleaños" data-en-aria-label="Example illustration: birthdays"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-tulipanes"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Birthdays">Cumpleaños</p></li>
-              <li style="--i:5"><div class="ph art-ph tone-wine" role="img" aria-label="Ilustración de ejemplo: sorpresas" data-en-aria-label="Example illustration: surprises"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-caja"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Surprises">Sorpresas</p></li>
-              <li style="--i:6"><div class="ph art-ph tone-gold" role="img" aria-label="Ilustración de ejemplo: Día de la Madre" data-en-aria-label="Example illustration: Mother’s Day"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-peonia"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Mother’s Day">Día de la Madre</p></li>
-              <li style="--i:7"><div class="ph art-ph tone-plum" role="img" aria-label="Ilustración de ejemplo: a la medida" data-en-aria-label="Example illustration: made to order"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-mariposa"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Made to order">A la medida</p></li>
+              <li style="--i:0"><div class="ph art-ph tone-wine" data-slot="anillo-flores" role="img" aria-label="Ilustración de ejemplo: flores" data-en-aria-label="Example illustration: flowers"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ramo"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Flowers">Flores</p></li>
+              <li style="--i:1"><div class="ph art-ph tone-gold" data-slot="anillo-vino" role="img" aria-label="Ilustración de ejemplo: vinos" data-en-aria-label="Example illustration: wines"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-vino"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Wines">Vinos</p></li>
+              <li style="--i:2"><div class="ph art-ph tone-plum" data-slot="anillo-queso" role="img" aria-label="Ilustración de ejemplo: quesos" data-en-aria-label="Example illustration: cheeses"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-tabla"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Cheeses">Quesos</p></li>
+              <li style="--i:3"><div class="ph art-ph tone-peony" data-slot="anillo-aniversario" role="img" aria-label="Ilustración de ejemplo: aniversarios" data-en-aria-label="Example illustration: anniversaries"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-brindis"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Anniversaries">Aniversarios</p></li>
+              <li style="--i:4"><div class="ph art-ph tone-cream" data-slot="anillo-cumple" role="img" aria-label="Ilustración de ejemplo: cumpleaños" data-en-aria-label="Example illustration: birthdays"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-tulipanes"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Birthdays">Cumpleaños</p></li>
+              <li style="--i:5"><div class="ph art-ph tone-wine" data-slot="anillo-sorpresa" role="img" aria-label="Ilustración de ejemplo: sorpresas" data-en-aria-label="Example illustration: surprises"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-caja"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Surprises">Sorpresas</p></li>
+              <li style="--i:6"><div class="ph art-ph tone-gold" data-slot="anillo-madre" role="img" aria-label="Ilustración de ejemplo: Día de la Madre" data-en-aria-label="Example illustration: Mother’s Day"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-peonia"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Mother’s Day">Día de la Madre</p></li>
+              <li style="--i:7"><div class="ph art-ph tone-plum" data-slot="anillo-medida" role="img" aria-label="Ilustración de ejemplo: a la medida" data-en-aria-label="Example illustration: made to order"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-mariposa"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Made to order">A la medida</p></li>
             </ul>
           </div>
         </div>
@@ -271,8 +273,18 @@
     <!-- 4. MEDALLÓN -->
     <section class="medal" id="medallon" aria-labelledby="medal-title">
       <div class="medal-sticky">
-        <div class="medal-spin">
-          <img src="assets/metamorflor-logo-640.webp" width="640" height="640" alt="Logo de MetamorFlor, mariposa dorada sobre flores oscuras" data-en-alt="MetamorFlor logo, a golden butterfly over dark flowers">
+        <!-- Capas a distinta profundidad: al bajar, la cámara entra en el medallón y su centro se abre -->
+        <div class="medal-scene">
+          <span class="m-ring m-ring-back" aria-hidden="true"></span>
+          <span class="m-ring m-ring-dots" aria-hidden="true"></span>
+          <div class="medal-logo">
+            <img src="assets/metamorflor-logo-640.webp" width="640" height="640" alt="Logo de MetamorFlor, mariposa dorada sobre flores oscuras" data-en-alt="MetamorFlor logo, a golden butterfly over dark flowers">
+          </div>
+          <span class="m-ring m-ring-front" aria-hidden="true"></span>
+          <svg class="m-petal mp1" viewBox="0 0 60 100" aria-hidden="true"><use href="#i-petal"/></svg>
+          <svg class="m-petal mp2" viewBox="0 0 60 100" aria-hidden="true"><use href="#i-petal"/></svg>
+          <svg class="m-petal mp3" viewBox="0 0 60 100" aria-hidden="true"><use href="#i-petal"/></svg>
+          <svg class="m-petal mp4" viewBox="0 0 60 100" aria-hidden="true"><use href="#i-petal"/></svg>
         </div>
         <div class="medal-text">
           <h2 id="medal-title" data-en="Behind every arrangement.">Detrás de cada arreglo.</h2>
@@ -288,21 +300,21 @@
         <div class="offer-grid">
           <article class="card reveal" style="--d:0ms">
             <div class="tilt-inner" data-tilt>
-              <div class="ph ph-tall art-ph tone-wine" role="img" aria-label="Ilustración de ejemplo: ramo de rosas" data-en-aria-label="Example illustration: a bouquet of roses"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ramo"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div>
+              <div class="ph ph-tall art-ph tone-wine" data-slot="flores1" role="img" aria-label="Ilustración de ejemplo: ramo de rosas" data-en-aria-label="Example illustration: a bouquet of roses"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ramo"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div>
               <h3 data-en="Flowers">Flores</h3>
               <p data-en="Floral arrangements and premium bouquets, made for every moment.">Arreglos florales y ramos premium, pensados para cada momento.</p>
             </div>
           </article>
           <article class="card reveal" style="--d:120ms">
             <div class="tilt-inner" data-tilt>
-              <div class="ph ph-tall art-ph tone-gold" role="img" aria-label="Ilustración de ejemplo: botella de vino y copa" data-en-aria-label="Example illustration: a bottle of wine and a glass"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-vino"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div>
+              <div class="ph ph-tall art-ph tone-gold" data-slot="vino1" role="img" aria-label="Ilustración de ejemplo: botella de vino y copa" data-en-aria-label="Example illustration: a bottle of wine and a glass"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-vino"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div>
               <h3 data-en="Wines">Vinos</h3>
               <p data-en="Wines chosen with care to go with the celebration.">Vinos seleccionados con cuidado para acompañar la celebración.</p>
             </div>
           </article>
           <article class="card reveal" style="--d:240ms">
             <div class="tilt-inner" data-tilt>
-              <div class="ph ph-tall art-ph tone-plum" role="img" aria-label="Ilustración de ejemplo: tabla de quesos" data-en-aria-label="Example illustration: a cheese board"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-tabla"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div>
+              <div class="ph ph-tall art-ph tone-plum" data-slot="queso1" role="img" aria-label="Ilustración de ejemplo: tabla de quesos" data-en-aria-label="Example illustration: a cheese board"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-tabla"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div>
               <h3 data-en="Cheeses">Quesos</h3>
               <p data-en="Cheese boards to go with your flowers and wines.">Tablas de quesos para acompañar tus flores y vinos.</p>
             </div>
@@ -336,7 +348,7 @@
       </div>
     </section>
 
-    <!-- 8. GALERÍA: fotos reales de fotos/fotos.json; si no hay, piezas ilustradas de ejemplo. Lightbox y vista completa -->
+    <!-- 8. GALERÍA: fotos reales de fotos-galeria/fotos.json; si no hay, piezas ilustradas de ejemplo. Lightbox y vista completa -->
     <section class="gallery" id="galeria" aria-labelledby="gal-title">
       <div class="wrap">
         <div class="gal-head reveal">
