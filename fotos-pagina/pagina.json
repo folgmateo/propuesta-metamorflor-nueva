@@ -39,6 +39,27 @@
    ],
    "color": "#c8aa92"
   },
+  "anillo-flores": {
+   "v": "1a8f0f95",
+   "archivo": "anillo-flores.jpg",
+   "ancho": 1007,
+   "alto": 1306,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-pagina/web/anillo-flores-1a8f0f95-480.webp"
+    },
+    {
+     "w": 960,
+     "src": "fotos-pagina/web/anillo-flores-1a8f0f95-960.webp"
+    },
+    {
+     "w": 1007,
+     "src": "fotos-pagina/web/anillo-flores-1a8f0f95-1007.webp"
+    }
+   ],
+   "color": "#815834"
+  },
   "anillo-aniversario": {
    "v": "1def8516",
    "archivo": "anillo-aniversario.jpg",
