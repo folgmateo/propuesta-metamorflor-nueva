@@ -1,32 +1,7 @@
 {
  "version": 1,
- "total": 3,
+ "total": 2,
  "fotos": [
-  {
-   "id": "prueba-e2e-a-f1f7293f",
-   "archivo": "prueba e2e A.jpg",
-   "ancho": 1600,
-   "alto": 1067,
-   "tamanos": [
-    {
-     "w": 480,
-     "src": "fotos/web/prueba-e2e-a-f1f7293f-480.webp"
-    },
-    {
-     "w": 960,
-     "src": "fotos/web/prueba-e2e-a-f1f7293f-960.webp"
-    },
-    {
-     "w": 1600,
-     "src": "fotos/web/prueba-e2e-a-f1f7293f-1600.webp"
-    }
-   ],
-   "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaACsMoAlvBL0FU+e6feCYQAA/oWNU5afMQReSTijJp3t1VFrqJ65cwP5ee/boHIrmODSB3X5UU7zOafjnQtx6lLwo7aeBGFu8tHrAxFmL9vLEVKpTK/TF/f/ic028xF+zyJwKuBk7n48TfHuzgObDqEMeOtkiQSP6JyW4nW1lAAA",
-   "color": "#91324a",
-   "agregada": "2026-12-05T00:59:20-06:00",
-   "texto_es": "",
-   "texto_en": ""
-  },
   {
    "id": "prueba-e2e-b-958c5c79",
    "archivo": "prueba e2e B.JPG",
