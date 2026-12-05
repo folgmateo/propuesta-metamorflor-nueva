@@ -1,5 +1,198 @@
 {
  "version": 1,
- "total": 0,
- "fotos": []
+ "total": 8,
+ "fotos": [
+  {
+   "id": "2026-12-05-153911-01-5b7d3155",
+   "archivo": "2026-12-05-153911-01.jpg",
+   "ancho": 905,
+   "alto": 1117,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-galeria/web/2026-12-05-153911-01-5b7d3155-480.webp"
+    },
+    {
+     "w": 905,
+     "src": "fotos-galeria/web/2026-12-05-153911-01-5b7d3155-905.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRiYBAABXRUJQVlA4IBoBAAAQBgCdASoYAB4APu1irVAppSQisBgIATAdiWYAvkpsCVZ9xQnDtpAVkeXvvhXoPXVKL3TBUGKW7gAA/q26nGshyZvq9M3PdsxKmBvIwnTNf9bR1O/wci2LC4FZC809DZRMKuxKDJi4BfFDQ4VABGSLfxxVXE5vWFVJsY88OpZMJZe/HYSKnMH6lv8Kl5Yj1mn54fWjDVwkyQSc/SvE2Zq4548bF0VWLNQCv9sKma6/0r2uw2c1wiCbe0Zxtz/H0vdJgeTodF1Ok9pltc13l2FZT5zWoEEVXPqaYpCHYLKy6ciQmLnhthFNnooodfG1yn3gOas6vu0OnWfUgcMXcTwU8iw4SEo88mF4JFScy7AReYl1ghif6EAAAAA=",
+   "color": "#988d85",
+   "agregada": "2026-12-05T15:39:13-06:00",
+   "texto_es": "",
+   "texto_en": ""
+  },
+  {
+   "id": "2026-12-05-153911-02-a3a7436f",
+   "archivo": "2026-12-05-153911-02.jpg",
+   "ancho": 1010,
+   "alto": 1266,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-galeria/web/2026-12-05-153911-02-a3a7436f-480.webp"
+    },
+    {
+     "w": 960,
+     "src": "fotos-galeria/web/2026-12-05-153911-02-a3a7436f-960.webp"
+    },
+    {
+     "w": 1010,
+     "src": "fotos-galeria/web/2026-12-05-153911-02-a3a7436f-1010.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAABwBgCdASoYAB4APu1mqk8ppaOiKA1RMB2JaACdL9TK6vALm00KbHvAALSLNtVt+vkK6EgYKYWurar0Q1QA0QZtlCbWJWhWsVCwUB0Iyq0SzDC4tognm5DozNu0Stz5heWopXPAfM3KY/CCJOVMZz9ejzA/HPJexl//5ue0uRXND727BMYpIYXuShBHf0DYpZpN6a/IA19BKIV9ICZkortjhXMwpws/AXrvi07C/rhHE2uQmt84YZoJ056E4anotO2uLmNlbWO/+nMSGI5GeQoz8Syng3haCrDVnoBqNrtIwCk3Pm/MDc26aJ0W4GF6wC2Xq+aZ6ev7Hhtw9yQ1OX5Gd/qsapJfPUAAAA==",
+   "color": "#927b70",
+   "agregada": "2026-12-05T15:39:13-06:00",
+   "texto_es": "",
+   "texto_en": ""
+  },
+  {
+   "id": "2026-12-05-153911-03-a918e5bd",
+   "archivo": "2026-12-05-153911-03.jpg",
+   "ancho": 808,
+   "alto": 969,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-galeria/web/2026-12-05-153911-03-a918e5bd-480.webp"
+    },
+    {
+     "w": 808,
+     "src": "fotos-galeria/web/2026-12-05-153911-03-a918e5bd-808.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRh4BAABXRUJQVlA4IBIBAADwBQCdASoYAB0APu1krE+ppSQiMBgIATAdiWYAsR7VREep8QMqG5cGBn7b8lBoiq8+zOIYvou8AAD9+i97lbLQ9OHtQXnQVDRZuDIamxPxny59Ut/O2hcppTUim0dVgFHMRlgLRekR/SZPw4hpmjvNrjp5RQxoTbai0f40kRQ4U4w4LVI92In8Bm6AklYqG999uB4qZZzxRkDIJoyGhPTkaCbvVwwF2cjtuOen8/Vy1sXl63C9qU/eF8+XRL7UI6GyM/OAGbmGknGg3U5EjwcqTwU34QFvln/BBtArVTy6rXhEKnFYP7y2PJjbCma5l07+kPUberz3DhupNH8ib9DU1NHrvFW1LJ/SwaAFGZtrDPwA",
+   "color": "#c09c88",
+   "agregada": "2026-12-05T15:39:13-06:00",
+   "texto_es": "",
+   "texto_en": ""
+  },
+  {
+   "id": "2026-12-05-153911-04-79d2ca73",
+   "archivo": "2026-12-05-153911-04.jpg",
+   "ancho": 995,
+   "alto": 908,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-galeria/web/2026-12-05-153911-04-79d2ca73-480.webp"
+    },
+    {
+     "w": 960,
+     "src": "fotos-galeria/web/2026-12-05-153911-04-79d2ca73-960.webp"
+    },
+    {
+     "w": 995,
+     "src": "fotos-galeria/web/2026-12-05-153911-04-79d2ca73-995.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRgoBAABXRUJQVlA4IP4AAAAQBgCdASoYABYAPu1qrFEppaQiqAqpMB2JaACxHw7OAbRkeNXSAWhcHK7TTiALAcVd1MsAAzk34AAA/u3UK1YTJ5L56+4uKiDS6/sH5yUkn75ywQlAjwAVd5rrT6Hj5Rav64aHpdvf0Uya/s1dEZPeoBEZPvuJ7iQp6eHNNcfWWsvXndIfCxCi9C+s2r6s1YmD7w797dlP7NQQmcXsmnRmHTuNYh5QBllUYM+3ishnCr9TbK3m9TlkGsR59gErN3gY0fWtriOGUvZXZ4a8GVztvsGX5ResawJgkgrUv97z06ukHiJZRBQicCnPEgGBPwqKKOBtZdrlbTOzfa7AAA==",
+   "color": "#997569",
+   "agregada": "2026-12-05T15:39:13-06:00",
+   "texto_es": "",
+   "texto_en": ""
+  },
+  {
+   "id": "2026-12-05-153911-05-4af3ec0c",
+   "archivo": "2026-12-05-153911-05.jpg",
+   "ancho": 1008,
+   "alto": 898,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-galeria/web/2026-12-05-153911-05-4af3ec0c-480.webp"
+    },
+    {
+     "w": 960,
+     "src": "fotos-galeria/web/2026-12-05-153911-05-4af3ec0c-960.webp"
+    },
+    {
+     "w": 1008,
+     "src": "fotos-galeria/web/2026-12-05-153911-05-4af3ec0c-1008.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAABwBQCdASoYABUAPu1ur1IppiQiqAgBMB2JZgCdMt9nAVR2Mv+LfKCBlgKDS8xu2dYTZ9gAAOJQBabZNuuPUQUGPvIvhZyPmelRf6ZXHKS81cpbCNaz3aUPjWrAyN/SXX+BgE5z2Mf46pn85tucXBp+PBsjwyzQoTeKhVcss+bOR6+I07nt8OTAJ6/LQ0/MmP4zOE620mnZIjh3Bvv4TAyur948H+s+6hy/Y/vUv+IdPx5IuGwAnkmGaZWqI/SAwWDaVfezSofKjiupO0aBWDhZESCcAA==",
+   "color": "#b98f72",
+   "agregada": "2026-12-05T15:39:13-06:00",
+   "texto_es": "",
+   "texto_en": ""
+  },
+  {
+   "id": "2026-12-05-153911-06-6ff5bf5c",
+   "archivo": "2026-12-05-153911-06.jpg",
+   "ancho": 977,
+   "alto": 1189,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-galeria/web/2026-12-05-153911-06-6ff5bf5c-480.webp"
+    },
+    {
+     "w": 960,
+     "src": "fotos-galeria/web/2026-12-05-153911-06-6ff5bf5c-960.webp"
+    },
+    {
+     "w": 977,
+     "src": "fotos-galeria/web/2026-12-05-153911-06-6ff5bf5c-977.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRjQBAABXRUJQVlA4ICgBAACwBgCdASoYAB0APu1srFEppaQiqAqpMB2JaACdMt1lmCHjArYUFHuHFRe8Gdn5ZkBtuTNaz1QjrlPBQVTGyAD+wDC0Irf9NPf5Vmye6k1rnsXfpyeTd4bPQY+1sKQaAZv2/hV/+sVUWc1HD6mFbNtKx7cfbW6twvG6euJuZtYCKZlNL9UDmWNM7HQxkDBYcJ899MS92yoAKf4JpX8Pl4SpmQ+duerwy89WEfr3ogOdILINYn5mA4lYT7MEifdTDgzxd3lDTlgTTTxXNp+SN4jg8kEJTM+thk0lRe/oUH5uMUqbtMeKUhIDZ0MJUXCN0LNURj/DVDROVSo4bOrlYLTfy1KYbptkVR+UKjp0+Z4VtV4sfNaEaDMH3DhCnGogz85hrZwfK1iAAA==",
+   "color": "#b5906f",
+   "agregada": "2026-12-05T15:39:13-06:00",
+   "texto_es": "",
+   "texto_en": ""
+  },
+  {
+   "id": "2026-12-05-153911-07-ca8e5c2d",
+   "archivo": "2026-12-05-153911-07.jpg",
+   "ancho": 996,
+   "alto": 1259,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-galeria/web/2026-12-05-153911-07-ca8e5c2d-480.webp"
+    },
+    {
+     "w": 960,
+     "src": "fotos-galeria/web/2026-12-05-153911-07-ca8e5c2d-960.webp"
+    },
+    {
+     "w": 996,
+     "src": "fotos-galeria/web/2026-12-05-153911-07-ca8e5c2d-996.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRl4BAABXRUJQVlA4IFIBAAAQBgCdASoYAB4APu1iqU2ppaOiMAgBMB2JaACdMySs/+qatQxdVq5v5dekZ18yvuUJv/ejGdw9nyAA9pzpfvmsiMvxN88cD5OTXa8ZXbZ8nxqLXYHFx5QX9s1n8WsyjbsmDDtevelK/xOuHHBHhTpDp5vnlPD0ps84RnLfH7gQrIoAukb5NC2Eef0vqOVuqed9WbEeCoRF7XWmHOHZzpvF8zktvfl3es47nrcgzfKU+DFAotSr370WYg5AbIZL505l82SkmRNaTNwI8LcPW4M6vlPUEku1RoYMm3jdC6JhKXGM0VB6XdWVqSp5qVj3b0kl9WHn3v6wfDZD2zUhWL2wLG2Ype31f687jFdez2+LNsjD3papmJ6PY5fQt3iSk9WD/fylIMji98nZHs8JIZQJvSiRtXNB5m5YE0Jmrk+eTOzmupTnrBa6gwKXY/aGqAcAAA==",
+   "color": "#ab8b72",
+   "agregada": "2026-12-05T15:39:13-06:00",
+   "texto_es": "",
+   "texto_en": ""
+  },
+  {
+   "id": "2026-12-05-153911-08-d11dda3c",
+   "archivo": "2026-12-05-153911-08.jpg",
+   "ancho": 1004,
+   "alto": 1261,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-galeria/web/2026-12-05-153911-08-d11dda3c-480.webp"
+    },
+    {
+     "w": 960,
+     "src": "fotos-galeria/web/2026-12-05-153911-08-d11dda3c-960.webp"
+    },
+    {
+     "w": 1004,
+     "src": "fotos-galeria/web/2026-12-05-153911-08-d11dda3c-1004.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRjgBAABXRUJQVlA4ICwBAAAwBgCdASoYAB4APu1eq02ppKQiMBgMATAdiWwAsR7VQpnQNV1CxZ/go4mRgbGuo0XKkFgpisV1Uq0AANnJUmcFR9uwWpya+WI/uHzN3oml4PnSmxAw6IhbW+Gf3c6KrjuH6O0P9U7dtubFHoGHGsrpse6OfEenENp9NWqbsngounluIEyNtUt4+zt9LJZxPAI1SuNt0+L7TiLGDRQHPKXSsXemyI6AquyO/fW/dOeNyxyMIiu8xumiMY7+eKIKLMvVmXviSxGCN8a7QN1C6b38qkkTekmh1nWo8bD1Uu4ZrF3C5MsDUgUL1EkukQV3X029PCxbGi6QTrEiIVh+/oMWio8pMGrKzB41tNHo6JDfKa8tFHUQc4Pin1EfTTPbgrIefz4p/8RAhCxwAAA=",
+   "color": "#9f7b7f",
+   "agregada": "2026-12-05T15:39:13-06:00",
+   "texto_es": "",
+   "texto_en": ""
+  }
+ ]
 }
