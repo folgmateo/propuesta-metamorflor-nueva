@@ -80,6 +80,27 @@
     }
    ],
    "color": "#7a7864"
+  },
+  "anillo-sorpresa": {
+   "v": "5beced4e",
+   "archivo": "anillo-sorpresa.jpg",
+   "ancho": 992,
+   "alto": 1276,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-pagina/web/anillo-sorpresa-5beced4e-480.webp"
+    },
+    {
+     "w": 960,
+     "src": "fotos-pagina/web/anillo-sorpresa-5beced4e-960.webp"
+    },
+    {
+     "w": 992,
+     "src": "fotos-pagina/web/anillo-sorpresa-5beced4e-992.webp"
+    }
+   ],
+   "color": "#524941"
   }
  }
 }
