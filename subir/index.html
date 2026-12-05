@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- El token solo puede salir hacia api.github.com -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: data:; script-src 'self'; style-src 'self'; font-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#300115">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Subir fotos">
+  <title>Subir fotos · MetamorFlor</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <img src="../assets/metamorflor-logo-160.webp" alt="" width="56" height="56">
+    <div>
+      <h1>Subir fotos</h1>
+      <p class="sub">MetamorFlor</p>
+    </div>
+  </header>
+
+  <main>
+    <p id="estado" class="estado" role="status" aria-live="polite" hidden></p>
+
+    <!-- Configuración del token -->
+    <section id="config" class="panel" hidden>
+      <h2>Primero, conecta este iPad</h2>
+      <p>Para subir fotos hace falta un permiso de GitHub (un «token»). Se crea una sola vez y se queda guardado solo en este iPad.</p>
+      <p><a class="btn btn-sec" href="https://github.com/settings/personal-access-tokens/new?name=MetamorFlor%20iPad&amp;description=Subir%20fotos%20de%20MetamorFlor%20desde%20el%20iPad&amp;target_name=folgmateo&amp;expires_in=366&amp;contents=write&amp;actions=read" target="_blank" rel="noopener noreferrer">Crear el token en GitHub</a></p>
+      <form id="form-token" class="form-token" autocomplete="off">
+        <label for="token">Pega aquí el token (empieza por <code>github_pat_</code>)</label>
+        <input id="token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+        <button class="btn" type="submit">Guardar en este iPad</button>
+        <p id="token-error" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <!-- Las dos formas de subir -->
+    <section id="app" hidden>
+      <div class="tabs" role="tablist" aria-label="Qué quieres cambiar">
+        <button class="tab" role="tab" id="tab-pagina" aria-controls="modo-pagina" aria-selected="true">Fotos de la página</button>
+        <button class="tab" role="tab" id="tab-galeria" aria-controls="modo-galeria" aria-selected="false" tabindex="-1">Galería</button>
+      </div>
+
+      <div id="modo-pagina" role="tabpanel" aria-labelledby="tab-pagina">
+        <p class="intro">Cada foto va a un lugar fijo de la web. Si un lugar no tiene foto, se ve la ilustración.</p>
+        <ul id="huecos" class="huecos"></ul>
+      </div>
+
+      <div id="modo-galeria" role="tabpanel" aria-labelledby="tab-galeria" hidden>
+        <p class="intro">Elige una o varias fotos del carrete. Antes de subirlas puedes quitar las que no quieras.</p>
+        <button id="elegir-galeria" class="btn" type="button">Elegir fotos</button>
+        <input id="input-galeria" type="file" accept="image/*,.heic,.heif,.jpeg,.jpg,.png,.webp" multiple hidden>
+        <div id="tanda-box" hidden>
+          <h2 id="tanda-titulo">Para subir</h2>
+          <p id="tanda-aviso" class="aviso" hidden></p>
+          <ul id="tanda" class="grid"></ul>
+          <button id="subir-tanda" class="btn" type="button">Subir</button>
+        </div>
+        <h2>Fotos en la galería</h2>
+        <p id="galeria-vacia" class="muted" hidden>Todavía no hay fotos en la galería.</p>
+        <ul id="galeria" class="grid"></ul>
+        <button id="borrar-galeria" class="btn btn-peligro" type="button" hidden>Borrar las seleccionadas</button>
+      </div>
+    </section>
+
+    <details id="guia" class="panel guia">
+      <summary>Ayuda: cómo crear el token y poner esta página en la pantalla de inicio</summary>
+      <h3>Crear el token (una sola vez)</h3>
+      <ol>
+        <li>En esta página, pulsa el enlace <strong>«Crear el token en GitHub»</strong>. Inicia sesión si te lo pide.</li>
+        <li>Revisa el nombre («MetamorFlor iPad») y la caducidad (un año, 366 días; puedes elegir otra).</li>
+        <li>En <strong>Repository access</strong> (Acceso a repositorios) elige <strong>Only select repositories</strong> (Solo repositorios seleccionados) y marca <strong>propuesta-metamorflor-nueva</strong>. Esto hay que elegirlo a mano: el enlace no puede rellenarlo. No dejes «All repositories».</li>
+        <li>En <strong>Permissions → Repository permissions</strong> debe quedar <strong>Contents</strong> en <strong>Read and write</strong> (Contenido: lectura y escritura) y <strong>Actions</strong> en <strong>Read</strong> (Acciones: lectura). El enlace ya lo deja así; no actives nada más.</li>
+        <li>Pulsa <strong>Generate token</strong>, copia el token (empieza por <code>github_pat_</code>) y pégalo en esta página. GitHub solo lo muestra una vez.</li>
+        <li>Pulsa <strong>Guardar en este iPad</strong>. El token se queda en este iPad, no en la web.</li>
+      </ol>
+      <h3>Ponerla en la pantalla de inicio</h3>
+      <p>Hazlo en <strong>Safari</strong> (no en Chrome): abre esta página → pulsa el botón <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba) → <strong>Añadir a pantalla de inicio</strong> → ponle el nombre «Subir fotos» → <strong>Añadir</strong>.</p>
+      <h3>Si el token vence o se pierde</h3>
+      <p>Pulsa «Borrar el token de este iPad», crea otro con el enlace y pégalo. El viejo se puede borrar en GitHub: Settings → Developer settings → Fine-grained tokens.</p>
+    </details>
+
+    <p id="pie" class="pie" hidden><button id="borrar-token" class="btn btn-sec" type="button">Borrar el token de este iPad</button></p>
+  </main>
+</body>
+</html>

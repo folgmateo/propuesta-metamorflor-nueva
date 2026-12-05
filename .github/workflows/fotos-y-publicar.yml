@@ -73,6 +73,9 @@ jobs:
           if [ -d fotos-galeria/web ]; then cp -r fotos-galeria/web _site/fotos-galeria/; fi
           cp fotos-pagina/pagina.json _site/fotos-pagina/
           if [ -d fotos-pagina/web ]; then cp -r fotos-pagina/web _site/fotos-pagina/; fi
+          # Página para subir fotos desde el iPad (noindex, sin enlaces desde la web)
+          mkdir -p _site/subir
+          cp subir/*.html subir/*.css subir/*.js subir/*.webmanifest _site/subir/
           # Otros archivos públicos de la raíz, si existen (nunca .md, scripts ni fotos originales)
           for f in *.html *.txt *.xml *.ico *.webmanifest *.png *.svg; do
             if [ -f "$f" ]; then cp "$f" _site/; fi

@@ -104,15 +104,49 @@ El programa borra la foto anterior del mismo lugar (con cualquier extensión), p
 
 ---
 
-# C. O mándame las fotos
+# C. Desde el iPad
+
+Hay una página solo para subir fotos, pensada para Safari en el iPad:
+
+**https://folgmateo.github.io/propuesta-metamorflor-nueva/subir/**
+
+No aparece en la web ni en Google (no hay enlaces hacia ella). Tiene dos partes:
+
+- **Fotos de la página:** los 12 lugares de la tabla de la parte B, con la foto actual. Pulsa **Elegir foto** en un lugar y la foto se sube sola (reemplaza la anterior, aunque tuviera otra extensión). **Volver a la ilustración** quita la foto de ese lugar.
+- **Galería:** pulsa **Elegir fotos**, marca varias del carrete, quita las que no quieras y pulsa **Subir**. Abajo se ven las fotos actuales de la galería; marca las que quieras borrar y pulsa **Borrar**.
+
+La página achica cada foto antes de subirla (JPEG, 2400 px como máximo) y después te avisa cuando la web ya se actualizó.
+
+## Configuración (una sola vez): el token
+
+La página necesita un permiso de GitHub llamado *token*. Se guarda solo en ese iPad.
+
+1. Entra a la página de subir fotos y pulsa el enlace **«Crear el token en GitHub»** ([este enlace](https://github.com/settings/personal-access-tokens/new?name=MetamorFlor%20iPad&description=Subir%20fotos%20de%20MetamorFlor%20desde%20el%20iPad&target_name=folgmateo&expires_in=366&contents=write&actions=read)). Inicia sesión si te lo pide.
+2. Revisa el nombre («MetamorFlor iPad») y la caducidad (un año, 366 días; puedes elegir otra).
+3. En **Repository access** (Acceso a repositorios) elige **Only select repositories** (Solo repositorios seleccionados) y marca **propuesta-metamorflor-nueva**. Esto no viene relleno en el enlace (GitHub no lo permite): hay que elegirlo a mano. No dejes «All repositories».
+4. En **Permissions → Repository permissions** debe quedar: **Contents** en **Read and write** (Contenido: lectura y escritura) y **Actions** en **Read** (Acciones: lectura). El enlace ya lo deja así; no actives nada más.
+5. Pulsa **Generate token**, copia el token (empieza por `github_pat_`) y pégalo en la página de subir fotos. GitHub solo lo muestra una vez.
+6. Pulsa **Guardar en este iPad**. El token se queda en este dispositivo, no en la web.
+
+## Ponerla en la pantalla de inicio
+
+Hazlo en **Safari** (no en Chrome): abre la página → pulsa el botón **Compartir** (el cuadrado con la flecha hacia arriba) → **Añadir a pantalla de inicio** → ponle el nombre «Subir fotos» → **Añadir**. Queda como una app más.
+
+## Si el token vence o se pierde
+
+En la página, pulsa **Borrar el token de este iPad**, crea uno nuevo con el enlace del paso 1 y pégalo. El viejo se puede borrar en GitHub: **Settings → Developer settings → Fine-grained tokens**.
+
+---
+
+# D. O mándame las fotos
 
 También puedes mandármelas (diciéndome cuáles son para la galería y cuáles para un lugar de la página) y yo las subo.
 
-# D. Qué pasa por dentro
+# E. Qué pasa por dentro
 
 Cada vez que entra una foto, GitHub la prepara para la web: la convierte a WEBP en varios tamaños (480, 960 y 1600 px de ancho; el banner también 2400), la endereza si salió girada y le quita los datos de ubicación y de la cámara. Los originales no se publican. La galería se acomoda sola a la cantidad: las primeras fotos en la página de inicio (8 en computadora, 6 en celular) y todas en "Ver más". Si no hay ninguna foto, se ven las ilustraciones de ejemplo.
 
-# E. Problemas comunes
+# F. Problemas comunes
 
 - **La foto no aparece:** espera 2 minutos y recarga la página.
 - **La foto de la página no cambió:** revisa que el nombre sea exactamente uno de la tabla (por ejemplo `vino1`, no `vino 1` ni `vinos1`).
