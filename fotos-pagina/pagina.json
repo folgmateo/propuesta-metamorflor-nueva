@@ -101,6 +101,27 @@
     }
    ],
    "color": "#524941"
+  },
+  "anillo-madre": {
+   "v": "1bc08f3a",
+   "archivo": "anillo-madre.jpg",
+   "ancho": 1012,
+   "alto": 1324,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-pagina/web/anillo-madre-1bc08f3a-480.webp"
+    },
+    {
+     "w": 960,
+     "src": "fotos-pagina/web/anillo-madre-1bc08f3a-960.webp"
+    },
+    {
+     "w": 1012,
+     "src": "fotos-pagina/web/anillo-madre-1bc08f3a-1012.webp"
+    }
+   ],
+   "color": "#7c5822"
   }
  }
 }
