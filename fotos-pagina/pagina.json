@@ -1,26 +1,4 @@
 {
  "version": 1,
- "huecos": {
-  "vino1": {
-   "v": "97d86667",
-   "archivo": "vino1.jpg",
-   "ancho": 1600,
-   "alto": 1067,
-   "tamanos": [
-    {
-     "w": 480,
-     "src": "fotos-pagina/web/vino1-97d86667-480.webp"
-    },
-    {
-     "w": 960,
-     "src": "fotos-pagina/web/vino1-97d86667-960.webp"
-    },
-    {
-     "w": 1600,
-     "src": "fotos-pagina/web/vino1-97d86667-1600.webp"
-    }
-   ],
-   "color": "#040304"
-  }
- }
+ "huecos": {}
 }
