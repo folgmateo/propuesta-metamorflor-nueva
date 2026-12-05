@@ -119,15 +119,17 @@ button { font: inherit; color: inherit; }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 48px; padding: 12px 22px; border-radius: 999px;
   font: 500 1rem/1.2 var(--sans); text-decoration: none; white-space: nowrap;
+  -webkit-appearance: none; appearance: none; background: transparent; border: 0; color: inherit; cursor: pointer;
   transition: transform 300ms var(--ease);
 }
 .btn:active { transform: scale(0.98); }
 .btn-primary { background: var(--gold-hi); color: #2a0a1a; }
-.btn-ghost { border: 1px solid var(--gold); color: var(--cream); }
+.btn-primary:focus-visible { outline-color: var(--cream); } /* el oro se pierde junto a la pastilla oro */
+.btn-ghost { border: 1px solid var(--gold); background: var(--wine-900); color: var(--cream); }
 .btn-xl { min-height: 56px; padding: 16px 30px; font-size: 1.0625rem; }
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover { transform: translateY(-2px); background: #f1dca0; }
-  .btn-ghost:hover { transform: translateY(-2px); background: rgba(212, 175, 106, 0.14); }
+  .btn-ghost:hover { transform: translateY(-2px); background: var(--wine-700); }
 }
 
 /* Cabecera */
@@ -694,7 +696,7 @@ dialog { color: var(--cream); }
 html:has(dialog[open]) { overflow: hidden; }
 .x-btn {
   width: 48px; height: 48px; display: grid; place-items: center; flex: none;
-  border: 1px solid var(--gold); border-radius: 50%; background: rgba(29, 4, 16, 0.75);
+  border: 1px solid var(--gold); border-radius: 50%; background: var(--wine-900);
   color: var(--cream); cursor: pointer; transition: background-color 200ms ease, transform 140ms var(--ease);
 }
 .x-btn:active { transform: scale(0.94); }
@@ -734,11 +736,11 @@ html:has(dialog[open]) { overflow: hidden; }
 .lb-nav { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
 .lb-step {
   width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%;
-  border: 1px solid var(--line); background: transparent; color: var(--cream); cursor: pointer;
+  border: 1px solid var(--line); background: var(--wine-900); color: var(--cream); cursor: pointer;
   transition: background-color 200ms ease, transform 140ms var(--ease);
 }
 .lb-step:active { transform: scale(0.94); }
-@media (hover: hover) and (pointer: fine) { .lb-step:hover { background: rgba(212, 175, 106, 0.14); } }
+@media (hover: hover) and (pointer: fine) { .lb-step:hover { background: var(--wine-700); } }
 .lb-count { font: 500 1rem/1 var(--sans); color: var(--cream-soft); font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: center; }
 .lb .x-btn { position: absolute; top: 12px; right: 12px; z-index: 3; }
 @media (min-width: 760px) {
@@ -765,10 +767,10 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 .ar-back {
   display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 16px;
-  border: 1px solid var(--gold); border-radius: 999px; background: transparent; color: var(--cream);
+  border: 1px solid var(--gold); border-radius: 999px; background: var(--wine-900); color: var(--cream);
   font: 500 1rem/1 var(--sans); cursor: pointer; transition: background-color 200ms ease;
 }
-@media (hover: hover) and (pointer: fine) { .ar-back:hover { background: rgba(212, 175, 106, 0.14); } }
+@media (hover: hover) and (pointer: fine) { .ar-back:hover { background: var(--wine-700); } }
 .ar-body { max-width: 1320px; margin-inline: auto; padding: 48px var(--pad) 96px; }
 .ar-head { display: grid; gap: 16px; margin-bottom: 40px; }
 .ar-head h2 { font-size: clamp(2.75rem, 6vw, 5.25rem); }
@@ -868,7 +870,7 @@ main, .site-footer { transition: opacity 160ms ease; }
   .btn, .fab-wa, .tilt-inner { transition: none; }
   .layer { transform: none !important; }
   .lb[open], .archive[open] { animation: fade-in 160ms ease-out; }
-  .g-btn, .g-frame .art, .g-cap, .lang-btn, .x-btn { transition: none; }
+  .g-btn, .g-frame .art, .g-cap, .lang-btn, .x-btn, .lb-step, .ar-back { transition: none; }
   .g-cap { transform: none !important; }
   .g-photo img, .lb-photo { transition: opacity 150ms linear; }
   .g-btn::after { transition: none; }
