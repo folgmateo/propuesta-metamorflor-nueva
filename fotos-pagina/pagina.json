@@ -1,4 +1,26 @@
 {
  "version": 1,
- "huecos": {}
+ "huecos": {
+  "flores1": {
+   "v": "44852d6f",
+   "archivo": "flores1.jpg",
+   "ancho": 1005,
+   "alto": 1244,
+   "tamanos": [
+    {
+     "w": 480,
+     "src": "fotos-pagina/web/flores1-44852d6f-480.webp"
+    },
+    {
+     "w": 960,
+     "src": "fotos-pagina/web/flores1-44852d6f-960.webp"
+    },
+    {
+     "w": 1005,
+     "src": "fotos-pagina/web/flores1-44852d6f-1005.webp"
+    }
+   ],
+   "color": "#616d3b"
+  }
+ }
 }
