@@ -1,56 +1,5 @@
 {
  "version": 1,
- "total": 2,
- "fotos": [
-  {
-   "id": "prueba-e2e-b-958c5c79",
-   "archivo": "prueba e2e B.JPG",
-   "ancho": 1600,
-   "alto": 1067,
-   "tamanos": [
-    {
-     "w": 480,
-     "src": "fotos/web/prueba-e2e-b-958c5c79-480.webp"
-    },
-    {
-     "w": 960,
-     "src": "fotos/web/prueba-e2e-b-958c5c79-960.webp"
-    },
-    {
-     "w": 1600,
-     "src": "fotos/web/prueba-e2e-b-958c5c79-1600.webp"
-    }
-   ],
-   "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoAC5D45j1IlQyWHsAD+QPHlkK6OWhJEg2FUlWo3v4F85HwdRxBABEaMP4aumLHJmwkEAUMUnhXJ/+ScULJJpM+mYVpBJTodz+G0uFtQFGAHwx4INdFjKvG/g+MrzZSea/3SWC7aTDeI1oAA",
-   "color": "#4b6c4c",
-   "agregada": "2026-12-05T00:59:20-06:00",
-   "texto_es": "",
-   "texto_en": ""
-  },
-  {
-   "id": "prueba-e2e-c-c03a0986",
-   "archivo": "prueba e2e C.png",
-   "ancho": 1600,
-   "alto": 1600,
-   "tamanos": [
-    {
-     "w": 480,
-     "src": "fotos/web/prueba-e2e-c-c03a0986-480.webp"
-    },
-    {
-     "w": 960,
-     "src": "fotos/web/prueba-e2e-c-c03a0986-960.webp"
-    },
-    {
-     "w": 1600,
-     "src": "fotos/web/prueba-e2e-c-c03a0986-1600.webp"
-    }
-   ],
-   "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBQCdASoYABgAPu1mqk8ppaOiKA1RMB2JbACdMoR+Ff/gHohMA6XETZM09V7YADMqUUwAAP7ium/9mpAIewaqrckeZi6Yco0obQUM4fBSFMGU8M6BPsLADKh3372fXanuo/Edn94Nk/ygcE8O5b3KRDJ+7vzSl6JfY3Rqi5T3aBnU2yUiN0p5/stSj+yL5M4AAA==",
-   "color": "#775c5d",
-   "agregada": "2026-12-05T00:59:20-06:00",
-   "texto_es": "",
-   "texto_en": ""
-  }
- ]
+ "total": 0,
+ "fotos": []
 }
