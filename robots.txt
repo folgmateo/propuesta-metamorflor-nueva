@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://metamorflor.com.gt/sitemap.xml
