@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title data-en="MetamorFlor · Flowers, wines and cheeses in Panajachel">MetamorFlor · Flores, vinos y quesos en Panajachel</title>
-  <meta name="description" content="MetamorFlor, floristería en Panajachel, Lago de Atitlán. Arreglos florales, vinos seleccionados y tablas de quesos. Pide por WhatsApp." data-en-content="MetamorFlor, a flower shop in Panajachel, Lake Atitlán. Floral arrangements, selected wines and cheese boards. Order on WhatsApp.">
+  <title data-en="MetamorFlor · Flowers, wines and cheeses in Panajachel, Guatemala">MetamorFlor · Flores, vinos y quesos en Panajachel, Guatemala</title>
+  <meta name="description" content="MetamorFlor, floristería en Panajachel, Guatemala, a orillas del Lago de Atitlán. Arreglos florales, vinos seleccionados y tablas de quesos. Pide por WhatsApp." data-en-content="MetamorFlor, a flower shop in Panajachel, Guatemala, on the shores of Lake Atitlán. Floral arrangements, selected wines and cheese boards. Order on WhatsApp.">
   <meta name="theme-color" content="#300115">
   <link rel="canonical" href="https://metamorflor.com.gt/">
   <meta property="og:site_name" content="MetamorFlor">
-  <meta property="og:title" content="MetamorFlor · Flores, vinos y quesos" data-en-content="MetamorFlor · Flowers, wines and cheeses">
-  <meta property="og:description" content="Arreglos florales, vinos seleccionados y tablas de quesos en Panajachel, Sololá. Pide por WhatsApp." data-en-content="Floral arrangements, selected wines and cheese boards in Panajachel, Sololá. Order on WhatsApp.">
+  <meta property="og:title" content="MetamorFlor · Flores, vinos y quesos en Panajachel, Guatemala" data-en-content="MetamorFlor · Flowers, wines and cheeses in Panajachel, Guatemala">
+  <meta property="og:description" content="Arreglos florales, vinos seleccionados y tablas de quesos en Panajachel, Guatemala, a orillas del Lago de Atitlán. Pide por WhatsApp." data-en-content="Floral arrangements, selected wines and cheese boards in Panajachel, Guatemala, on the shores of Lake Atitlán. Order on WhatsApp.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://metamorflor.com.gt/">
   <meta property="og:image" content="https://metamorflor.com.gt/assets/metamorflor-logo.jpg">
@@ -19,8 +19,15 @@
   <meta property="og:locale" content="es_GT">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="twitter:title" content="MetamorFlor · Flores, vinos y quesos en Panajachel, Guatemala" data-en-content="MetamorFlor · Flowers, wines and cheeses in Panajachel, Guatemala">
+  <meta name="twitter:description" content="MetamorFlor, floristería en Panajachel, Guatemala, a orillas del Lago de Atitlán. Arreglos florales, vinos seleccionados y tablas de quesos. Pide por WhatsApp." data-en-content="MetamorFlor, a flower shop in Panajachel, Guatemala, on the shores of Lake Atitlán. Floral arrangements, selected wines and cheese boards. Order on WhatsApp.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fotos-galeria/fotos.json" as="fetch" crossorigin="anonymous">
@@ -34,20 +41,30 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Florist",
-    "name": "MetamorFlor",
-    "description": "Flores, vinos y quesos en Panajachel, Lago de Atitlán.",
-    "url": "https://metamorflor.com.gt/",
-    "image": "https://metamorflor.com.gt/assets/metamorflor-logo.jpg",
-    "telephone": "+502 4300-3964",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Calle Rancho Grande",
-      "addressLocality": "Panajachel",
-      "addressRegion": "Sololá",
-      "addressCountry": "GT"
-    },
-    "sameAs": ["https://www.instagram.com/metamor_flor/", "https://www.facebook.com/491223387417353"]
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "MetamorFlor",
+        "url": "https://metamorflor.com.gt/"
+      },
+      {
+        "@type": "Florist",
+        "name": "MetamorFlor",
+        "description": "Flores, vinos y quesos en Panajachel, Lago de Atitlán.",
+        "url": "https://metamorflor.com.gt/",
+        "image": "https://metamorflor.com.gt/assets/metamorflor-logo.jpg",
+        "logo": "https://metamorflor.com.gt/favicon-512x512.png",
+        "telephone": "+502 4300-3964",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Calle Rancho Grande",
+          "addressLocality": "Panajachel",
+          "addressRegion": "Sololá",
+          "addressCountry": "GT"
+        },
+        "sameAs": ["https://www.instagram.com/metamor_flor/", "https://www.facebook.com/491223387417353"]
+      }
+    ]
   }
   </script>
 </head>
