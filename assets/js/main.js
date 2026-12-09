@@ -376,7 +376,7 @@
   var textEls = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
   textEls.forEach(function (el) { el._es = el.hasAttribute('data-es') ? el.getAttribute('data-es') : el.innerHTML; });
   var attrEls = [];
-  ['aria-label', 'alt', 'href', 'content', 'title'].forEach(function (a) {
+  ['aria-label', 'aria-roledescription', 'alt', 'href', 'content', 'title'].forEach(function (a) {
     document.querySelectorAll('[data-en-' + a + ']').forEach(function (el) {
       attrEls.push([el, a, el.hasAttribute('data-es-' + a) ? el.getAttribute('data-es-' + a) : el.getAttribute(a), el.getAttribute('data-en-' + a)]);
     });
@@ -653,6 +653,7 @@
   gsap.matchMedia().add('(min-width: 900px) and (hover: hover) and (pointer: fine)', function () {
   root.classList.add('fx3d');
   ring.scrollLeft = 0;
+  ring.tabIndex = -1; // el anillo 3D lo mueve el scroll: no es parada de Tab
   // 2. Anillo 360° pineado: rotateY ligado al scroll
   gsap.to('.orbit-ring', {
     rotationY: -360, ease: 'none',
@@ -696,7 +697,7 @@
     { autoAlpha: 1, scale: 1, y: 0, ease: 'power2.out', duration: 0.24, stagger: 0.06 }, 0.56)
     .to(mLogo, { autoAlpha: 0, duration: 0.04 }, 0.8) // ya tapado por el portal: se apaga para no pintarlo
     .to({}, { duration: 0.2 }, 0.8); // pausa con el texto ya dentro, antes de soltar la escena
-  return function () { root.classList.remove('fx3d'); medal.classList.remove('is-live'); mText.style.clipPath = ''; };
+  return function () { root.classList.remove('fx3d'); ring.tabIndex = 0; medal.classList.remove('is-live'); mText.style.clipPath = ''; };
   });
 
   // 4. Inclinación 3D de tarjetas (solo puntero fino)

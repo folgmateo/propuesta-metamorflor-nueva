@@ -15,13 +15,14 @@
   <meta property="og:description" content="Arreglos florales, vinos seleccionados y tablas de quesos en Panajachel, Guatemala, a orillas del Lago de Atitlán. Pide por WhatsApp." data-en-content="Floral arrangements, selected wines and cheese boards in Panajachel, Guatemala, on the shores of Lake Atitlán. Order on WhatsApp.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://metamorflor.com.gt/">
-  <meta property="og:image" content="https://metamorflor.com.gt/assets/metamorflor-logo.jpg">
-  <meta property="og:image:width" content="800">
-  <meta property="og:image:height" content="800">
+  <meta property="og:image" content="https://metamorflor.com.gt/assets/og-metamorflor-1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Logo de MetamorFlor: mariposa dorada sobre flores" data-en-content="MetamorFlor logo: a golden butterfly over flowers">
   <meta property="og:locale" content="es_GT">
   <meta property="og:locale:alternate" content="en_US">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://metamorflor.com.gt/assets/og-metamorflor-1200x630.jpg">
   <meta name="twitter:title" content="MetamorFlor · Floristería en Panajachel, vinos y quesos, Guatemala" data-en-content="MetamorFlor · Flower shop in Panajachel, wines and cheeses, Guatemala">
   <meta name="twitter:description" content="MetamorFlor, floristería en Panajachel, Guatemala, a orillas del Lago de Atitlán. Arreglos florales, vinos seleccionados y tablas de quesos. Pide por WhatsApp." data-en-content="MetamorFlor, a flower shop in Panajachel, Guatemala, on the shores of Lake Atitlán. Floral arrangements, selected wines and cheese boards. Order on WhatsApp.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -41,12 +42,15 @@
     // Si la visita eligió inglés, se oculta un instante para no mostrar el español antes de traducir.
     try { if (localStorage.getItem('mf-lang') === 'en') { document.documentElement.classList.add('i18n-wait'); setTimeout(function () { document.documentElement.classList.remove('i18n-wait'); }, 1500); } } catch (e) {}
   </script>
+  <!-- PENDIENTE: "geo" y "hasMap" usan coordenadas APROXIMADAS (14.74072, -91.156159). Cambiarlas por las del enlace exacto
+       de Google Maps que mandará la dueña (también en el botón "Cómo llegar"). No inventar otras. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
+        "@id": "https://metamorflor.com.gt/#website",
         "name": "MetamorFlor",
         "url": "https://metamorflor.com.gt/",
         "inLanguage": ["es-GT", "en"]
@@ -276,10 +280,10 @@
           <h2 id="orbit-title" data-en="Flowers, wines and cheeses, in a single turn.">Flores, vinos y quesos, en una sola vuelta.</h2>
           <p data-en="Floral arrangements and premium bouquets, selected wines and cheese boards. Swipe to browse the collection.">Arreglos florales y ramos premium, vinos seleccionados y tablas de quesos. Desliza para recorrer la colección.</p>
         </div>
-        <div class="orbit-stage">
+        <div class="orbit-stage" role="region" aria-roledescription="carrusel" data-en-aria-roledescription="carousel" aria-label="Colección: flores, vinos y quesos" data-en-aria-label="Collection: flowers, wines and cheeses">
           <div class="orbit-floor" aria-hidden="true"></div>
           <div class="orbit-tilt">
-            <ul class="orbit-ring">
+            <ul class="orbit-ring" tabindex="0">
               <li style="--i:0"><div class="ph art-ph tone-wine" data-slot="anillo-flores" role="img" aria-label="Ilustración de ejemplo: flores" data-en-aria-label="Example illustration: flowers"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ramo"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Flowers">Flores</p></li>
               <li style="--i:1"><div class="ph art-ph tone-gold" data-slot="anillo-vino" role="img" aria-label="Ilustración de ejemplo: vinos" data-en-aria-label="Example illustration: wines"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-vino"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Wines">Vinos</p></li>
               <li style="--i:2"><div class="ph art-ph tone-plum" data-slot="anillo-queso" role="img" aria-label="Ilustración de ejemplo: quesos" data-en-aria-label="Example illustration: cheeses"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-tabla"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Cheeses">Quesos</p></li>
@@ -451,6 +455,7 @@
           <p class="note" data-en="Approximate location: please confirm on WhatsApp.">Ubicación aproximada: confirma por WhatsApp.</p>
           <p class="wa-line">WhatsApp +502 4300-3964</p>
           <div class="visit-actions">
+            <!-- PENDIENTE: coordenadas aproximadas; usar el enlace exacto de Google Maps de la dueña (y actualizar "geo" en el JSON-LD) -->
             <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=14.74072,-91.156159" target="_blank" rel="noopener" data-en="Get directions">Cómo llegar</a>
             <a class="btn btn-ghost" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20arreglos" data-en-href="https://wa.me/50243003964?text=Hello%20MetamorFlor%2C%20I%27d%20like%20some%20information%20about%20your%20arrangements" target="_blank" rel="noopener">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Ask on WhatsApp">Preguntar por WhatsApp</span>

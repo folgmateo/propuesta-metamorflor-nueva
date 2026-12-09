@@ -430,7 +430,7 @@ section { position: relative; }
     padding-bottom: 6px; -webkit-overflow-scrolling: touch;
   }
   html:not(.fx3d) .orbit-ring::-webkit-scrollbar { display: none; }
-  html:not(.fx3d) .orbit-ring li { flex: 0 0 min(62vw, 260px); scroll-snap-align: center; }
+  html:not(.fx3d) .orbit-ring li { flex: 0 0 min(62vw, 260px); scroll-snap-align: center; scroll-snap-stop: always; } /* un deslizamiento = una tarjeta */
   html:not(.fx3d) .orbit-ring li:last-child { margin-right: var(--pad); }
 }
 .orbit-dots { display: none; }

@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-ATRIBUTOS = ('aria-label', 'alt', 'href', 'content', 'title')  # los mismos que traduce assets/js/main.js
+ATRIBUTOS = ('aria-label', 'aria-roledescription', 'alt', 'href', 'content', 'title')  # los mismos que traduce assets/js/main.js
 
 
 def esc_attr(s):
