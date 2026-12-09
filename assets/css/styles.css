@@ -275,12 +275,13 @@ section { position: relative; }
 }
 main > section, .site-footer { isolation: isolate; --ct: transparent; --cb: transparent; --ft: 170px; --fb: 170px; }
 main > section::after, .site-footer::after, .fx3d .medal-sticky::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  content: ""; position: absolute; inset: -2px 0 0; z-index: -1; pointer-events: none; /* -2px: tapa la fila de borde en pantallas con DPR fraccionario */
   background: /* curva suave (no lineal) para que el final del fundido no marque una raya */
     linear-gradient(in oklab, var(--ct), color-mix(in oklab, var(--ct) 64%, transparent) 30%, color-mix(in oklab, var(--ct) 24%, transparent) 64%, transparent) top / 100% var(--ft) no-repeat,
     linear-gradient(in oklab to top, var(--cb), color-mix(in oklab, var(--cb) 64%, transparent) 30%, color-mix(in oklab, var(--cb) 24%, transparent) 64%, transparent) bottom / 100% var(--fb) no-repeat;
 }
 .fx3d .medal-sticky { isolation: isolate; }
+.fx3d .medal-sticky::after { z-index: 3; } /* encima del portal (.medal-text, que al final cubre la escena), solo en los bordes */
 .hero::after { z-index: 1; } /* encima de la foto y su velo, debajo del texto (z-index 2) */
 .hero { --cb: var(--j1); }
 .band { --ct: var(--j1); --cb: var(--j2); --ft: 50%; --fb: 50%; }
