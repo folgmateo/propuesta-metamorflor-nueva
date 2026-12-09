@@ -380,9 +380,11 @@ section { position: relative; }
   .orbit-ring { grid-template-columns: repeat(4, 1fr); }
 }
 
-/* Anillo 3D: solo con JS y movimiento permitido */
+/* Anillo 3D: solo con JS y movimiento permitido. La sección mide 360svh y .orbit-pin queda fija
+   (sticky, sin pin de JS: no salta en iOS) mientras el scroll da la vuelta (260svh). */
+.fx3d .orbit { height: 360svh; }
 .fx3d .orbit-pin {
-  min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+  position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center;
   padding: 96px 0 40px;
 }
 .fx3d .orbit-head { margin-bottom: 0; }
@@ -390,6 +392,7 @@ section { position: relative; }
   position: relative; height: min(50svh, 480px); margin-top: 0;
   perspective: 1400px;
   overflow-x: clip; overflow-y: visible; /* recorta los lados del anillo, no su base */
+  touch-action: pan-y; /* vertical: scroll nativo; horizontal: lo gira main.js. Sin will-change en el anillo: las tarjetas 3D ya son capas y promoverlo costaba más (medido) */
 }
 .fx3d .orbit-floor {
   position: absolute; left: 50%; bottom: 2%; width: 120%; height: 26%; translate: -50% 0;
@@ -416,13 +419,22 @@ section { position: relative; }
   background: var(--wine-900); border: 1px solid var(--line); border-top: 0;
   color: var(--cream); font-size: 1.1875rem; text-align: center;
 }
+@media (max-width: 599px) { /* 360 px: la tarjeta del frente y las vecinas caben */
+  .fx3d .orbit-pin { padding: 84px 0 24px; }
+  .fx3d .orbit-head { gap: 10px; }
+  .fx3d .orbit-head h2 { font-size: clamp(2rem, 9vw, 2.5rem); }
+  .fx3d .orbit-head p { font-size: 1rem; }
+  .fx3d .orbit-ring { --cw: 148px; --ch: 200px; --r: 205px; }
+  .fx3d .orbit-ring p { height: 42px; font-size: 1.0625rem; }
+  .fx3d .orbit-ring .ph { height: calc(100% - 42px); }
+  .fx3d .orbit-stage { height: min(48svh, 330px); }
+}
 @media (min-width: 900px) {
   .fx3d .orbit-ring { --cw: 230px; --ch: 300px; --r: 420px; }
   .fx3d .orbit-ring p { font-size: 1.375rem; }
 }
 
-/* Celular, tablet y sin 3D: carrusel horizontal con el dedo (scroll-snap nativo).
-   El scroll vertical pasa de largo: sin pin ni scrub. */
+/* Sin 3D (movimiento reducido o sin GSAP) en celular y tablet: carrusel horizontal con scroll-snap nativo. */
 @media (max-width: 899px) {
   html:not(.fx3d) .orbit-ring {
     display: flex; gap: 14px; margin: 0; overflow-x: auto; overscroll-behavior-x: contain;
@@ -435,7 +447,8 @@ section { position: relative; }
 }
 .orbit-dots { display: none; }
 @media (max-width: 899px) {
-  html:not(.fx3d) .orbit-dots { display: flex; justify-content: center; gap: 2px; margin-top: 14px; }
+  .orbit-dots { display: flex; justify-content: center; gap: 2px; margin-top: 14px; position: relative; z-index: 1; }
+  .fx3d .orbit-dots { position: absolute; left: 0; right: 0; bottom: -18px; margin: 0; } /* bajo el anillo 3D */
 }
 .orbit-dots button {
   width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center;
@@ -517,6 +530,12 @@ section { position: relative; }
 .fx3d .medal-text h2 { max-width: 14ch; font-size: clamp(2.75rem, 6.4vw, 5.5rem); }
 .fx3d .medal-text p { max-width: 30ch; }
 .medal.is-live .medal-logo, .medal.is-live .m-ring, .medal.is-live .m-petal, .medal.is-live .medal-text > * { will-change: transform, opacity; }
+/* Pantallas táctiles: sin desenfoques ni sombras difusas que el zoom 3D obligaría a repintar */
+@media (pointer: coarse) {
+  .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(29, 4, 16, 0.95); }
+  .fx3d .medal-logo img { box-shadow: 0 0 0 12px rgba(212, 175, 106, 0.1), 0 0 0 13px rgba(212, 175, 106, 0.28); }
+  .fx3d .m-ring-back { box-shadow: none; }
+}
 
 /* Fotos fijas de la página (fotos-pagina/pagina.json): tapan la ilustración y la etiqueta «Ejemplo» */
 .slot-img {

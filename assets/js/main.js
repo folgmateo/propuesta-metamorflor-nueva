@@ -507,9 +507,15 @@
       return '<button type="button" data-dot="' + i + '" aria-current="' + (i === dotOn) + '" aria-label="' + esc(fmt(L().dots, { t: li.querySelector('p').textContent })) + '"></button>';
     }).join('');
   }
+  function setDot(i) {
+    dotOn = i;
+    dotsBox.querySelectorAll('[data-dot]').forEach(function (b, k) { b.setAttribute('aria-current', String(k === i)); });
+  }
+  var goTo = null; // con el anillo 3D: gira hasta la tarjeta i
   dotsBox.addEventListener('click', function (e) {
     var b = e.target.closest('[data-dot]');
     if (!b) return;
+    if (goTo) return goTo(+b.dataset.dot);
     var li = slides[+b.dataset.dot];
     ring.scrollTo({ left: li.offsetLeft - (ring.clientWidth - li.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
   });
@@ -520,9 +526,7 @@
       dotRaf = 0;
       var mid = ring.scrollLeft + ring.clientWidth / 2, best = 0, bd = Infinity;
       slides.forEach(function (li, i) { var d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
-      if (best === dotOn) return;
-      dotOn = best;
-      dotsBox.querySelectorAll('[data-dot]').forEach(function (b, i) { b.setAttribute('aria-current', String(i === best)); });
+      if (best !== dotOn) setDot(best);
     });
   }, { passive: true });
   renderDots();
@@ -572,7 +576,7 @@
       img.width = f.ancho; img.height = f.alto;
       img.decoding = 'async';
       if (banner) img.setAttribute('fetchpriority', 'high'); else img.loading = 'lazy';
-      img.sizes = banner ? '100vw' : el.closest('.orbit') ? '(min-width: 900px) 230px, 170px' : '(min-width: 900px) 380px, 92vw';
+      img.sizes = banner ? '100vw' : el.closest('.orbit') ? '(min-width: 900px) 230px, 160px' : '(min-width: 900px) 380px, 92vw';
       img.srcset = srcset(f);
       img.src = pick(f, 960).src;
       el.insertBefore(img, el.firstChild);
@@ -644,23 +648,64 @@
     });
   }
 
-  /* 2 y 3. Escenas pineadas (anillo 360° y medallón) solo en escritorio con mouse.
-     En celular y tablet se congelaban: el anillo se vuelve carrusel con el dedo y el medallón queda fijo. */
+  /* 2 y 3. Escenas 3D (anillo 360° y medallón) en todas las pantallas; con movimiento reducido no llegan aquí.
+     En celular: sostenidas con position: sticky (sin pin de JS), solo transform/opacity, sin sombras ni blur caros. */
   var medal = document.querySelector('.medal');
   var mLogo = medal.querySelector('.medal-logo'), mText = medal.querySelector('.medal-text');
   var mR = 0; // radio del logo en px, se mide al refrescar
   ScrollTrigger.addEventListener('refreshInit', function () { mR = 0; });
-  gsap.matchMedia().add('(min-width: 900px) and (hover: hover) and (pointer: fine)', function () {
   root.classList.add('fx3d');
   ring.scrollLeft = 0;
-  ring.tabIndex = -1; // el anillo 3D lo mueve el scroll: no es parada de Tab
-  // 2. Anillo 360° pineado: rotateY ligado al scroll
-  gsap.to('.orbit-ring', {
-    rotationY: -360, ease: 'none',
-    scrollTrigger: {
-      trigger: '.orbit', pin: '.orbit-pin', start: 'top top', end: '+=260%',
-      scrub: 0.8, anticipatePin: 1
-    }
+  // 2. Anillo 360°: un solo giro = scroll (s) + arrastre con el dedo (d). .orbit-pin es sticky en CSS.
+  var stage = document.querySelector('.orbit-stage');
+  var STEP = 360 / slides.length, DPX = 0.35; // grados por tarjeta; grados por px arrastrado
+  var rot = { s: 0, d: 0 }, setRot = gsap.quickSetter(ring, 'rotationY', 'deg');
+  function spin() {
+    var r = rot.s + rot.d, n = slides.length, i = ((Math.round(-r / STEP) % n) + n) % n;
+    setRot(r);
+    if (i !== dotOn) setDot(i);
+  }
+  function settle(r) { // gira hasta la tarjeta más cercana a r, con inercia
+    gsap.to(rot, { d: Math.round(r / STEP) * STEP - rot.s, duration: 0.8, ease: 'power3.out', overwrite: 'auto', onUpdate: spin });
+  }
+  goTo = function (i) {
+    var cur = rot.s + rot.d, t = -i * STEP;
+    settle(t + 360 * Math.round((cur - t) / 360));
+  };
+  gsap.to(rot, {
+    s: -360, ease: 'none', onUpdate: spin,
+    scrollTrigger: { trigger: '.orbit', start: 'top top', end: 'bottom bottom', scrub: 0.8 }
+  });
+  // Deslizar de lado gira el anillo; el vertical sigue nativo (touch-action: pan-y en CSS → pointercancel)
+  var drag = null, dragRaf = 0;
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' || !e.isPrimary) return; // escritorio: igual que antes
+    gsap.killTweensOf(rot, 'd');
+    drag = { x0: e.clientX, x: e.clientX, d0: rot.d, t: e.timeStamp, v: 0 };
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dt = e.timeStamp - drag.t;
+    if (dt > 0) drag.v = 0.8 * ((e.clientX - drag.x) / dt) + 0.2 * drag.v; // px/ms, suavizada
+    drag.x = e.clientX; drag.t = e.timeStamp;
+    if (!dragRaf) dragRaf = requestAnimationFrame(function () {
+      dragRaf = 0;
+      if (drag) { rot.d = drag.d0 + (drag.x - drag.x0) * DPX; spin(); }
+    });
+  });
+  function release() {
+    if (!drag) return;
+    var moved = Math.abs(drag.x - drag.x0) > 4, v = drag.v;
+    drag = null;
+    if (moved) settle(rot.s + rot.d + gsap.utils.clamp(-90, 90, v * 250 * DPX)); // lanzamiento: ~250 ms de inercia
+  }
+  stage.addEventListener('pointerup', release);
+  stage.addEventListener('pointercancel', release);
+  ring.addEventListener('keydown', function (e) {
+    var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!k) return;
+    e.preventDefault();
+    goTo((dotOn + k + slides.length) % slides.length);
   });
 
   // 3. Medallón: la cámara entra en el logo. Cada capa avanza en z real (perspectiva de .medal-scene),
@@ -697,8 +742,6 @@
     { autoAlpha: 1, scale: 1, y: 0, ease: 'power2.out', duration: 0.24, stagger: 0.06 }, 0.56)
     .to(mLogo, { autoAlpha: 0, duration: 0.04 }, 0.8) // ya tapado por el portal: se apaga para no pintarlo
     .to({}, { duration: 0.2 }, 0.8); // pausa con el texto ya dentro, antes de soltar la escena
-  return function () { root.classList.remove('fx3d'); ring.tabIndex = 0; medal.classList.remove('is-live'); mText.style.clipPath = ''; };
-  });
 
   // 4. Inclinación 3D de tarjetas (solo puntero fino)
   if (fine) {
