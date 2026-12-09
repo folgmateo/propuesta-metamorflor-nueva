@@ -168,6 +168,7 @@ button { font: inherit; color: inherit; }
   border: 1.5px solid var(--gold); border-radius: 999px; background: rgba(29, 4, 16, 0.7);
 }
 .lang-btn {
+  display: inline-grid; place-items: center; text-decoration: none;
   min-width: 46px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 999px;
   background: transparent; color: var(--cream); cursor: pointer;
   font: 600 0.9375rem/1 var(--sans); letter-spacing: 0.1em;
@@ -380,47 +381,72 @@ section { position: relative; }
 }
 
 /* Anillo 3D: solo con JS y movimiento permitido */
-.js.depth-ok .orbit-pin {
+.fx3d .orbit-pin {
   min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
   padding: 96px 0 40px;
 }
-.js.depth-ok .orbit-head { margin-bottom: 0; }
-.js.depth-ok .orbit-stage {
+.fx3d .orbit-head { margin-bottom: 0; }
+.fx3d .orbit-stage {
   position: relative; height: min(50svh, 480px); margin-top: 0;
   perspective: 1400px;
   overflow-x: clip; overflow-y: visible; /* recorta los lados del anillo, no su base */
 }
-.js.depth-ok .orbit-floor {
+.fx3d .orbit-floor {
   position: absolute; left: 50%; bottom: 2%; width: 120%; height: 26%; translate: -50% 0;
   background: radial-gradient(closest-side, rgba(178, 58, 107, 0.42), rgba(142, 27, 74, 0.12) 60%, transparent 100%);
 }
-.js.depth-ok .orbit-tilt {
+.fx3d .orbit-tilt {
   position: absolute; inset: 0; transform: rotateX(-7deg); transform-style: preserve-3d;
 }
-.js.depth-ok .orbit-ring {
+.fx3d .orbit-ring {
   position: absolute; left: 50%; top: 50%; width: 0; height: 0; padding: 0;
   display: block; transform-style: preserve-3d;
   --cw: 170px; --ch: 226px; --r: 250px;
 }
-.js.depth-ok .orbit-ring li {
+.fx3d .orbit-ring li {
   position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch);
   margin-left: calc(var(--cw) / -2); margin-top: calc(var(--ch) / -2);
   transform: rotateY(calc(var(--i) * 45deg)) translateZ(var(--r));
   backface-visibility: hidden; display: block;
 }
-.js.depth-ok .orbit-ring .ph { width: 100%; height: calc(100% - 50px); aspect-ratio: auto; }
-.js.depth-ok .orbit-ring p {
+.fx3d .orbit-ring .ph { width: 100%; height: calc(100% - 50px); aspect-ratio: auto; }
+.fx3d .orbit-ring p {
   position: absolute; left: 0; right: 0; bottom: 0; height: 50px;
   display: flex; align-items: center; justify-content: center;
   background: var(--wine-900); border: 1px solid var(--line); border-top: 0;
   color: var(--cream); font-size: 1.1875rem; text-align: center;
 }
 @media (min-width: 900px) {
-  .js.depth-ok .orbit-ring { --cw: 230px; --ch: 300px; --r: 420px; }
-  .js.depth-ok .orbit-ring p { font-size: 1.375rem; }
+  .fx3d .orbit-ring { --cw: 230px; --ch: 300px; --r: 420px; }
+  .fx3d .orbit-ring p { font-size: 1.375rem; }
 }
 
-/* 4. MEDALLÓN: sin movimiento, logo y texto lado a lado. Con movimiento (depth-ok), la cámara
+/* Celular, tablet y sin 3D: carrusel horizontal con el dedo (scroll-snap nativo).
+   El scroll vertical pasa de largo: sin pin ni scrub. */
+@media (max-width: 899px) {
+  html:not(.fx3d) .orbit-ring {
+    display: flex; gap: 14px; margin: 0; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none;
+    padding-bottom: 6px; -webkit-overflow-scrolling: touch;
+  }
+  html:not(.fx3d) .orbit-ring::-webkit-scrollbar { display: none; }
+  html:not(.fx3d) .orbit-ring li { flex: 0 0 min(62vw, 260px); scroll-snap-align: center; }
+  html:not(.fx3d) .orbit-ring li:last-child { margin-right: var(--pad); }
+}
+.orbit-dots { display: none; }
+@media (max-width: 899px) {
+  html:not(.fx3d) .orbit-dots { display: flex; justify-content: center; gap: 2px; margin-top: 14px; }
+}
+.orbit-dots button {
+  width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center;
+}
+.orbit-dots button::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--gold);
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+.orbit-dots button[aria-current="true"]::before { background: var(--gold); transform: scale(1.25); }
+
+/* 4. MEDALLÓN: sin movimiento, logo y texto lado a lado. Con movimiento y escritorio (fx3d), la cámara
    entra en el logo: capas a distinta profundidad y el centro se abre como portal hacia el texto. */
 .medal {
   padding: 110px 0;
@@ -449,8 +475,8 @@ section { position: relative; }
   }
   .medal-text { justify-items: start; }
 }
-.js.depth-ok .medal { height: 300svh; padding: 0; background: var(--plum); }
-.js.depth-ok .medal-sticky {
+.fx3d .medal { height: 300svh; padding: 0; background: var(--plum); }
+.fx3d .medal-sticky {
   position: sticky; top: 0; height: 100svh; overflow: hidden; /* el zoom nunca crea scroll lateral */
   display: block; max-width: none; padding: 0;
   background:
@@ -458,14 +484,14 @@ section { position: relative; }
     radial-gradient(70% 70% at 50% 55%, rgba(142, 27, 74, 0.42), transparent 72%),
     var(--plum);
 }
-.js.depth-ok .medal-scene {
+.fx3d .medal-scene {
   position: absolute; inset: 0; perspective: 1200px; /* = P en main.js */
   --md: min(72vw, 52svh, 460px);
 }
-.js.depth-ok .medal-logo, .js.depth-ok .m-ring, .js.depth-ok .m-petal { position: absolute; left: 50%; top: 50%; }
-.js.depth-ok .medal-logo { width: var(--md); height: var(--md); margin: calc(var(--md) / -2) 0 0 calc(var(--md) / -2); }
-.js.depth-ok .medal-logo img { width: 100%; height: 100%; }
-.js.depth-ok .m-ring {
+.fx3d .medal-logo, .fx3d .m-ring, .fx3d .m-petal { position: absolute; left: 50%; top: 50%; }
+.fx3d .medal-logo { width: var(--md); height: var(--md); margin: calc(var(--md) / -2) 0 0 calc(var(--md) / -2); }
+.fx3d .medal-logo img { width: 100%; height: 100%; }
+.fx3d .m-ring {
   display: block; border-radius: 50%; pointer-events: none;
   width: calc(var(--md) * var(--s)); height: calc(var(--md) * var(--s));
   margin: calc(var(--md) * var(--s) / -2) 0 0 calc(var(--md) * var(--s) / -2);
@@ -473,12 +499,12 @@ section { position: relative; }
 .m-ring-back { --s: 1.5; border: 1px solid rgba(212, 175, 106, 0.4); box-shadow: 0 0 0 1px rgba(212, 175, 106, 0.08), inset 0 0 60px rgba(178, 58, 107, 0.25); }
 .m-ring-dots { --s: 1.2; border: 2px dotted var(--gold); opacity: 0.8; }
 .m-ring-front { --s: 1.3; border: 1.5px solid rgba(232, 203, 134, 0.55); }
-.js.depth-ok .m-petal { display: block; width: calc(var(--md) * 0.09); height: auto; pointer-events: none; }
+.fx3d .m-petal { display: block; width: calc(var(--md) * 0.09); height: auto; pointer-events: none; }
 .mp1 { margin: calc(var(--md) * -0.62) 0 0 calc(var(--md) * 0.5); color: var(--rose); }
 .mp2 { margin: calc(var(--md) * -0.2) 0 0 calc(var(--md) * -0.72); color: var(--peony-hi); }
 .mp3 { margin: calc(var(--md) * 0.46) 0 0 calc(var(--md) * 0.36); color: var(--gold-hi); }
 .mp4 { margin: calc(var(--md) * 0.4) 0 0 calc(var(--md) * -0.6); color: var(--rose); opacity: 0.8; }
-.js.depth-ok .medal-text { /* el portal: se recorta en un círculo que crece desde el centro del logo */
+.fx3d .medal-text { /* el portal: se recorta en un círculo que crece desde el centro del logo */
   position: absolute; inset: 0; z-index: 2; max-width: none;
   display: grid; place-content: center; justify-items: center; gap: 22px;
   padding: 96px var(--pad) 64px; text-align: center;
@@ -488,8 +514,8 @@ section { position: relative; }
     var(--plum);
   clip-path: circle(0px at 50% 50%);
 }
-.js.depth-ok .medal-text h2 { max-width: 14ch; font-size: clamp(2.75rem, 6.4vw, 5.5rem); }
-.js.depth-ok .medal-text p { max-width: 30ch; }
+.fx3d .medal-text h2 { max-width: 14ch; font-size: clamp(2.75rem, 6.4vw, 5.5rem); }
+.fx3d .medal-text p { max-width: 30ch; }
 .medal.is-live .medal-logo, .medal.is-live .m-ring, .medal.is-live .m-petal, .medal.is-live .medal-text > * { will-change: transform, opacity; }
 
 /* Fotos fijas de la página (fotos-pagina/pagina.json): tapan la ilustración y la etiqueta «Ejemplo» */

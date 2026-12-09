@@ -20,7 +20,7 @@
   var UI = {
     es: {
       example: 'Ejemplo', menuOpen: 'Abrir menú', menuClose: 'Cerrar menú', count: '{n} / {t}',
-      photoAlt: 'Foto {n} de la galería de MetamorFlor', photoLabel: '{a}. Ver de cerca', photoTitle: 'Foto {n}',
+      photoAlt: 'Arreglo floral de MetamorFlor en Panajachel, foto {n}', slotAlt: '{t} – MetamorFlor, floristería en Panajachel', dots: 'Ver {t}', photoLabel: '{a}. Ver de cerca', photoTitle: 'Foto {n}',
       more: 'Ver más · {n} fotos', arTitle: 'La galería completa · {n} fotos',
       waPhotoT: 'Hola MetamorFlor, me gustó “{t}” de su galería y quiero algo parecido: {u}',
       waPhoto: 'Hola MetamorFlor, me gustó esta foto de su galería y quiero algo parecido: {u}',
@@ -30,7 +30,7 @@
     },
     en: {
       example: 'Example', menuOpen: 'Open menu', menuClose: 'Close menu', count: '{n} / {t}',
-      photoAlt: 'MetamorFlor gallery photo {n}', photoLabel: '{a}. View up close', photoTitle: 'Photo {n}',
+      photoAlt: 'MetamorFlor floral arrangement in Panajachel, photo {n}', slotAlt: '{t} – MetamorFlor, flower shop in Panajachel', dots: 'Show {t}', photoLabel: '{a}. View up close', photoTitle: 'Photo {n}',
       more: 'See more · {n} photos', arTitle: 'The complete gallery · {n} photos',
       waPhotoT: 'Hello MetamorFlor, I liked “{t}” in your gallery and I’d like something similar: {u}',
       waPhoto: 'Hello MetamorFlor, I liked this photo in your gallery and I’d like something similar: {u}',
@@ -72,6 +72,7 @@
   ];
   var SLOTS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']; // composición editorial de la portada de la galería
 
+  var pageLang = root.lang === 'en' ? 'en' : 'es';
   var lang = 'es';
   function L() { return UI[lang]; }
   function piece(i) {
@@ -102,6 +103,7 @@
     return f && f.ancho > 0 && f.alto > 0 && Array.isArray(f.tamanos) && f.tamanos.length > 0 &&
       f.tamanos.every(function (t) { return t && t.w > 0 && re.test(t.src); });
   }
+  function rooted(f) { f.tamanos.forEach(function (t) { t.src = '/' + t.src; }); return f; } // tras validar con SRC/PSRC
   function ptext(f) { return (lang === 'en' ? f.texto_en || f.texto_es : f.texto_es) || ''; }
   function palt(i) { return ptext(photos[i]) || fmt(L().photoAlt, { n: i + 1 }); }
   function srcset(f) { return f.tamanos.map(function (t) { return t.src + ' ' + t.w + 'w'; }).join(', '); }
@@ -357,7 +359,7 @@
   }
   (function () {
     if (!window.fetch) return;
-    var live = /\.github\.io$/.test(location.hostname);
+    var live = /(\.github\.io|metamorflor\.com\.gt)$/.test(location.hostname);
     var op = live && !store('mf-counted') ? 'hit' : 'get';
     fetch('https://abacus.jasoncameron.dev/' + op + '/metamorflor-nueva/visitantes')
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -372,11 +374,11 @@
 
   /* ---------- Idioma ---------- */
   var textEls = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
-  textEls.forEach(function (el) { el._es = el.innerHTML; });
+  textEls.forEach(function (el) { el._es = el.hasAttribute('data-es') ? el.getAttribute('data-es') : el.innerHTML; });
   var attrEls = [];
   ['aria-label', 'alt', 'href', 'content', 'title'].forEach(function (a) {
     document.querySelectorAll('[data-en-' + a + ']').forEach(function (el) {
-      attrEls.push([el, a, el.getAttribute(a), el.getAttribute('data-en-' + a)]);
+      attrEls.push([el, a, el.hasAttribute('data-es-' + a) ? el.getAttribute('data-es-' + a) : el.getAttribute(a), el.getAttribute('data-en-' + a)]);
     });
   });
   var langBtns = document.querySelectorAll('.lang-btn');
@@ -396,7 +398,9 @@
     renderVisits();
     menuLabel();
     if (lb.open) fillLightbox();
-    store('mf-lang', l);
+    renderDots();
+    // La dirección sigue al idioma (/ o /en/), así recargar o compartir da la página correcta
+    if (/^\/(en\/)?(index\.html)?$/.test(location.pathname)) history.replaceState(history.state, '', (en ? '/en/' : '/') + location.hash);
   }
 
   var busy = false;
@@ -404,6 +408,7 @@
   function setLang(to) {
     if (to === lang || busy) return;
     busy = true;
+    store('mf-lang', to);
     var finish = function () { busy = false; status.textContent = UI[to].status; };
     if (reduce || !gsap) {
       root.classList.add('lang-fade');
@@ -412,7 +417,7 @@
     }
     epic(to, finish);
   }
-  langBtns.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+  langBtns.forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); setLang(b.dataset.lang); }); });
 
   /* Transición de marca: luz dorada, pétalos, mariposa y un velo vino que barre la página.
      Al pasar a inglés barre de izquierda a derecha; al volver a español, al revés. ~1.8 s. */
@@ -492,14 +497,44 @@
     }, 1.22);
   }
 
-  // Primer pintado en el idioma guardado, sin animación
-  if (store('mf-lang') === 'en') applyLang('en');
+  /* ---------- Carrusel del celular: puntos que siguen al deslizar (scroll-snap en CSS) ---------- */
+  var ring = document.querySelector('.orbit-ring');
+  var dotsBox = document.querySelector('.orbit-dots');
+  var slides = Array.prototype.slice.call(ring.children);
+  var dotOn = 0;
+  function renderDots() {
+    dotsBox.innerHTML = slides.map(function (li, i) {
+      return '<button type="button" data-dot="' + i + '" aria-current="' + (i === dotOn) + '" aria-label="' + esc(fmt(L().dots, { t: li.querySelector('p').textContent })) + '"></button>';
+    }).join('');
+  }
+  dotsBox.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-dot]');
+    if (!b) return;
+    var li = slides[+b.dataset.dot];
+    ring.scrollTo({ left: li.offsetLeft - (ring.clientWidth - li.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  var dotRaf = 0;
+  ring.addEventListener('scroll', function () {
+    if (dotRaf) return;
+    dotRaf = requestAnimationFrame(function () {
+      dotRaf = 0;
+      var mid = ring.scrollLeft + ring.clientWidth / 2, best = 0, bd = Infinity;
+      slides.forEach(function (li, i) { var d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      if (best === dotOn) return;
+      dotOn = best;
+      dotsBox.querySelectorAll('[data-dot]').forEach(function (b, i) { b.setAttribute('aria-current', String(i === best)); });
+    });
+  }, { passive: true });
+  renderDots();
+
+  // Primer pintado: /en/ en inglés; en / el idioma que eligió la visita. Sin animación.
+  if (pageLang === 'en' || store('mf-lang') === 'en') applyLang('en');
   root.classList.remove('i18n-wait');
 
   // Decide una sola vez: fotos reales o ilustraciones
   function startGallery(data) {
     if (mode) return;
-    photos = data && data.total > 0 && Array.isArray(data.fotos) ? data.fotos.filter(function (f) { return okPhoto(f, SRC); }) : [];
+    photos = data && data.total > 0 && Array.isArray(data.fotos) ? data.fotos.filter(function (f) { return okPhoto(f, SRC); }).map(rooted) : [];
     mode = photos.length ? 'photo' : 'art';
     if (mode === 'photo') { root.classList.add('has-photos'); allGrid.classList.add('is-photos'); }
     renderGalleries();
@@ -514,7 +549,7 @@
   }
   var galTimer = setTimeout(startGallery, 2500);
   if (window.fetch) {
-    fetch('fotos-galeria/fotos.json', { cache: 'no-cache' })
+    fetch('/fotos-galeria/fotos.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { clearTimeout(galTimer); startGallery(d); })
       .catch(function () { clearTimeout(galTimer); startGallery(null); });
@@ -529,9 +564,11 @@
     document.querySelectorAll('[data-slot]').forEach(function (el) {
       var f = h[el.getAttribute('data-slot')], banner = el.classList.contains('hero');
       if (!okPhoto(f, PSRC) || el.classList.contains('has-photo')) return;
+      rooted(f);
       var img = document.createElement('img');
+      var name = !banner && el.parentNode.querySelector('p, h3');
       img.className = 'slot-img';
-      img.alt = '';
+      img.alt = name ? fmt(L().slotAlt, { t: name.textContent.trim() }) : '';
       img.width = f.ancho; img.height = f.alto;
       img.decoding = 'async';
       if (banner) img.setAttribute('fetchpriority', 'high'); else img.loading = 'lazy';
@@ -540,12 +577,12 @@
       img.src = pick(f, 960).src;
       el.insertBefore(img, el.firstChild);
       el.classList.add('has-photo');
-      // La foto es de ambiente: el nombre del cartel ya está en su título visible
-      if (!banner) { el.removeAttribute('role'); el.setAttribute('aria-hidden', 'true'); }
+      // La foto reemplaza a la ilustración: su alt la describe (ya no es «Ilustración de ejemplo»)
+      if (!banner) { el.removeAttribute('role'); el.removeAttribute('aria-label'); el.removeAttribute('data-en-aria-label'); }
     });
   }
   if (window.fetch) {
-    fetch('fotos-pagina/pagina.json', { cache: 'no-cache' })
+    fetch('/fotos-pagina/pagina.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(applySlots)
       .catch(function () { /* sin manifiesto: quedan las ilustraciones */ });
@@ -570,6 +607,7 @@
   if (!(gsap && window.ScrollTrigger)) return;
   var ScrollTrigger = window.ScrollTrigger;
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
   root.classList.add('depth-ok');
 
   // Lenis solo con puntero fino. Avanza desde el ticker de GSAP: un solo reloj.
@@ -606,6 +644,15 @@
     });
   }
 
+  /* 2 y 3. Escenas pineadas (anillo 360° y medallón) solo en escritorio con mouse.
+     En celular y tablet se congelaban: el anillo se vuelve carrusel con el dedo y el medallón queda fijo. */
+  var medal = document.querySelector('.medal');
+  var mLogo = medal.querySelector('.medal-logo'), mText = medal.querySelector('.medal-text');
+  var mR = 0; // radio del logo en px, se mide al refrescar
+  ScrollTrigger.addEventListener('refreshInit', function () { mR = 0; });
+  gsap.matchMedia().add('(min-width: 900px) and (hover: hover) and (pointer: fine)', function () {
+  root.classList.add('fx3d');
+  ring.scrollLeft = 0;
   // 2. Anillo 360° pineado: rotateY ligado al scroll
   gsap.to('.orbit-ring', {
     rotationY: -360, ease: 'none',
@@ -619,12 +666,8 @@
   //    así los anillos y pétalos pasan a distinta velocidad; el centro del logo se abre como un portal
   //    (clip-path del texto, del tamaño del campo vino del logo) y revela «Detrás de cada arreglo».
   //    El sticky de CSS sostiene la escena; solo transform, opacity y clip-path.
-  var medal = document.querySelector('.medal');
-  var mLogo = medal.querySelector('.medal-logo'), mText = medal.querySelector('.medal-text');
   var P = 1200; // = perspective de .medal-scene en styles.css
   var zEnd = function () { return window.innerWidth < 700 ? 1050 : 1110; }; // escala final P/(P-z): ~8 celular, ~13 escritorio
-  var mR = 0; // radio del logo en px, se mide al refrescar
-  ScrollTrigger.addEventListener('refreshInit', function () { mR = 0; });
   var mTl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
@@ -653,6 +696,8 @@
     { autoAlpha: 1, scale: 1, y: 0, ease: 'power2.out', duration: 0.24, stagger: 0.06 }, 0.56)
     .to(mLogo, { autoAlpha: 0, duration: 0.04 }, 0.8) // ya tapado por el portal: se apaga para no pintarlo
     .to({}, { duration: 0.2 }, 0.8); // pausa con el texto ya dentro, antes de soltar la escena
+  return function () { root.classList.remove('fx3d'); medal.classList.remove('is-live'); mText.style.clipPath = ''; };
+  });
 
   // 4. Inclinación 3D de tarjetas (solo puntero fino)
   if (fine) {
