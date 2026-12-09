@@ -380,11 +380,10 @@ section { position: relative; }
   .orbit-ring { grid-template-columns: repeat(4, 1fr); }
 }
 
-/* Anillo 3D: solo con JS y movimiento permitido. La sección mide 360svh y .orbit-pin queda fija
-   (sticky, sin pin de JS: no salta en iOS) mientras el scroll da la vuelta (260svh). */
-.fx3d .orbit { height: 360svh; }
+/* Anillo 3D: solo con JS y movimiento permitido. La sección mide una pantalla y el scroll vertical
+   pasa de largo; el anillo gira solo de lado (arrastre, flechas, teclado), ver main.js. */
 .fx3d .orbit-pin {
-  position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center;
+  min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
   padding: 96px 0 40px;
 }
 .fx3d .orbit-head { margin-bottom: 0; }
@@ -392,7 +391,7 @@ section { position: relative; }
   position: relative; height: min(50svh, 480px); margin-top: 0;
   perspective: 1400px;
   overflow-x: clip; overflow-y: visible; /* recorta los lados del anillo, no su base */
-  touch-action: pan-y; /* vertical: scroll nativo; horizontal: lo gira main.js. Sin will-change en el anillo: las tarjetas 3D ya son capas y promoverlo costaba más (medido) */
+  touch-action: pan-y; cursor: grab; /* vertical: scroll nativo; horizontal: lo gira main.js. Sin will-change en el anillo: las tarjetas 3D ya son capas y promoverlo costaba más (medido) */
 }
 .fx3d .orbit-floor {
   position: absolute; left: 50%; bottom: 2%; width: 120%; height: 26%; translate: -50% 0;
@@ -445,11 +444,19 @@ section { position: relative; }
   html:not(.fx3d) .orbit-ring li { flex: 0 0 min(62vw, 260px); scroll-snap-align: center; scroll-snap-stop: always; } /* un deslizamiento = una tarjeta */
   html:not(.fx3d) .orbit-ring li:last-child { margin-right: var(--pad); }
 }
-.orbit-dots { display: none; }
+.orbit-ctrl { display: none; }
+.orbit-dots { display: flex; justify-content: center; gap: 2px; }
+.orbit-arrow { display: none; width: 44px; height: 44px; color: var(--gold-hi); }
 @media (max-width: 899px) {
-  .orbit-dots { display: flex; justify-content: center; gap: 2px; margin-top: 14px; position: relative; z-index: 1; }
-  .fx3d .orbit-dots { position: absolute; left: 0; right: 0; bottom: -18px; margin: 0; } /* bajo el anillo 3D */
+  .orbit-ctrl { display: flex; justify-content: center; align-items: center; margin-top: 14px; position: relative; z-index: 1; }
 }
+.fx3d .orbit-ctrl { /* bajo el anillo 3D: ◀ puntos ▶ (fuera de .orbit-stage, que recorta) */
+  display: flex; justify-content: center; align-items: center; gap: 12px; margin: 4px 0 0; position: relative; z-index: 1;
+}
+.fx3d .orbit-arrow { display: grid; }
+@media (min-width: 900px) { .fx3d .orbit-ctrl { margin-top: 84px; } } /* la tarjeta del frente, con perspectiva, sobresale del escenario */
+@media (max-width: 599px) { .fx3d .orbit-ctrl { gap: 6px; } .fx3d .orbit-dots button { width: 24px; } } /* ◀ 8 puntos ▶ caben en 360 px */
+
 .orbit-dots button {
   width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center;
 }

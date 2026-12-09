@@ -656,32 +656,34 @@
   ScrollTrigger.addEventListener('refreshInit', function () { mR = 0; });
   root.classList.add('fx3d');
   ring.scrollLeft = 0;
-  // 2. Anillo 360°: un solo giro = scroll (s) + arrastre con el dedo (d). .orbit-pin es sticky en CSS.
+  // 2. Anillo 360°: gira solo de lado (dedo, ratón, flechas, teclado, rueda horizontal). El scroll vertical
+  //    nunca lo toca: la sección mide una pantalla y se puede saltar.
   var stage = document.querySelector('.orbit-stage');
-  var STEP = 360 / slides.length, DPX = 0.35; // grados por tarjeta; grados por px arrastrado
-  var rot = { s: 0, d: 0 }, setRot = gsap.quickSetter(ring, 'rotationY', 'deg');
+  var STEP = 360 / slides.length, DPX = Math.min(0.35, 140 / stage.clientWidth); // grados por tarjeta; grados por px (se ajusta al ancho)
+  var rot = { d: 0 }, setRot = gsap.quickSetter(ring, 'rotationY', 'deg');
   function spin() {
-    var r = rot.s + rot.d, n = slides.length, i = ((Math.round(-r / STEP) % n) + n) % n;
-    setRot(r);
+    var n = slides.length, i = ((Math.round(-rot.d / STEP) % n) + n) % n;
+    setRot(rot.d);
     if (i !== dotOn) setDot(i);
   }
   function settle(r) { // gira hasta la tarjeta más cercana a r, con inercia
-    gsap.to(rot, { d: Math.round(r / STEP) * STEP - rot.s, duration: 0.8, ease: 'power3.out', overwrite: 'auto', onUpdate: spin });
+    gsap.to(rot, { d: Math.round(r / STEP) * STEP, duration: 0.8, ease: 'power3.out', overwrite: 'auto', onUpdate: spin });
   }
   goTo = function (i) {
-    var cur = rot.s + rot.d, t = -i * STEP;
-    settle(t + 360 * Math.round((cur - t) / 360));
+    var t = -i * STEP;
+    settle(t + 360 * Math.round((rot.d - t) / 360));
   };
-  gsap.to(rot, {
-    s: -360, ease: 'none', onUpdate: spin,
-    scrollTrigger: { trigger: '.orbit', start: 'top top', end: 'bottom bottom', scrub: 0.8 }
+  document.querySelectorAll('[data-turn]').forEach(function (b) {
+    b.addEventListener('click', function () { settle(Math.round(rot.d / STEP) * STEP - b.dataset.turn * STEP); });
   });
   // Deslizar de lado gira el anillo; el vertical sigue nativo (touch-action: pan-y en CSS → pointercancel)
   var drag = null, dragRaf = 0;
   stage.addEventListener('pointerdown', function (e) {
-    if (e.pointerType === 'mouse' || !e.isPrimary) return; // escritorio: igual que antes
+    if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('button')) return;
     gsap.killTweensOf(rot, 'd');
+    DPX = Math.min(0.35, 140 / stage.clientWidth); // celular igual que antes; en escritorio ancho, un arrastre ≈ 1–2 tarjetas
     drag = { x0: e.clientX, x: e.clientX, d0: rot.d, t: e.timeStamp, v: 0 };
+    if (e.pointerType === 'mouse') { e.preventDefault(); stage.setPointerCapture(e.pointerId); } // sin seleccionar texto
   });
   stage.addEventListener('pointermove', function (e) {
     if (!drag) return;
@@ -697,10 +699,25 @@
     if (!drag) return;
     var moved = Math.abs(drag.x - drag.x0) > 4, v = drag.v;
     drag = null;
-    if (moved) settle(rot.s + rot.d + gsap.utils.clamp(-90, 90, v * 250 * DPX)); // lanzamiento: ~250 ms de inercia
+    settle(rot.d + (moved ? gsap.utils.clamp(-90, 90, v * 250 * DPX) : 0)); // lanzamiento: ~250 ms de inercia
   }
+  stage.addEventListener('dragstart', function (e) { e.preventDefault(); }); // arrastrar fotos con el ratón gira, no las saca
   stage.addEventListener('pointerup', release);
   stage.addEventListener('pointercancel', release);
+  // Trackpad de lado (deltaX) gira; la rueda vertical se deja pasar a la página
+  var wheelT = 0, w0 = null;
+  stage.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    gsap.killTweensOf(rot, 'd');
+    if (w0 === null) w0 = rot.d;
+    rot.d -= e.deltaX * DPX; spin();
+    clearTimeout(wheelT);
+    wheelT = setTimeout(function () { // un gesto corto ya pasa a la tarjeta siguiente en su dirección
+      var dd = rot.d - w0; w0 = null;
+      settle(rot.d + (Math.abs(dd) > 4 ? Math.sign(dd) * STEP * 0.49 : 0));
+    }, 120);
+  }, { passive: false });
   ring.addEventListener('keydown', function (e) {
     var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!k) return;
