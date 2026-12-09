@@ -3,12 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title data-en="MetamorFlor · Flowers, wines and cheeses in Panajachel, Guatemala">MetamorFlor · Flores, vinos y quesos en Panajachel, Guatemala</title>
+  <title data-en="MetamorFlor · Flower shop in Panajachel, wines and cheeses, Guatemala">MetamorFlor · Floristería en Panajachel, vinos y quesos, Guatemala</title>
   <meta name="description" content="MetamorFlor, floristería en Panajachel, Guatemala, a orillas del Lago de Atitlán. Arreglos florales, vinos seleccionados y tablas de quesos. Pide por WhatsApp." data-en-content="MetamorFlor, a flower shop in Panajachel, Guatemala, on the shores of Lake Atitlán. Floral arrangements, selected wines and cheese boards. Order on WhatsApp.">
   <meta name="theme-color" content="#300115">
   <link rel="canonical" href="https://metamorflor.com.gt/">
+  <link rel="alternate" hreflang="es" href="https://metamorflor.com.gt/">
+  <link rel="alternate" hreflang="en" href="https://metamorflor.com.gt/en/">
+  <link rel="alternate" hreflang="x-default" href="https://metamorflor.com.gt/">
   <meta property="og:site_name" content="MetamorFlor">
-  <meta property="og:title" content="MetamorFlor · Flores, vinos y quesos en Panajachel, Guatemala" data-en-content="MetamorFlor · Flowers, wines and cheeses in Panajachel, Guatemala">
+  <meta property="og:title" content="MetamorFlor · Floristería en Panajachel, vinos y quesos, Guatemala" data-en-content="MetamorFlor · Flower shop in Panajachel, wines and cheeses, Guatemala">
   <meta property="og:description" content="Arreglos florales, vinos seleccionados y tablas de quesos en Panajachel, Guatemala, a orillas del Lago de Atitlán. Pide por WhatsApp." data-en-content="Floral arrangements, selected wines and cheese boards in Panajachel, Guatemala, on the shores of Lake Atitlán. Order on WhatsApp.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://metamorflor.com.gt/">
@@ -19,7 +22,7 @@
   <meta property="og:locale" content="es_GT">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="MetamorFlor · Flores, vinos y quesos en Panajachel, Guatemala" data-en-content="MetamorFlor · Flowers, wines and cheeses in Panajachel, Guatemala">
+  <meta name="twitter:title" content="MetamorFlor · Floristería en Panajachel, vinos y quesos, Guatemala" data-en-content="MetamorFlor · Flower shop in Panajachel, wines and cheeses, Guatemala">
   <meta name="twitter:description" content="MetamorFlor, floristería en Panajachel, Guatemala, a orillas del Lago de Atitlán. Arreglos florales, vinos seleccionados y tablas de quesos. Pide por WhatsApp." data-en-content="MetamorFlor, a flower shop in Panajachel, Guatemala, on the shores of Lake Atitlán. Floral arrangements, selected wines and cheese boards. Order on WhatsApp.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -28,11 +31,11 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fotos-galeria/fotos.json" as="fetch" crossorigin="anonymous">
-  <link rel="preload" href="fotos-pagina/pagina.json" as="fetch" crossorigin="anonymous">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fotos-galeria/fotos.json" as="fetch" crossorigin="anonymous">
+  <link rel="preload" href="/fotos-pagina/pagina.json" as="fetch" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/styles.css">
   <script>
     document.documentElement.classList.add('js');
     // Si la visita eligió inglés, se oculta un instante para no mostrar el español antes de traducir.
@@ -45,15 +48,17 @@
       {
         "@type": "WebSite",
         "name": "MetamorFlor",
-        "url": "https://metamorflor.com.gt/"
+        "url": "https://metamorflor.com.gt/",
+        "inLanguage": ["es-GT", "en"]
       },
       {
         "@type": "Florist",
         "name": "MetamorFlor",
-        "description": "Flores, vinos y quesos en Panajachel, Lago de Atitlán.",
+        "description": "Floristería en Panajachel, Lago de Atitlán: arreglos florales, ramos premium, vinos seleccionados y tablas de quesos. Pedidos por WhatsApp.",
         "url": "https://metamorflor.com.gt/",
         "image": "https://metamorflor.com.gt/assets/metamorflor-logo.jpg",
         "logo": "https://metamorflor.com.gt/favicon-512x512.png",
+        "@id": "https://metamorflor.com.gt/#florist",
         "telephone": "+502 4300-3964",
         "address": {
           "@type": "PostalAddress",
@@ -62,6 +67,8 @@
           "addressRegion": "Sololá",
           "addressCountry": "GT"
         },
+        "geo": { "@type": "GeoCoordinates", "latitude": 14.74072, "longitude": -91.156159 },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=14.74072,-91.156159",
         "sameAs": ["https://www.instagram.com/metamor_flor/", "https://www.facebook.com/491223387417353"]
       }
     ]
@@ -188,7 +195,7 @@
   <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a class="brand" href="#inicio" aria-label="MetamorFlor, inicio" data-en-aria-label="MetamorFlor, home">
-        <img src="assets/metamorflor-logo-160.webp" width="44" height="44" alt="">
+        <img src="/assets/metamorflor-logo-160.webp" width="44" height="44" alt="">
         <span>MetamorFlor</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Principal" data-en-aria-label="Main">
@@ -201,13 +208,13 @@
       </nav>
       <div class="header-actions">
         <div class="lang" role="group" aria-label="Idioma · Language">
-          <button class="lang-btn" type="button" data-lang="es" aria-pressed="true" lang="es"><span aria-hidden="true">ES</span><span class="sr-only">ES, Español</span></button>
-          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false" lang="en"><span aria-hidden="true">EN</span><span class="sr-only">EN, English</span></button>
+          <a class="lang-btn" href="/" hreflang="es" role="button" data-lang="es" aria-pressed="true" lang="es"><span aria-hidden="true">ES</span><span class="sr-only">ES, Español</span></a>
+          <a class="lang-btn" href="/en/" hreflang="en" role="button" data-lang="en" aria-pressed="false" lang="en"><span aria-hidden="true">EN</span><span class="sr-only">EN, English</span></a>
         </div>
         <a class="head-wa" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20hacer%20un%20pedido" data-en-href="https://wa.me/50243003964?text=Hello%20MetamorFlor%2C%20I%27d%20like%20to%20place%20an%20order" target="_blank" rel="noopener" aria-label="WhatsApp: hacer un pedido" data-en-aria-label="WhatsApp: place an order">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span class="head-wa-txt">WhatsApp</span>
         </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú" data-en-aria-label="Open menu">
           <span class="bars" aria-hidden="true"></span>
         </button>
       </div>
@@ -221,7 +228,7 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="kicker" data-en="Flowers · Wines · Cheeses">Flores · Vinos · Quesos</p>
-          <h1 id="hero-title">MetamorFlor</h1>
+          <h1 id="hero-title">MetamorFlor<span class="sr-only" data-en=", flower shop in Panajachel">, floristería en Panajachel</span></h1>
           <p class="hero-lead" data-en="There are emotions words can’t always express… but flowers can.">Hay emociones que las palabras no siempre logran expresar… pero las flores sí.</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-xl" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20hacer%20un%20pedido" data-en-href="https://wa.me/50243003964?text=Hello%20MetamorFlor%2C%20I%27d%20like%20to%20place%20an%20order" target="_blank" rel="noopener">
@@ -239,7 +246,7 @@
             <span class="ring-thin"></span>
             <svg class="layer fly" data-depth="0.45" viewBox="0 0 200 160"><use href="#i-fly"/></svg>
             <div class="medal-hero" data-depth="0.3">
-              <img src="assets/metamorflor-logo-640.webp" width="640" height="640" alt="">
+              <img src="/assets/metamorflor-logo-640.webp" width="640" height="640" alt="" fetchpriority="high">
             </div>
             <svg class="layer petal p1" data-depth="0.7" viewBox="0 0 60 100"><use href="#i-petal"/></svg>
             <svg class="layer petal p2" data-depth="0.95" viewBox="0 0 60 100"><use href="#i-petal"/></svg>
@@ -267,7 +274,7 @@
       <div class="orbit-pin">
         <div class="wrap orbit-head">
           <h2 id="orbit-title" data-en="Flowers, wines and cheeses, in a single turn.">Flores, vinos y quesos, en una sola vuelta.</h2>
-          <p data-en="Floral arrangements and premium bouquets, selected wines and cheese boards. Scroll to turn the collection.">Arreglos florales y ramos premium, vinos seleccionados y tablas de quesos. Desliza para girar la colección.</p>
+          <p data-en="Floral arrangements and premium bouquets, selected wines and cheese boards. Swipe to browse the collection.">Arreglos florales y ramos premium, vinos seleccionados y tablas de quesos. Desliza para recorrer la colección.</p>
         </div>
         <div class="orbit-stage">
           <div class="orbit-floor" aria-hidden="true"></div>
@@ -283,6 +290,7 @@
               <li style="--i:7"><div class="ph art-ph tone-plum" data-slot="anillo-medida" role="img" aria-label="Ilustración de ejemplo: a la medida" data-en-aria-label="Example illustration: made to order"><svg class="art" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-mariposa"/></svg><span class="lbl" data-en="Example">Ejemplo</span></div><p data-en="Made to order">A la medida</p></li>
             </ul>
           </div>
+          <div class="orbit-dots" aria-label="Colección" data-en-aria-label="Collection" role="group"></div>
         </div>
       </div>
     </section>
@@ -295,7 +303,7 @@
           <span class="m-ring m-ring-back" aria-hidden="true"></span>
           <span class="m-ring m-ring-dots" aria-hidden="true"></span>
           <div class="medal-logo">
-            <img src="assets/metamorflor-logo-640.webp" width="640" height="640" alt="Logo de MetamorFlor, mariposa dorada sobre flores oscuras" data-en-alt="MetamorFlor logo, a golden butterfly over dark flowers">
+            <img src="/assets/metamorflor-logo-640.webp" width="640" height="640" alt="Logo de MetamorFlor, floristería en Panajachel: mariposa dorada sobre flores oscuras" data-en-alt="Logo of MetamorFlor, flower shop in Panajachel: a golden butterfly over dark flowers" loading="lazy" decoding="async">
           </div>
           <span class="m-ring m-ring-front" aria-hidden="true"></span>
           <svg class="m-petal mp1" viewBox="0 0 60 100" aria-hidden="true"><use href="#i-petal"/></svg>
@@ -421,7 +429,7 @@
     <section class="insta" id="instagram" aria-labelledby="ig-title">
       <div class="wrap insta-grid">
         <a class="ig-ring reveal" href="https://www.instagram.com/metamor_flor/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <span class="ig-ring-in"><img src="assets/metamorflor-logo-640.webp" width="640" height="640" alt="" loading="lazy"></span>
+          <span class="ig-ring-in"><img src="/assets/metamorflor-logo-640.webp" width="640" height="640" alt="" loading="lazy"></span>
         </a>
         <div class="insta-copy reveal" style="--d:100ms">
           <p class="ig-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</p>
@@ -544,7 +552,7 @@
   <div class="lx" aria-hidden="true">
     <div class="lx-veil">
       <div class="lx-center">
-        <img src="assets/metamorflor-logo-160.webp" width="160" height="160" alt="">
+        <img src="/assets/metamorflor-logo-160.webp" width="160" height="160" alt="">
         <span class="lx-word"></span>
       </div>
     </div>
@@ -555,9 +563,9 @@
   </div>
   <p class="sr-only" id="lang-status" aria-live="polite"></p>
 
-  <script src="assets/js/gsap.min.js" defer></script>
-  <script src="assets/js/ScrollTrigger.min.js" defer></script>
-  <script src="assets/js/lenis.min.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="/assets/js/gsap.min.js" defer></script>
+  <script src="/assets/js/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/js/lenis.min.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

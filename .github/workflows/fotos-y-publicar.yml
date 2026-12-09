@@ -63,10 +63,14 @@ jobs:
           echo "::error::No se pudieron guardar las fotos procesadas después de 3 intentos."
           exit 1
 
+      - name: Generar la página en inglés (en/index.html) desde index.html
+        run: python scripts/generar_en.py
+
       - name: Armar el sitio público
         run: |
-          mkdir -p _site/fotos-galeria _site/fotos-pagina
+          mkdir -p _site/fotos-galeria _site/fotos-pagina _site/en
           cp index.html _site/
+          cp en/index.html _site/en/
           cp -r assets _site/
           # Solo los manifiestos y los webp: los originales no se publican
           cp fotos-galeria/fotos.json _site/fotos-galeria/
