@@ -260,6 +260,42 @@ html.menu-open, html.menu-open body { overflow: hidden; } /* respaldo del bloque
 main { display: block; }
 section { position: relative; }
 
+/* Fondos difuminados entre secciones: en cada unión las dos secciones llegan al mismo color (--jN, mezcla
+   oklab de ambas) con un fundido suave (::after detrás del contenido), sin cortes ni líneas. */
+:root {
+  --j1: color-mix(in oklab, var(--wine-900), var(--wine-700));
+  --j2: color-mix(in oklab, var(--wine-700), var(--wine-800));
+  --j3: color-mix(in oklab, var(--wine-800), var(--plum));
+  --j6: color-mix(in oklab, var(--wine-700), var(--blush));
+  --j7: color-mix(in oklab, #efd3c8, var(--wine-800));
+  --j8: color-mix(in oklab, var(--wine-800), var(--wine-900));
+  --j9: color-mix(in oklab, var(--wine-900), #f6e5dd);
+  --j10: color-mix(in oklab, var(--blush-deep), var(--plum));
+  --j11: color-mix(in oklab, var(--plum), var(--wine-700));
+}
+main > section, .site-footer { isolation: isolate; --ct: transparent; --cb: transparent; --ft: 170px; --fb: 170px; }
+main > section::after, .site-footer::after, .fx3d .medal-sticky::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: /* curva suave (no lineal) para que el final del fundido no marque una raya */
+    linear-gradient(in oklab, var(--ct), color-mix(in oklab, var(--ct) 64%, transparent) 30%, color-mix(in oklab, var(--ct) 24%, transparent) 64%, transparent) top / 100% var(--ft) no-repeat,
+    linear-gradient(in oklab to top, var(--cb), color-mix(in oklab, var(--cb) 64%, transparent) 30%, color-mix(in oklab, var(--cb) 24%, transparent) 64%, transparent) bottom / 100% var(--fb) no-repeat;
+}
+.fx3d .medal-sticky { isolation: isolate; }
+.hero::after { z-index: 1; } /* encima de la foto y su velo, debajo del texto (z-index 2) */
+.hero { --cb: var(--j1); }
+.band { --ct: var(--j1); --cb: var(--j2); --ft: 50%; --fb: 50%; }
+.orbit { --ct: var(--j2); --cb: var(--j3); }
+.medal { --ct: var(--j3); --cb: var(--j3); }
+.offer { --ct: var(--j3); --cb: var(--j2); }
+.cta-band { --ct: var(--j2); --cb: var(--j6); --fb: 220px; }
+.occasions { --ct: var(--j6); --cb: var(--j7); --ft: 220px; --fb: 220px; }
+.gallery { --ct: var(--j7); --cb: var(--j8); --ft: 220px; }
+.steps { --ct: var(--j8); --cb: var(--j9); --fb: 220px; }
+.insta { --ct: var(--j9); --cb: var(--j10); --ft: 220px; --fb: 220px; }
+.visit { --ct: var(--j10); --cb: var(--j11); --ft: 220px; }
+.closing { --ct: var(--j11); --cb: var(--j1); }
+.site-footer { --ct: var(--j1); --ft: 120px; }
+
 
 /* 1. HERO: vino con resplandor magenta estático y medallón protagonista */
 .hero {
@@ -344,7 +380,7 @@ section { position: relative; }
 .band {
   position: relative; overflow: hidden;
   background: linear-gradient(90deg, var(--wine-700), var(--plum) 50%, var(--wine-700));
-  border-block: 1px solid var(--line); padding: 22px 0;
+  padding: 22px 0;
 }
 .band-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
 .band-run { display: flex; flex: none; gap: 56px; padding-right: 56px; }
@@ -578,7 +614,6 @@ section { position: relative; }
 .cta-band {
   padding: 110px 0; text-align: center;
   background: radial-gradient(50% 80% at 50% 50%, rgba(212, 175, 106, 0.14), transparent 70%), var(--wine-700);
-  border-block: 1px solid var(--line);
 }
 .cta-inner { display: grid; justify-items: center; gap: 32px; }
 .cta-lead { font: 400 clamp(1.75rem, 3.6vw, 2.75rem)/1.25 var(--serif); max-width: 26ch; }
@@ -754,14 +789,13 @@ section { position: relative; }
     radial-gradient(50% 70% at 50% 40%, rgba(212, 175, 106, 0.16), transparent 70%),
     radial-gradient(60% 80% at 50% 100%, rgba(178, 58, 107, 0.35), transparent 70%),
     var(--wine-700);
-  border-top: 1px solid var(--line);
 }
 .closing-inner { display: grid; justify-items: center; gap: 36px; }
 .closing h2 { font-size: clamp(2.75rem, 6vw, 5.5rem); max-width: 20ch; }
 
 /* Pie: marca y lema en dos líneas, lema sin partirse */
 .site-footer {
-  background: var(--wine-900); border-top: 1px solid var(--line);
+  position: relative; background: var(--wine-900);
   padding: 52px 0 calc(52px + env(safe-area-inset-bottom));
 }
 .footer-inner { display: grid; gap: 18px; justify-items: start; }
@@ -777,7 +811,6 @@ section { position: relative; }
   background:
     radial-gradient(50% 60% at 50% 0%, rgba(212, 175, 106, 0.14), transparent 70%),
     var(--wine-900);
-  border-top: 1px solid var(--line);
 }
 .steps h2 { font-size: clamp(2.75rem, 5.4vw, 4.75rem); margin-bottom: 56px; }
 .steps-list { display: grid; gap: 40px; counter-reset: none; padding: 0; list-style: none; position: relative; }
