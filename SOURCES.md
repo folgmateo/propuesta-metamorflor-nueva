@@ -28,9 +28,9 @@ Sitio de muestra no oficial. Los textos salen de las redes públicas de MetamorF
 | "Para celebrar lo que han construido juntos." (aniversarios) · "Un detalle pensado para quien cumple años." (cumpleaños) | Redacción de la muestra, basada en la ocasión |
 | "El arte de regalar, elevado a su máxima expresión." (cita) | Publicación de Facebook |
 | "Haz que tu próximo detalle hable por ti." (cierre) | Publicación de Facebook |
-| Dirección: Calle Rancho Grande, Panajachel, Sololá, Guatemala · Lago de Atitlán | Publicaciones de Facebook y ficha pública |
-| Botón "Cómo llegar" a https://www.google.com/maps/search/?api=1&query=14.74072,-91.156159 | Coordenadas de la ficha pública (exa.ai). |
-| Mapa embebido (iframe de Google Maps sin API key, búsqueda "Calle Rancho Grande, Panajachel, Sololá, Guatemala") | Dirección de Facebook. Google muestra el punto que encuentra para esa búsqueda; no está confirmado que coincida con el local. Por eso el rótulo dice "Ubicación aproximada: confirma por WhatsApp". |
+| Dirección: Plaza Brooklyn Place, Rancho Grande, Panajachel, Sololá (código postal 07010 solo en el JSON-LD) | Ficha de Google Maps "MetamorFlor" del enlace exacto que mandó la dueña (https://maps.app.goo.gl/LieskV3fXgFpw3vD6), 9 dic 2026 |
+| Botón "Cómo llegar" y "hasMap" a https://www.google.com/maps/place/MetamorFlor/@14.7407197,-91.1561587,... (lugar 0x85894b05ff5760a7:0x90e373a06d0e14e1); "geo" 14.7407197, -91.1561587 | El mismo enlace de la dueña, resuelto a la URL estable del lugar |
+| Mapa embebido (iframe de Google Maps sin API key, búsqueda "MetamorFlor, Plaza Brooklyn Place, Rancho Grande, Panajachel", z=17) | Comprobado: muestra el marcador con el nombre MetamorFlor en el punto del lugar de Google |
 | WhatsApp +502 4300-3964 (wa.me/50243003964) | Sus propias publicaciones de Facebook ("Realiza tu pedido al 4300-3964", "📲 4300 3964 Calle Rancho Grande"). Confirmado por Mateo Folgar como el número de la demo. Mensajes prefijados redactados para la muestra. |
 | Instagram https://www.instagram.com/metamor_flor/ · Facebook https://www.facebook.com/491223387417353 | Enlaces de la ficha pública y de Facebook |
 | Logo en cabecera y medallón del hero | Logo real: `assets/metamorflor-logo-640.webp` (fallback `assets/metamorflor-logo.jpg`) |
@@ -55,7 +55,7 @@ Sitio de muestra no oficial. Los textos salen de las redes públicas de MetamorF
 | "Galería" (titular) y "Espacios reservados para las fotos de sus arreglos." | Nombre de sección y subtítulo de la tabla de arriba |
 | Titulares de ocasiones: Aniversarios, Cumpleaños, Sorpresas, Simplemente porque sí, Día de la Madre, A la medida | Descripción de Facebook y publicación del Día de la Madre |
 | "Visítanos en Panajachel" | Redacción propia; la dirección viene de Facebook |
-| "Ubicación aproximada: confirma por WhatsApp." y "WhatsApp +502 4300-3964" | Redacción propia; el número viene de sus publicaciones de Facebook |
+| "WhatsApp +502 4300-3964" | Redacción propia; el número viene de sus publicaciones de Facebook |
 | Botones: "Escribir por WhatsApp", "Preguntar por WhatsApp", "Realiza tu pedido por WhatsApp", "Haz tu pedido por WhatsApp", "Cómo llegar", "Ver ocasiones" | Redacción propia (verbo + objeto) |
 | Mensajes prefijados de WhatsApp ("Hola MetamorFlor, quiero hacer un pedido", etc.) | Redacción propia de la muestra |
 | "Haz que tu próximo detalle hable por ti." (cierre) y "Las mejores sorpresas comienzan con un detalle…" (banda media) | Publicaciones de Facebook |

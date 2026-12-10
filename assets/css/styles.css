@@ -771,7 +771,7 @@ main > section::after, .site-footer::after, .fx3d .medal-sticky::after {
 }
 .visit-card h2 { font-size: clamp(2.5rem, 4.6vw, 4rem); }
 .addr { font: 500 1.375rem/1.35 var(--serif); }
-.note, .wa-line { color: var(--cream-soft); }
+.wa-line { color: var(--cream-soft); }
 .visit-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
 .map-frame {
   position: relative; display: flex; padding: 10px; background: var(--wine-900);

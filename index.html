@@ -42,8 +42,6 @@
     // Si la visita eligió inglés, se oculta un instante para no mostrar el español antes de traducir.
     try { if (localStorage.getItem('mf-lang') === 'en') { document.documentElement.classList.add('i18n-wait'); setTimeout(function () { document.documentElement.classList.remove('i18n-wait'); }, 1500); } } catch (e) {}
   </script>
-  <!-- PENDIENTE: "geo" y "hasMap" usan coordenadas APROXIMADAS (14.74072, -91.156159). Cambiarlas por las del enlace exacto
-       de Google Maps que mandará la dueña (también en el botón "Cómo llegar"). No inventar otras. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -66,13 +64,14 @@
         "telephone": "+502 4300-3964",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Calle Rancho Grande",
+          "streetAddress": "Plaza Brooklyn Place, Rancho Grande",
           "addressLocality": "Panajachel",
           "addressRegion": "Sololá",
+          "postalCode": "07010",
           "addressCountry": "GT"
         },
-        "geo": { "@type": "GeoCoordinates", "latitude": 14.74072, "longitude": -91.156159 },
-        "hasMap": "https://www.google.com/maps/search/?api=1&query=14.74072,-91.156159",
+        "geo": { "@type": "GeoCoordinates", "latitude": 14.7407197, "longitude": -91.1561587 },
+        "hasMap": "https://www.google.com/maps/place/MetamorFlor/@14.7407197,-91.1561587,17z/data=!3m1!4b1!4m6!3m5!1s0x85894b05ff5760a7:0x90e373a06d0e14e1!8m2!3d14.7407197!4d-91.1561587",
         "sameAs": ["https://www.instagram.com/metamor_flor/", "https://www.facebook.com/491223387417353"]
       }
     ]
@@ -455,12 +454,10 @@
       <div class="wrap visit-grid">
         <div class="visit-card reveal">
           <h2 id="visit-title" data-en="Visit us in Panajachel">Visítanos en Panajachel</h2>
-          <p class="addr">Calle Rancho Grande, Panajachel, Sololá</p>
-          <p class="note" data-en="Approximate location: please confirm on WhatsApp.">Ubicación aproximada: confirma por WhatsApp.</p>
+          <p class="addr">Plaza Brooklyn Place, Rancho Grande, Panajachel, Sololá</p>
           <p class="wa-line">WhatsApp +502 4300-3964</p>
           <div class="visit-actions">
-            <!-- PENDIENTE: coordenadas aproximadas; usar el enlace exacto de Google Maps de la dueña (y actualizar "geo" en el JSON-LD) -->
-            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=14.74072,-91.156159" target="_blank" rel="noopener" data-en="Get directions">Cómo llegar</a>
+            <a class="btn btn-primary" href="https://www.google.com/maps/place/MetamorFlor/@14.7407197,-91.1561587,17z/data=!3m1!4b1!4m6!3m5!1s0x85894b05ff5760a7:0x90e373a06d0e14e1!8m2!3d14.7407197!4d-91.1561587" target="_blank" rel="noopener" data-en="Get directions">Cómo llegar</a>
             <a class="btn btn-ghost" href="https://wa.me/50243003964?text=Hola%20MetamorFlor%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20arreglos" data-en-href="https://wa.me/50243003964?text=Hello%20MetamorFlor%2C%20I%27d%20like%20some%20information%20about%20your%20arrangements" target="_blank" rel="noopener">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Ask on WhatsApp">Preguntar por WhatsApp</span>
             </a>
@@ -468,9 +465,9 @@
         </div>
         <div class="map-frame reveal" style="--d:120ms">
           <iframe
-            src="https://www.google.com/maps?q=Calle+Rancho+Grande,+Panajachel,+Solol%C3%A1,+Guatemala&amp;output=embed"
-            title="Mapa de ubicación aproximada de MetamorFlor en Panajachel, Sololá"
-            data-en-title="Map of MetamorFlor’s approximate location in Panajachel, Sololá"
+            src="https://maps.google.com/maps?q=MetamorFlor,+Plaza+Brooklyn+Place,+Rancho+Grande,+Panajachel&amp;z=17&amp;output=embed"
+            title="Mapa de ubicación de MetamorFlor en Panajachel, Sololá"
+            data-en-title="Map of MetamorFlor’s location in Panajachel, Sololá"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             width="600" height="440"></iframe>
