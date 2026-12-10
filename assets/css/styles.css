@@ -763,7 +763,7 @@ main > section::after, .site-footer::after, .fx3d .medal-sticky::after {
     radial-gradient(50% 60% at 100% 100%, rgba(142, 27, 74, 0.36), transparent 70%),
     var(--plum);
 }
-.visit-grid { display: grid; gap: 40px; align-items: stretch; }
+.visit-grid { display: grid; gap: 40px; align-items: center; }
 @media (min-width: 900px) { .visit-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 56px; } }
 .visit-card {
   display: grid; align-content: start; gap: 16px; padding: 40px 36px;
@@ -777,11 +777,7 @@ main > section::after, .site-footer::after, .fx3d .medal-sticky::after {
   position: relative; display: flex; padding: 10px; background: var(--wine-900);
   border: 1px solid var(--gold); border-radius: 6px;
 }
-.map-frame iframe { flex: 1; width: 100%; min-height: 420px; border: 0; border-radius: 3px; }
-@media (max-width: 899px) {
-  .map-frame { margin-inline: calc(var(--pad) * -1); border-inline: 0; border-radius: 0; }
-  .map-frame iframe { flex: none; height: 340px; min-height: 0; }
-}
+.map-frame iframe { flex: 1; width: 100%; height: auto; aspect-ratio: 16 / 10; border: 0; border-radius: 3px; }
 
 /* 10. CIERRE */
 .closing {
